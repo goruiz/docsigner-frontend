@@ -23,8 +23,6 @@ interface NavItem {
 interface NavGroup {
   label: string;
   items: readonly NavItem[];
-  /** Solo se ofrece a administradores. */
-  admin?: boolean;
 }
 
 /**
@@ -48,7 +46,7 @@ export class ShellComponent implements OnInit {
   protected readonly email = this.currentUser.email;
   protected readonly inicial = (this.email.trim()[0] ?? '?').toUpperCase();
 
-  /** `null` mientras se consultan los permisos: hasta saberlo no se oculta nada. */
+  /** `null` mientras se consultan los permisos. */
   private readonly esAdmin = signal<boolean | null>(null);
 
   protected readonly rol = computed(() => {
@@ -56,7 +54,7 @@ export class ShellComponent implements OnInit {
     return admin === null ? '' : admin ? 'Administrador' : 'Visualizador';
   });
 
-  private readonly todos: readonly NavGroup[] = [
+  protected readonly grupos: readonly NavGroup[] = [
     {
       label: 'Solicitudes',
       items: [
@@ -68,23 +66,7 @@ export class ShellComponent implements OnInit {
         { label: 'Nueva solicitud', icon: 'pi pi-file-edit', path: '/nueva-solicitud-docsigner' },
       ],
     },
-    {
-      label: 'Administración',
-      admin: true,
-      items: [
-        {
-          label: 'Usuarios Entidad',
-          icon: 'pi pi-id-card',
-          path: '/gestion-usuarios-entidad-docsigner',
-        },
-        { label: 'Grupos', icon: 'pi pi-sitemap', path: '/gestion-grupos-docsigner' },
-      ],
-    },
   ];
-
-  protected readonly grupos = computed(() =>
-    this.esAdmin() === false ? this.todos.filter((g) => !g.admin) : this.todos,
-  );
 
   protected cerrarSesion(): void {
     this.auth.logout();

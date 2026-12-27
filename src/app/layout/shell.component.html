@@ -11,7 +11,7 @@
     </a>
 
     <nav class="sidenav" aria-label="Navegación principal">
-      @for (grupo of grupos(); track grupo.label) {
+      @for (grupo of grupos; track grupo.label) {
         <div class="sidenav__group">
           <span class="sidenav__label">{{ grupo.label }}</span>
           @for (item of grupo.items; track item.path) {
