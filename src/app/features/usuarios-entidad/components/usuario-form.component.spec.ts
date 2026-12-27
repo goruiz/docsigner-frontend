@@ -56,6 +56,7 @@ describe('UsuarioFormComponent', () => {
       nombres: 'Ana',
       apellidos: 'Pérez',
       email: 'ana@test.example',
+      contrasena: 'Clave-Segura-1',
       permisoVisualizacionId: 2,
     });
 
@@ -118,6 +119,15 @@ describe('UsuarioFormComponent', () => {
       expect(form().controls['email'].valid).toBe(true);
     });
 
+    it('al crear exige una contraseña segura', async () => {
+      await create();
+      llenar();
+      for (const contrasena of ['', 'corta1A', 'sinmayuscula1', 'SinNumero']) {
+        form().patchValue({ contrasena });
+        expect(form().controls['contrasena'].valid).toBe(false);
+      }
+    });
+
     it('el permiso es obligatorio', async () => {
       await create();
       llenar();
@@ -137,6 +147,7 @@ describe('UsuarioFormComponent', () => {
         nombres: 'Ana',
         apellidos: 'Pérez',
         email: 'ana@test.example',
+        contrasena: 'Clave-Segura-1',
         permisoVisualizacionId: 2,
         estaActivo: true,
       });
@@ -192,6 +203,7 @@ describe('UsuarioFormComponent', () => {
         nombres: 'Luis',
         apellidos: 'Mora',
         email: 'luis@test.example',
+        contrasena: '',
         permisoVisualizacionId: 1,
         estaActivo: false,
       });

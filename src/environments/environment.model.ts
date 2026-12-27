@@ -15,7 +15,7 @@ export interface Environment {
    */
   readonly apiNativaBaseUrl: string;
   /**
-   * Email del usuario actual mientras no exista autenticación (SSO).
+   * Email de respaldo cuando no hay usuario en sesión (solo lo usan las pruebas).
    * Punto de integración: ver `CurrentUserService`.
    */
   readonly currentUserEmail: string;

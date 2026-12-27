@@ -7,5 +7,5 @@ export const environment: Environment = {
   // Perfil `https` de launchSettings.json del backend (docsigner - Backend).
   apiBaseUrl: 'https://localhost:7164/Gestion',
   apiNativaBaseUrl: 'https://localhost:7164/api/docsigner',
-  currentUserEmail: 'admin@docsigner.example',
+  currentUserEmail: '',
 };

@@ -1,0 +1,76 @@
+<main class="login" id="contenido">
+  <div class="login__panel">
+    <div class="brand login__brand">
+      <img class="brand__logo" src="logo.svg" alt="" />
+      <span class="brand__name">DocSigner</span>
+    </div>
+
+    <section class="card card--pad" aria-labelledby="login-titulo">
+      <form class="stack" [formGroup]="form" (ngSubmit)="entrar()" novalidate>
+        <div>
+          <h1 class="login__title" id="login-titulo">Iniciar sesión</h1>
+          <p class="login__subtitle">Ingrese con su cuenta del portal.</p>
+        </div>
+
+        @if (errorServidor(); as mensaje) {
+          <div class="alert alert--danger" role="alert">
+            <p>{{ mensaje }}</p>
+          </div>
+        }
+
+        <div class="field">
+          <label for="login-email">Usuario o correo</label>
+          <input
+            id="login-email"
+            class="input"
+            type="text"
+            formControlName="email"
+            autocomplete="username"
+            maxlength="200"
+            autocapitalize="off"
+            spellcheck="false"
+            [attr.aria-invalid]="!!error('email')"
+          />
+          @if (error('email'); as mensaje) {
+            <app-field-error>{{ mensaje }}</app-field-error>
+          }
+        </div>
+
+        <div class="field">
+          <label for="login-contrasena">Contraseña</label>
+          <div class="login__password">
+            <input
+              id="login-contrasena"
+              class="input"
+              [type]="verContrasena() ? 'text' : 'password'"
+              formControlName="contrasena"
+              autocomplete="current-password"
+              maxlength="100"
+              [attr.aria-invalid]="!!error('contrasena')"
+            />
+            <button
+              type="button"
+              class="login__toggle"
+              [attr.aria-label]="verContrasena() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+              [attr.aria-pressed]="verContrasena()"
+              (click)="verContrasena.set(!verContrasena())"
+            >
+              <i [class]="verContrasena() ? 'pi pi-eye-slash' : 'pi pi-eye'" aria-hidden="true"></i>
+            </button>
+          </div>
+          @if (error('contrasena'); as mensaje) {
+            <app-field-error>{{ mensaje }}</app-field-error>
+          }
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--lg btn--block" [disabled]="enviando()">
+          @if (enviando()) {
+            <i class="pi pi-spin pi-spinner" aria-hidden="true"></i> Ingresando…
+          } @else {
+            Ingresar
+          }
+        </button>
+      </form>
+    </section>
+  </div>
+</main>

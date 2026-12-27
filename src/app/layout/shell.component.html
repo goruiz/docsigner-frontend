@@ -38,6 +38,15 @@
             <span class="sidebar__role">{{ r }}</span>
           }
         </span>
+        <button
+          type="button"
+          class="sidebar__logout"
+          aria-label="Cerrar sesión"
+          title="Cerrar sesión"
+          (click)="cerrarSesion()"
+        >
+          <i class="pi pi-sign-out" aria-hidden="true"></i>
+        </button>
       </div>
     }
   </aside>

@@ -1,0 +1,58 @@
+// Composición del login. Tarjeta, campos, botones y avisos son del sistema de diseño global.
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--ds-space-5) var(--ds-space-4);
+  background: var(--ds-bg);
+
+  &__panel {
+    display: grid;
+    gap: var(--ds-space-5);
+    width: 100%;
+    max-width: 24rem;
+  }
+
+  &__brand {
+    justify-self: center;
+  }
+
+  &__title {
+    font-size: var(--ds-text-xl);
+    letter-spacing: -0.02em;
+  }
+
+  &__subtitle {
+    margin-top: var(--ds-space-1);
+    color: var(--ds-text-muted);
+  }
+
+  &__password {
+    position: relative;
+
+    .input {
+      padding-right: 3rem;
+    }
+  }
+
+  &__toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.25rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--ds-text-muted);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-radius: var(--ds-radius-sm);
+    transform: translateY(-50%);
+
+    &:hover {
+      color: var(--ds-text);
+    }
+  }
+}

@@ -8,19 +8,18 @@ export interface CurrentUser {
   apellidos?: string;
 }
 
-/** Clave de localStorage donde un proveedor de sesión (p. ej. un SSO) puede publicar el usuario. */
+/** Clave de localStorage donde la sesión publica el usuario. */
 export const USER_STORAGE_KEY = 'userLogged';
 
 /**
  * Proveedor del usuario actual (única fuente de identidad de la aplicación).
  *
- * La aplicación NO implementa autenticación. El email se resuelve, en este orden:
+ * El email se resuelve, en este orden:
  *  1. Un usuario fijado con `setUser()`.
  *  2. localStorage, clave `userLogged` (JSON con al menos `email`).
- *  3. `environment.currentUserEmail`.
+ *  3. `environment.currentUserEmail` (vacío en los entornos reales).
  *
- * PUNTO DE INTEGRACIÓN SSO: tras autenticar, llamar a `setUser({ email, ... })` (o escribir la
- * clave `userLogged`) y el resto de la aplicación (permisos, filtros de seguridad) lo usará.
+ * `AuthService` escribe la clave `userLogged` al iniciar sesión y la borra al cerrarla.
  */
 @Injectable({ providedIn: 'root' })
 export class CurrentUserService {

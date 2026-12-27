@@ -89,6 +89,25 @@
     font-size: var(--ds-text-xs);
     color: var(--ds-text-muted);
   }
+
+  &__logout {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-left: auto;
+    color: var(--ds-text-muted);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-radius: var(--ds-radius-sm);
+
+    &:hover {
+      color: var(--ds-text);
+      background: var(--ds-surface-hover);
+    }
+  }
 }
 
 .sidenav {

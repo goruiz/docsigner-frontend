@@ -26,7 +26,9 @@ import { UsuariosEntidadService } from '../services/usuarios-entidad.service';
 
 const NOMBRE = [Validators.required, Validadores.nombrePersona, Validators.maxLength(60)];
 
-const MENSAJES: Record<'nombres' | 'apellidos' | 'email' | 'permiso', MensajesError> = {
+type Campo = 'nombres' | 'apellidos' | 'email' | 'contrasena' | 'permiso';
+
+const MENSAJES: Record<Campo, MensajesError> = {
   nombres: {
     required: 'Ingrese los nombres.',
     nombre: 'Use solo letras (sin números ni símbolos).',
@@ -42,6 +44,10 @@ const MENSAJES: Record<'nombres' | 'apellidos' | 'email' | 'permiso', MensajesEr
     correo: 'Ingrese un email válido, p. ej. nombre@empresa.com.',
     email: 'Ingrese un email válido, p. ej. nombre@empresa.com.',
     maxlength: 'Máximo 200 caracteres.',
+  },
+  contrasena: {
+    required: 'Ingrese una contraseña.',
+    contrasena: 'Mínimo 8 caracteres, con mayúscula, minúscula y número.',
   },
   permiso: { required: 'Seleccione un permiso.' },
 };
@@ -87,6 +93,7 @@ export class UsuarioFormComponent implements OnInit {
         Validators.maxLength(200),
       ],
     }),
+    contrasena: new FormControl('', { nonNullable: true, validators: Validadores.contrasena }),
     permisoVisualizacionId: new FormControl<number | null>(null, Validators.required),
     estaActivo: new FormControl(true, { nonNullable: true }),
   });
@@ -94,6 +101,12 @@ export class UsuarioFormComponent implements OnInit {
   constructor() {
     effect(() => {
       const id = this.idUsuario();
+      // Obligatoria solo al crear; al editar, en blanco significa "sin cambio".
+      const { contrasena } = this.form.controls;
+      contrasena.setValidators(
+        id ? Validadores.contrasena : [Validators.required, Validadores.contrasena],
+      );
+      contrasena.updateValueAndValidity();
       if (id) {
         this.cargarUsuario(id);
       } else {
@@ -103,7 +116,7 @@ export class UsuarioFormComponent implements OnInit {
   }
 
   /** Mensaje de error del campo (solo tras tocarlo), o `null`. */
-  protected error(campo: 'nombres' | 'apellidos' | 'email' | 'permiso'): string | null {
+  protected error(campo: Campo): string | null {
     const control = this.form.controls[campo === 'permiso' ? 'permisoVisualizacionId' : campo];
     return control.touched ? mensajeError(control, MENSAJES[campo]) : null;
   }
@@ -194,8 +207,12 @@ export class UsuarioFormComponent implements OnInit {
   private buildUpdatePayload(id: number): UsuarioEntidadActualizar {
     const payload: Record<string, unknown> = { id };
     for (const [key, control] of Object.entries(this.form.controls)) {
-      if (control.dirty)
+      // La contraseña va tal cual (los espacios cuentan) y en blanco no se envía.
+      if (key === 'contrasena') {
+        if (control.value) payload[key] = control.value;
+      } else if (control.dirty) {
         payload[key] = typeof control.value === 'string' ? control.value.trim() : control.value;
+      }
     }
     return payload as UsuarioEntidadActualizar;
   }

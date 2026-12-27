@@ -29,6 +29,8 @@ export interface UsuarioEntidadCrear {
   nombres: string;
   apellidos: string;
   email: string;
+  /** Obligatoria al crear; al actualizar solo viaja si se quiere cambiar. */
+  contrasena?: string;
   permisoVisualizacionId: number;
   estaActivo: boolean;
 }

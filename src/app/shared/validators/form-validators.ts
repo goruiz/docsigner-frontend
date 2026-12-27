@@ -74,6 +74,14 @@ export const esListaCorreosValida = (valor: string): boolean =>
     .filter(Boolean)
     .every(esCorreoValido);
 
+/** Misma política que el backend: 8 a 100 caracteres con mayúscula, minúscula y número. */
+export const esContrasenaSegura = (valor: string): boolean =>
+  valor.length >= 8 &&
+  valor.length <= 100 &&
+  /\p{Lu}/u.test(valor) &&
+  /\p{Ll}/u.test(valor) &&
+  /\d/.test(valor);
+
 /** Construye un validador a partir de un predicado: los vacíos pasan, el error se llama `clave`. */
 const desde =
   (clave: string, esValido: (valor: string) => boolean): ValidatorFn =>
@@ -88,6 +96,7 @@ export const Validadores = {
   nombrePersona: desde('nombre', esNombreValido),
   correo: desde('correo', esCorreoValido),
   listaCorreos: desde('listaCorreos', esListaCorreosValida),
+  contrasena: desde('contrasena', esContrasenaSegura),
 } as const;
 
 /** Mensajes por clave de error; cada formulario declara los de sus campos (ver `mensajeError`). */

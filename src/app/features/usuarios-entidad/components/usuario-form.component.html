@@ -44,6 +44,33 @@
   </div>
 
   <div class="field">
+    <label for="usuario-contrasena">
+      Contraseña
+      @if (!idUsuario()) {
+        <span class="field__req">*</span>
+      }
+    </label>
+    <input
+      id="usuario-contrasena"
+      pInputText
+      type="password"
+      formControlName="contrasena"
+      maxlength="100"
+      autocomplete="new-password"
+    />
+    <span class="field__hint">
+      {{
+        idUsuario()
+          ? 'Déjela en blanco para no cambiarla.'
+          : 'Mínimo 8 caracteres, con mayúscula, minúscula y número.'
+      }}
+    </span>
+    @if (error('contrasena'); as mensaje) {
+      <app-field-error>{{ mensaje }}</app-field-error>
+    }
+  </div>
+
+  <div class="field">
     <label for="usuario-permiso">Permiso <span class="field__req">*</span></label>
     <p-select
       inputId="usuario-permiso"

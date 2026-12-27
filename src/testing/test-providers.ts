@@ -34,6 +34,12 @@ export function provideTestingBase(
   ];
 }
 
+/** JWT sin firma válida, con la caducidad indicada (en segundos desde ahora). */
+export function crearTokenDePrueba(segundos = 3600): string {
+  const exp = Math.floor(Date.now() / 1000) + segundos;
+  return `x.${btoa(JSON.stringify({ exp }))}.x`;
+}
+
 /** Respuesta con la envoltura estándar de la API. */
 export function envelope<T>(datos: T, codigo = 200, mensaje = 'OK') {
   return { datos, codigo, mensaje };

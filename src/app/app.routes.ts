@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard, invitadoGuard } from './core/auth/auth.guard';
 import { ShellComponent } from './layout/shell.component';
 
 /** Rutas conservadas del portal de origen para mantener las URL existentes. */
@@ -10,8 +11,17 @@ export const routes: Routes = [
     loadChildren: () => import('./features/firma/firma.routes').then((m) => m.FIRMA_ROUTES),
   },
   {
+    path: 'login',
+    title: 'Iniciar sesión | DocSigner',
+    canActivate: [invitadoGuard],
+    loadComponent: () =>
+      import('./features/auth/login-page.component').then((m) => m.LoginPageComponent),
+  },
+  {
     path: '',
     component: ShellComponent,
+    canActivate: [authGuard],
+    canActivateChild: [authGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'visualizador-solicitudes-docsigner' },
       {
