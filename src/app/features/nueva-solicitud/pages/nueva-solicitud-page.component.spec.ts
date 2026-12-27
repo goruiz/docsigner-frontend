@@ -161,7 +161,7 @@ describe('NuevaSolicitudPageComponent (asistente)', () => {
     await refrescar();
 
     expect(texto()).toContain('Revise los correos');
-    http.expectNone(`${TEST_API_URL.replace('/Gestion', '/api/equisigner')}/solicitud`);
+    http.expectNone(`${TEST_API_URL.replace('/Gestion', '/api/docsigner')}/solicitud`);
   });
 
   it('al crear la solicitud abre directamente la página de firma', async () => {

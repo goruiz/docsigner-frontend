@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DocSigner">
+  <rect width="64" height="64" rx="14" fill="#1e3fa0"/>
+  <path d="M21,13C21,22 21,31 21,40M21,13C53,9 55,42 21,40M13,51C21,46 27,55 35,51C41,48 45,52 52,49" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

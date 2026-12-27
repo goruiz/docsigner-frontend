@@ -84,7 +84,7 @@ describe('NativeApiClient', () => {
 
   afterEach(() => http.verify());
 
-  it('usa apiNativaBaseUrl (/api/equisigner) y no el prefijo /Gestion', () => {
+  it('usa apiNativaBaseUrl (/api/docsigner) y no el prefijo /Gestion', () => {
     api.get('firma-publica/abc').subscribe();
     const req = http.expectOne(`${TEST_NATIVA_API_URL}/firma-publica/abc`);
     expect(req.request.method).toBe('GET');

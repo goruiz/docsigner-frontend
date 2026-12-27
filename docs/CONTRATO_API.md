@@ -1,7 +1,7 @@
 # Contrato de la API consumida por el frontend
 
-Este documento describe, de forma exacta, lo que el frontend de Equisigner envía y espera de la API
-(`equisigner - Backend`). Fue obtenido leyendo el código de las pantallas migradas; el backend debe
+Este documento describe, de forma exacta, lo que el frontend de DocSigner envía y espera de la API
+(`docsigner - Backend`). Fue obtenido leyendo el código de las pantallas migradas; el backend debe
 alinearse con él. Los tipos TypeScript equivalentes están en:
 
 - `src/app/shared/models/api.models.ts` (envoltura, paginación, catálogo)
@@ -318,13 +318,13 @@ Para `Crear`, `Actualizar`, `Eliminar`, `Agregar*` y `Quitar*` el frontend **no 
 respuesta**: considera éxito cualquier respuesta 2xx (se recomienda `{ "datos": null, "codigo": 200, "mensaje": "..." }`)
 y error cualquier otra, mostrando `message`/`mensaje` del cuerpo si existe.
 
-## 8. Nueva solicitud (API nativa, `/api/equisigner`)
+## 8. Nueva solicitud (API nativa, `/api/docsigner`)
 
 A diferencia de `/Gestion`, la API nativa **no usa la envoltura** `{ datos, codigo, mensaje }`: el éxito es el DTO directo y los
 errores son códigos HTTP reales con cuerpo `{ "mensaje": "...", "errores": [...]? }` (400 validación o regla de negocio, 404 no
 encontrado). El frontend muestra `mensaje` (ver `errorDetail`).
 
-### 8.1 `POST /api/equisigner/solicitud`
+### 8.1 `POST /api/docsigner/solicitud`
 
 Cuerpo: `{ "entidadId": "guid", "identificacion": "", "email": "", "celular": "", "codigo": "", "envioLink": 0|1, "emailNotificantes": "", "archivo": ["<pdf en base64>"] }`
 (`codigo` y `emailNotificantes` solo si no están vacíos; hasta 10 PDF de 20 MB). `entidadId` se elige del catálogo `Entidad/Buscar`.

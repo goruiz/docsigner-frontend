@@ -2,25 +2,25 @@ import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 
 /**
- * Tema de Equisigner: Aura + paleta corporativa. Es, junto con `src/styles/_tokens.scss`, la fuente de
+ * Tema de DocSigner: Aura + paleta corporativa. Es, junto con `src/styles/_tokens.scss`, la fuente de
  * verdad del diseño:
  *  · AQUÍ: la paleta de marca (`primary`), la escala de neutros (`surface`) y el aspecto de los
  *    componentes de PrimeNG. Cambiar `primary` re-colorea botones, foco, selección, enlaces y marca.
  *  · EN `_tokens.scss`: tipografía, espaciado, radios, sombras y tonos de estado. Los radios de este
- *    preset leen `--eq-radius-*` para que PrimeNG y el CSS propio nunca se desincronicen.
+ *    preset leen `--ds-radius-*` para que PrimeNG y el CSS propio nunca se desincronicen.
  *
  * Contraste (WCAG AA): texto blanco sobre `primary.500` ≈ 6:1; `surface.600` (texto atenuado) sobre
  * blanco ≈ 7:1.
  */
-export const EquisignerPreset = definePreset(Aura, {
+export const DocSignerPreset = definePreset(Aura, {
   primitive: {
     borderRadius: {
       none: '0',
-      xs: 'var(--eq-radius-xs)',
-      sm: 'var(--eq-radius-sm)',
-      md: 'var(--eq-radius-md)',
-      lg: 'var(--eq-radius-lg)',
-      xl: 'var(--eq-radius-xl)',
+      xs: 'var(--ds-radius-xs)',
+      sm: 'var(--ds-radius-sm)',
+      md: 'var(--ds-radius-md)',
+      lg: 'var(--ds-radius-lg)',
+      xl: 'var(--ds-radius-xl)',
     },
   },
   semantic: {

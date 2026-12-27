@@ -26,7 +26,7 @@ import { EmptyStateComponent } from './empty-state.component';
               title="Necesita ser un administrador para usar esta vista"
               text="Su usuario no tiene permisos de administración. Si cree que es un error, solicite el acceso a un administrador."
             >
-              <a class="link" routerLink="/visualizador-solicitudes-equisigner">
+              <a class="link" routerLink="/visualizador-solicitudes-docsigner">
                 <i class="pi pi-arrow-left" aria-hidden="true"></i> Volver a Consulta de Solicitudes
               </a>
             </app-empty-state>

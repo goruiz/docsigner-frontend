@@ -50,7 +50,7 @@ export class ApiClient {
 }
 
 /**
- * Cliente HTTP de la API nativa (`APP_CONFIG.apiNativaBaseUrl`, p. ej. `/api/equisigner`), distinta del prefijo
+ * Cliente HTTP de la API nativa (`APP_CONFIG.apiNativaBaseUrl`, p. ej. `/api/docsigner`), distinta del prefijo
  * `/Gestion` que usa `ApiClient`. Lo usa la página pública de firma. Mismo contrato que `ApiClient`.
  */
 @Injectable({ providedIn: 'root' })

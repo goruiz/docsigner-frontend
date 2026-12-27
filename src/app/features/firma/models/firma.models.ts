@@ -1,4 +1,4 @@
-/** Estado de la solicitud tal como lo informa `GET /api/equisigner/firma-publica/{id}`. */
+/** Estado de la solicitud tal como lo informa `GET /api/docsigner/firma-publica/{id}`. */
 export type EstadoFirma =
   | 'Pendiente'
   | 'Firmada'

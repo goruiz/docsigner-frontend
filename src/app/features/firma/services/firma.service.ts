@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { NativeApiClient } from '../../../core/api/api-client';
 import { FirmarPeticion, FirmaResultado, FirmaSolicitud } from '../models/firma.models';
 
-/** Acceso a los endpoints públicos de firma (`/api/equisigner/firma-publica/{guid}`). El firmante se identifica solo por el Guid del enlace. */
+/** Acceso a los endpoints públicos de firma (`/api/docsigner/firma-publica/{guid}`). El firmante se identifica solo por el Guid del enlace. */
 @Injectable({ providedIn: 'root' })
 export class FirmaService {
   private readonly api = inject(NativeApiClient);

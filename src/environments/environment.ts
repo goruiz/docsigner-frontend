@@ -4,8 +4,8 @@ import { Environment } from './environment.model';
 export const environment: Environment = {
   production: false,
   name: 'local',
-  // Perfil `https` de launchSettings.json del backend (equisigner - Backend).
+  // Perfil `https` de launchSettings.json del backend (docsigner - Backend).
   apiBaseUrl: 'https://localhost:7164/Gestion',
-  apiNativaBaseUrl: 'https://localhost:7164/api/equisigner',
-  currentUserEmail: 'admin@equisigner.example',
+  apiNativaBaseUrl: 'https://localhost:7164/api/docsigner',
+  currentUserEmail: 'admin@docsigner.example',
 };

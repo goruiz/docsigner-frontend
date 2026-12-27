@@ -29,7 +29,7 @@ import { SolicitudFiltros } from '../models/solicitud.models';
         <p-button
           label="Nueva solicitud"
           icon="pi pi-plus"
-          routerLink="/nueva-solicitud-equisigner"
+          routerLink="/nueva-solicitud-docsigner"
         />
       </app-page-header>
 

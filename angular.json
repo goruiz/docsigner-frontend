@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "equisigner": {
+    "docsigner": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -95,13 +95,13 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "equisigner:build:production"
+              "buildTarget": "docsigner:build:production"
             },
             "development": {
-              "buildTarget": "equisigner:build:development"
+              "buildTarget": "docsigner:build:development"
             },
             "qa": {
-              "buildTarget": "equisigner:build:qa"
+              "buildTarget": "docsigner:build:qa"
             }
           },
           "defaultConfiguration": "development"

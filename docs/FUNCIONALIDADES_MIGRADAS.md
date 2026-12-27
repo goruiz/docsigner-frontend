@@ -1,15 +1,15 @@
 # Funcionalidades migradas
 
-Origen: módulos Equisigner del Portal Interno (solo lectura). Esta aplicación es independiente: no referencia al
+Origen: módulos DocSigner del Portal Interno (solo lectura). Esta aplicación es independiente: no referencia al
 portal, a `sso-conector`, a su módulo de autenticación ni a sus URLs.
 
 ## Pantallas
 
 | Pantalla | Ruta | Contenido migrado |
 |---|---|---|
-| Consulta de Solicitudes | `/visualizador-solicitudes-equisigner` | Caja de filtros (Solicitud ID, Identificación, rango de fechas `dd/mm/yy`, Estado, Entidad con búsqueda; botones Buscar y Limpiar), tabla lazy (ID, Identificación, Email, Entidad, Estado, Fecha Ingreso, Acciones) con paginador 10/20/50 y botón Descargar |
-| Usuarios Entidad | `/gestion-usuarios-entidad-equisigner` | Tabla lazy con filtros por columna (Nombres, Apellidos, Email, Estado), indicador "Mostrando x a y de z registros", Permiso, editar y eliminar; botón Nuevo; diálogo con formulario (Nombres, Apellidos, Email, Permiso, Estado) |
-| Grupos | `/gestion-grupos-equisigner` | Tabla lazy con filtros (Nombre, Estado), acciones Gestionar entidades / usuarios, Editar, Eliminar; botón Nuevo; diálogo de formulario (Nombre, Estado); diálogos "Entidades del grupo" y "Usuarios del grupo" (selector de no asignados + Agregar, tabla con búsqueda global, filtro de estado, etiqueta Activo/Inactivo e interruptor de asignación) |
+| Consulta de Solicitudes | `/visualizador-solicitudes-docsigner` | Caja de filtros (Solicitud ID, Identificación, rango de fechas `dd/mm/yy`, Estado, Entidad con búsqueda; botones Buscar y Limpiar), tabla lazy (ID, Identificación, Email, Entidad, Estado, Fecha Ingreso, Acciones) con paginador 10/20/50 y botón Descargar |
+| Usuarios Entidad | `/gestion-usuarios-entidad-docsigner` | Tabla lazy con filtros por columna (Nombres, Apellidos, Email, Estado), indicador "Mostrando x a y de z registros", Permiso, editar y eliminar; botón Nuevo; diálogo con formulario (Nombres, Apellidos, Email, Permiso, Estado) |
+| Grupos | `/gestion-grupos-docsigner` | Tabla lazy con filtros (Nombre, Estado), acciones Gestionar entidades / usuarios, Editar, Eliminar; botón Nuevo; diálogo de formulario (Nombre, Estado); diálogos "Entidades del grupo" y "Usuarios del grupo" (selector de no asignados + Agregar, tabla con búsqueda global, filtro de estado, etiqueta Activo/Inactivo e interruptor de asignación) |
 
 Comportamientos conservados: textos y toasts (`Filtros aplicados`, `Filtros limpiados`, `Sin resultados`,
 `Acceso restringido`, `Sesión inválida`, `Sin permisos`, `Error de permisos`, `Sin documentos`, `Formulario inválido`,
@@ -22,10 +22,10 @@ se mantiene tal cual (ver `CONTRATO_API.md`).
 
 ## Diálogo de detalle de solicitud (módulo de notificaciones)
 
-En el portal, `solicitud-equisigner-dialog-component` no pertenece al módulo Equisigner: lo abre la tabla de *eventos
+En el portal, `solicitud-docsigner-dialog-component` no pertenece al módulo DocSigner: lo abre la tabla de *eventos
 de notificaciones* (otra API, `api_notificaciones_middleware`) con el botón "Estado Solicitud", pasando el GUID
 (`parametros['IDFIRMA']`) y los parámetros del evento (AGENTE, NOMBRES, POLIZA, ENDOSO, RAMO). Esa lista de eventos
-no es Equisigner y no se migró.
+no es DocSigner y no se migró.
 
 Decisión: el diálogo y su servicio **sí se migraron** como pieza reutilizable de `features/solicitudes`, sin añadir
 funcionalidad nueva a las pantallas:

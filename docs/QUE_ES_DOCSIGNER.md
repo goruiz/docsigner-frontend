@@ -1,4 +1,4 @@
-# Qué es Equisigner
+# Qué es DocSigner
 
 Es un sistema de **firma electrónica de documentos**. Una empresa de seguros lo usa para que sus clientes firmen documentos (por ejemplo, pólizas o contratos) sin ir en persona.
 

@@ -6,7 +6,7 @@ import { providePrimeNG } from 'primeng/config';
 import { DialogService } from 'primeng/dynamicdialog';
 import { routes } from './app.routes';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
-import { EquisignerPreset } from './core/theme/equisigner.preset';
+import { DocSignerPreset } from './core/theme/docsigner.preset';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -14,7 +14,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })),
     provideHttpClient(withFetch(), withInterceptors([errorInterceptor])),
     providePrimeNG({
-      theme: { preset: EquisignerPreset, options: { darkModeSelector: '.app-dark' } },
+      theme: { preset: DocSignerPreset, options: { darkModeSelector: '.app-dark' } },
     }),
     MessageService,
     ConfirmationService,

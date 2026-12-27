@@ -1,7 +1,7 @@
 @use 'mixins' as m;
 
 // ═════════════════════════════════════════════════════════════════════════════
-//  BIBLIOTECA DE COMPONENTES — clases reutilizables (BEM) que consumen solo `var(--eq-*)`.
+//  BIBLIOTECA DE COMPONENTES — clases reutilizables (BEM) que consumen solo `var(--ds-*)`.
 //  Índice: tonos · tarjeta/panel · formularios · botones · acciones · avisos · insignias ·
 //          estado vacío · detalle · pasos · carga de archivos · selector segmentado · visor ·
 //          barras de herramientas · tablas · carga (spinner/skeleton)
@@ -24,16 +24,16 @@
 
 // ───────────────────────── Tarjeta y panel ─────────────────────────
 .card {
-  background: var(--eq-surface);
-  border: 1px solid var(--eq-border);
-  border-radius: var(--eq-radius-lg);
-  box-shadow: var(--eq-shadow-xs);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-xs);
 
   &--pad {
-    padding: var(--eq-space-6);
+    padding: var(--ds-space-6);
 
     @include m.down(m.$bp-sm) {
-      padding: var(--eq-space-4);
+      padding: var(--ds-space-4);
     }
   }
 
@@ -45,18 +45,18 @@
   &__title {
     display: flex;
     align-items: center;
-    gap: var(--eq-space-2);
-    margin-bottom: var(--eq-space-4);
-    font-size: var(--eq-text-lg);
+    gap: var(--ds-space-2);
+    margin-bottom: var(--ds-space-4);
+    font-size: var(--ds-text-lg);
   }
 }
 
 // Bloque hundido dentro de una tarjeta o diálogo (agrupa datos o controles relacionados).
 .panel {
-  padding: var(--eq-space-4) var(--eq-space-5);
-  border: 1px solid var(--eq-border);
-  border-radius: var(--eq-radius-md);
-  background: var(--eq-surface-sunken);
+  padding: var(--ds-space-4) var(--ds-space-5);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-sunken);
 
   &--danger {
     border-color: var(--tone-border);
@@ -66,12 +66,12 @@
   &__title {
     display: flex;
     align-items: center;
-    gap: var(--eq-space-2);
-    margin-bottom: var(--eq-space-3);
-    font-size: var(--eq-text-md);
+    gap: var(--ds-space-2);
+    margin-bottom: var(--ds-space-3);
+    font-size: var(--ds-text-md);
 
     i {
-      color: var(--eq-brand);
+      color: var(--ds-brand);
     }
   }
 }
@@ -85,26 +85,26 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--eq-space-2);
+  gap: var(--ds-space-2);
   min-width: 0;
 
   > label {
-    font-size: var(--eq-text-sm);
+    font-size: var(--ds-text-sm);
     font-weight: 600;
   }
 
   &__hint {
-    font-size: var(--eq-text-sm);
-    color: var(--eq-text-muted);
+    font-size: var(--ds-text-sm);
+    color: var(--ds-text-muted);
   }
 
   &__error {
     display: flex;
     align-items: flex-start;
     gap: 0.375rem;
-    font-size: var(--eq-text-sm);
+    font-size: var(--ds-text-sm);
     font-weight: 500;
-    color: var(--eq-danger-ink);
+    color: var(--ds-danger-ink);
 
     i {
       margin-top: 0.15em;
@@ -113,7 +113,7 @@
 
   &__req {
     margin-left: 0.125rem;
-    color: var(--eq-danger);
+    color: var(--ds-danger);
   }
 
   &--full {
@@ -129,7 +129,7 @@
 // Rejilla de campos: se adapta sola (filtros) o fija a N columnas (formularios largos).
 .form-grid {
   display: grid;
-  gap: var(--eq-space-4);
+  gap: var(--ds-space-4);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.25rem), 1fr));
 
   &--2 {
@@ -146,7 +146,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--eq-space-4);
+  gap: var(--ds-space-4);
 
   &__text {
     display: flex;
@@ -159,8 +159,8 @@
   }
 
   &__hint {
-    font-size: var(--eq-text-sm);
-    color: var(--eq-text-muted);
+    font-size: var(--ds-text-sm);
+    color: var(--ds-text-muted);
   }
 }
 
@@ -169,28 +169,28 @@
   width: 100%;
   padding: 0.625rem 0.875rem;
   font: inherit;
-  color: var(--eq-text);
-  background: var(--eq-surface);
-  border: 1px solid var(--eq-border-strong);
-  border-radius: var(--eq-radius-md);
-  transition: border-color var(--eq-duration) var(--eq-ease);
+  color: var(--ds-text);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-md);
+  transition: border-color var(--ds-duration) var(--ds-ease);
 
   &:hover {
     border-color: var(--p-surface-400);
   }
 
   &:focus-visible {
-    border-color: var(--eq-brand);
+    border-color: var(--ds-brand);
     outline-offset: 0;
   }
 
   &[aria-invalid='true'] {
-    border-color: var(--eq-danger);
+    border-color: var(--ds-danger);
   }
 
   &--otp {
     max-width: 15rem;
-    font-size: var(--eq-text-xl);
+    font-size: var(--ds-text-xl);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.35em;
   }
@@ -204,20 +204,20 @@ textarea.input {
 .check-card {
   display: flex;
   align-items: flex-start;
-  gap: var(--eq-space-3);
-  padding: var(--eq-space-4);
-  background: var(--eq-surface);
-  border: 1px solid var(--eq-border);
-  border-radius: var(--eq-radius-lg);
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-4);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
   cursor: pointer;
   transition:
-    border-color var(--eq-duration) var(--eq-ease),
-    background var(--eq-duration) var(--eq-ease);
+    border-color var(--ds-duration) var(--ds-ease),
+    background var(--ds-duration) var(--ds-ease);
 
   &:hover,
   &:has(input:checked) {
-    border-color: var(--eq-brand-border);
-    background: var(--eq-brand-soft);
+    border-color: var(--ds-brand-border);
+    background: var(--ds-brand-soft);
   }
 
   input {
@@ -225,7 +225,7 @@ textarea.input {
     width: 1.375rem;
     height: 1.375rem;
     margin-top: 0.1rem;
-    accent-color: var(--eq-brand);
+    accent-color: var(--ds-brand);
   }
 }
 
@@ -235,7 +235,7 @@ textarea.input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--eq-space-2);
+  gap: var(--ds-space-2);
   min-height: 2.5rem;
   padding: 0.5rem 1rem;
   font: inherit;
@@ -244,11 +244,11 @@ textarea.input {
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
-  border-radius: var(--eq-radius-md);
+  border-radius: var(--ds-radius-md);
   transition:
-    background var(--eq-duration) var(--eq-ease),
-    border-color var(--eq-duration) var(--eq-ease),
-    color var(--eq-duration) var(--eq-ease);
+    background var(--ds-duration) var(--ds-ease),
+    border-color var(--ds-duration) var(--ds-ease),
+    color var(--ds-duration) var(--ds-ease);
 
   &:disabled {
     opacity: 0.5;
@@ -256,57 +256,57 @@ textarea.input {
   }
 
   &--primary {
-    background: var(--eq-gradient-brand);
-    color: var(--eq-on-brand);
-    box-shadow: var(--eq-shadow-brand);
+    background: var(--ds-gradient-brand);
+    color: var(--ds-on-brand);
+    box-shadow: var(--ds-shadow-brand);
 
     &:hover:not(:disabled) {
-      background: var(--eq-gradient-brand-hover);
+      background: var(--ds-gradient-brand-hover);
     }
   }
 
   &--secondary {
-    background: var(--eq-surface);
-    color: var(--eq-text);
-    border-color: var(--eq-border-strong);
+    background: var(--ds-surface);
+    color: var(--ds-text);
+    border-color: var(--ds-border-strong);
 
     &:hover:not(:disabled) {
-      background: var(--eq-surface-hover);
+      background: var(--ds-surface-hover);
     }
   }
 
   &--danger {
-    background: var(--eq-danger);
+    background: var(--ds-danger);
     color: #fff;
 
     &:hover:not(:disabled) {
-      background: var(--eq-danger-ink);
+      background: var(--ds-danger-ink);
     }
   }
 
   &--ghost {
     background: transparent;
-    color: var(--eq-text-muted);
+    color: var(--ds-text-muted);
 
     &:hover:not(:disabled) {
-      background: var(--eq-surface-hover);
-      color: var(--eq-text);
+      background: var(--ds-surface-hover);
+      color: var(--ds-text);
     }
   }
 
   &--ghost-danger {
     background: transparent;
-    color: var(--eq-danger-ink);
+    color: var(--ds-danger-ink);
 
     &:hover:not(:disabled) {
-      background: var(--eq-danger-soft);
+      background: var(--ds-danger-soft);
     }
   }
 
   &--lg {
     min-height: 3rem;
     padding: 0.75rem 1.5rem;
-    font-size: var(--eq-text-lg);
+    font-size: var(--ds-text-lg);
   }
 
   &--block {
@@ -320,7 +320,7 @@ textarea.input {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--eq-space-2);
+  gap: var(--ds-space-2);
 
   // Diálogos y formularios: [Cancelar, Guardar] alineados a la derecha; en móvil, Guardar arriba.
   &--end {
@@ -333,18 +333,18 @@ textarea.input {
 
   // Línea separadora sobre los botones del pie de un formulario.
   &--divided {
-    margin-top: var(--eq-space-2);
-    padding-top: var(--eq-space-5);
-    border-top: 1px solid var(--eq-border);
+    margin-top: var(--ds-space-2);
+    padding-top: var(--ds-space-5);
+    border-top: 1px solid var(--ds-border);
   }
 
   // Siempre visible al pie de la pantalla (por encima de la barra de navegación móvil).
   &--sticky {
     position: sticky;
-    bottom: var(--eq-sticky-offset);
+    bottom: var(--ds-sticky-offset);
     z-index: 5;
-    padding-block: var(--eq-space-3);
-    background: linear-gradient(to top, var(--eq-bg) 65%, transparent);
+    padding-block: var(--ds-space-3);
+    background: linear-gradient(to top, var(--ds-bg) 65%, transparent);
   }
 
   @include m.down(m.$bp-sm) {
@@ -368,12 +368,12 @@ textarea.input {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--eq-space-3);
-  padding: var(--eq-space-3) var(--eq-space-4);
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3) var(--ds-space-4);
   color: var(--tone-ink);
   background: var(--tone-soft);
   border: 1px solid var(--tone-border);
-  border-radius: var(--eq-radius-md);
+  border-radius: var(--ds-radius-md);
 
   > p {
     flex: 1 1 14rem;
@@ -386,14 +386,14 @@ textarea.input {
   align-items: center;
   gap: 0.375rem;
   padding: 0.125rem 0.625rem;
-  font-size: var(--eq-text-xs);
+  font-size: var(--ds-text-xs);
   font-weight: 600;
   line-height: 1.5;
   white-space: nowrap;
   color: var(--tone-ink);
   background: var(--tone-soft);
   border: 1px solid var(--tone-border);
-  border-radius: var(--eq-radius-full);
+  border-radius: var(--ds-radius-full);
 
   // Punto de color: refuerza el estado sin depender solo del tono.
   &--dot::before {
@@ -410,8 +410,8 @@ textarea.input {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--eq-space-2);
-  padding: var(--eq-space-10) var(--eq-space-4);
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-10) var(--ds-space-4);
   text-align: center;
 
   &__icon {
@@ -419,7 +419,7 @@ textarea.input {
     place-items: center;
     width: 3.5rem;
     height: 3.5rem;
-    margin-bottom: var(--eq-space-1);
+    margin-bottom: var(--ds-space-1);
     font-size: 1.5rem;
     color: var(--tone-ink);
     background: var(--tone-soft);
@@ -428,7 +428,7 @@ textarea.input {
   }
 
   &__title {
-    font-size: var(--eq-text-lg);
+    font-size: var(--ds-text-lg);
     font-weight: 700;
     letter-spacing: -0.01em;
 
@@ -440,26 +440,26 @@ textarea.input {
 
   &__text {
     max-width: 28rem;
-    color: var(--eq-text-muted);
+    color: var(--ds-text-muted);
   }
 
   // Contenido adicional bajo el mensaje (p. ej. el visor del documento firmado).
   &__extra {
     align-self: stretch;
-    margin-top: var(--eq-space-4);
+    margin-top: var(--ds-space-4);
     text-align: left;
   }
 
   // Variante en tarjeta, para estados terminales de pantalla completa (firma pública).
   &--card {
-    padding-inline: var(--eq-space-5);
-    background: var(--eq-surface);
-    border: 1px solid var(--eq-border);
-    border-radius: var(--eq-radius-lg);
-    box-shadow: var(--eq-shadow-xs);
+    padding-inline: var(--ds-space-5);
+    background: var(--ds-surface);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-lg);
+    box-shadow: var(--ds-shadow-xs);
 
     .empty-state__title {
-      font-size: var(--eq-text-xl);
+      font-size: var(--ds-text-xl);
     }
   }
 }
@@ -467,7 +467,7 @@ textarea.input {
 // ───────────────────────── Lista de detalle (término / valor) ─────────────────────────
 .detail-list {
   display: grid;
-  gap: var(--eq-space-4) var(--eq-space-6);
+  gap: var(--ds-space-4) var(--ds-space-6);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 
   > div {
@@ -475,11 +475,11 @@ textarea.input {
   }
 
   dt {
-    font-size: var(--eq-text-xs);
+    font-size: var(--ds-text-xs);
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: var(--eq-text-muted);
+    color: var(--ds-text-muted);
   }
 
   dd {
@@ -493,9 +493,9 @@ textarea.input {
 .step-title {
   display: flex;
   align-items: center;
-  gap: var(--eq-space-3);
-  margin-bottom: var(--eq-space-4);
-  font-size: var(--eq-text-lg);
+  gap: var(--ds-space-3);
+  margin-bottom: var(--ds-space-4);
+  font-size: var(--ds-text-lg);
 
   // Recibe el foco por código al cambiar de paso: sin recuadro.
   &:focus {
@@ -508,10 +508,10 @@ textarea.input {
     flex: none;
     width: 1.75rem;
     height: 1.75rem;
-    font-size: var(--eq-text-sm);
+    font-size: var(--ds-text-sm);
     font-weight: 700;
-    color: var(--eq-on-brand);
-    background: var(--eq-brand);
+    color: var(--ds-on-brand);
+    background: var(--ds-brand);
     border-radius: 50%;
   }
 }
@@ -520,7 +520,7 @@ textarea.input {
 // Lista de pasos con progreso. Los ya recorridos son botones que permiten volver atrás.
 .stepper {
   display: flex;
-  gap: var(--eq-space-2);
+  gap: var(--ds-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -534,30 +534,30 @@ textarea.input {
       content: '';
       display: block;
       height: 0.25rem;
-      margin-top: var(--eq-space-2);
-      background: var(--eq-border);
-      border-radius: var(--eq-radius-full);
+      margin-top: var(--ds-space-2);
+      background: var(--ds-border);
+      border-radius: var(--ds-radius-full);
     }
 
     &--done::after,
     &--current::after {
-      background: var(--eq-brand);
+      background: var(--ds-brand);
     }
   }
 
   &__button {
     display: flex;
     align-items: center;
-    gap: var(--eq-space-2);
+    gap: var(--ds-space-2);
     width: 100%;
-    padding: var(--eq-space-1) 0;
+    padding: var(--ds-space-1) 0;
     font: inherit;
     font-weight: 600;
-    color: var(--eq-text-muted);
+    color: var(--ds-text-muted);
     text-align: left;
     background: none;
     border: 0;
-    border-radius: var(--eq-radius-sm);
+    border-radius: var(--ds-radius-sm);
 
     &:enabled {
       cursor: pointer;
@@ -574,27 +574,27 @@ textarea.input {
     flex: none;
     width: 1.625rem;
     height: 1.625rem;
-    font-size: var(--eq-text-sm);
-    color: var(--eq-text-muted);
-    background: var(--eq-surface);
-    border: 1px solid var(--eq-border-strong);
+    font-size: var(--ds-text-sm);
+    color: var(--ds-text-muted);
+    background: var(--ds-surface);
+    border: 1px solid var(--ds-border-strong);
     border-radius: 50%;
   }
 
   &__item--current &__button {
-    color: var(--eq-text);
+    color: var(--ds-text);
   }
 
   &__item--current &__num {
-    color: var(--eq-on-brand);
-    background: var(--eq-brand);
-    border-color: var(--eq-brand);
+    color: var(--ds-on-brand);
+    background: var(--ds-brand);
+    border-color: var(--ds-brand);
   }
 
   &__item--done &__num {
-    color: var(--eq-brand-ink);
-    background: var(--eq-brand-soft);
-    border-color: var(--eq-brand-border);
+    color: var(--ds-brand-ink);
+    background: var(--ds-brand-soft);
+    border-color: var(--ds-brand-border);
   }
 
   // En pantallas estrechas solo se rotula el paso actual.
@@ -615,26 +615,26 @@ textarea.input {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--eq-space-1);
-  padding: var(--eq-space-8) var(--eq-space-4);
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-8) var(--ds-space-4);
   text-align: center;
   cursor: pointer;
-  background: var(--eq-surface-sunken);
-  border: 2px dashed var(--eq-border-strong);
-  border-radius: var(--eq-radius-lg);
+  background: var(--ds-surface-sunken);
+  border: 2px dashed var(--ds-border-strong);
+  border-radius: var(--ds-radius-lg);
   transition:
-    border-color var(--eq-duration) var(--eq-ease),
-    background var(--eq-duration) var(--eq-ease);
+    border-color var(--ds-duration) var(--ds-ease),
+    background var(--ds-duration) var(--ds-ease);
 
   &:hover,
   &:focus-within,
   &--active {
-    background: var(--eq-brand-soft);
-    border-color: var(--eq-brand);
+    background: var(--ds-brand-soft);
+    border-color: var(--ds-brand);
   }
 
   &--error {
-    border-color: var(--eq-danger);
+    border-color: var(--ds-danger);
   }
 
   &__input {
@@ -649,12 +649,12 @@ textarea.input {
     place-items: center;
     width: 3rem;
     height: 3rem;
-    margin-bottom: var(--eq-space-1);
+    margin-bottom: var(--ds-space-1);
     font-size: 1.4rem;
-    color: var(--eq-brand);
-    background: var(--eq-surface);
+    color: var(--ds-brand);
+    background: var(--ds-surface);
     border-radius: 50%;
-    box-shadow: var(--eq-shadow-sm);
+    box-shadow: var(--ds-shadow-sm);
   }
 
   &__title {
@@ -662,15 +662,15 @@ textarea.input {
   }
 
   &__hint {
-    font-size: var(--eq-text-sm);
-    color: var(--eq-text-muted);
+    font-size: var(--ds-text-sm);
+    color: var(--ds-text-muted);
   }
 }
 
 .file-list {
   display: flex;
   flex-direction: column;
-  gap: var(--eq-space-2);
+  gap: var(--ds-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -679,14 +679,14 @@ textarea.input {
 .file-item {
   display: flex;
   align-items: center;
-  gap: var(--eq-space-3);
-  padding: var(--eq-space-2) var(--eq-space-2) var(--eq-space-2) var(--eq-space-4);
-  border: 1px solid var(--eq-border);
-  border-radius: var(--eq-radius-md);
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2) var(--ds-space-4);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
 
   &__icon {
     font-size: 1.25rem;
-    color: var(--eq-danger);
+    color: var(--ds-danger);
   }
 
   &__name {
@@ -699,8 +699,8 @@ textarea.input {
   }
 
   &__size {
-    font-size: var(--eq-text-sm);
-    color: var(--eq-text-muted);
+    font-size: var(--ds-text-sm);
+    color: var(--ds-text-muted);
   }
 }
 
@@ -708,27 +708,27 @@ textarea.input {
 .segmented {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: var(--eq-space-1);
-  padding: var(--eq-space-1);
-  background: var(--eq-surface-hover);
-  border-radius: var(--eq-radius-md);
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-1);
+  background: var(--ds-surface-hover);
+  border-radius: var(--ds-radius-md);
 
   &__item {
     min-height: 2.5rem;
     padding: 0.375rem 1rem;
     font: inherit;
-    font-size: var(--eq-text-sm);
+    font-size: var(--ds-text-sm);
     font-weight: 600;
-    color: var(--eq-text-muted);
+    color: var(--ds-text-muted);
     cursor: pointer;
     background: transparent;
     border: 0;
-    border-radius: var(--eq-radius-sm);
+    border-radius: var(--ds-radius-sm);
 
     &[aria-pressed='true'] {
-      color: var(--eq-text);
-      background: var(--eq-surface);
-      box-shadow: var(--eq-shadow-xs);
+      color: var(--ds-text);
+      background: var(--ds-surface);
+      box-shadow: var(--ds-shadow-xs);
     }
   }
 }
@@ -736,7 +736,7 @@ textarea.input {
 // ───────────────────────── Visor de PDF ─────────────────────────
 .viewer {
   display: grid;
-  gap: var(--eq-space-3);
+  gap: var(--ds-space-3);
 
   &__frame {
     display: grid;
@@ -745,8 +745,8 @@ textarea.input {
     max-height: 46rem;
     overflow: hidden;
     background: var(--p-surface-200);
-    border: 1px solid var(--eq-border);
-    border-radius: var(--eq-radius-lg);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-lg);
   }
 
   &__object {
@@ -757,10 +757,10 @@ textarea.input {
 
   &__status {
     display: grid;
-    gap: var(--eq-space-3);
+    gap: var(--ds-space-3);
     place-content: center;
     justify-items: center;
-    padding: var(--eq-space-4);
+    padding: var(--ds-space-4);
     text-align: center;
   }
 }
@@ -771,7 +771,7 @@ textarea.input {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: var(--eq-space-4);
+  gap: var(--ds-space-4);
 
   > .field {
     flex: 1 1 16rem;
@@ -786,7 +786,7 @@ textarea.input {
   > i {
     position: absolute;
     left: 0.875rem;
-    color: var(--eq-text-subtle);
+    color: var(--ds-text-subtle);
     pointer-events: none;
   }
 
@@ -802,15 +802,15 @@ textarea.input {
 }
 
 .table-muted {
-  color: var(--eq-text-muted);
+  color: var(--ds-text-muted);
 }
 
 .table-id {
   max-width: 9rem;
   overflow: hidden;
-  font-family: var(--eq-font-mono);
-  font-size: var(--eq-text-sm);
-  color: var(--eq-text-muted);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-sm);
+  color: var(--ds-text-muted);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -818,7 +818,7 @@ textarea.input {
 .table-actions {
   display: flex;
   justify-content: flex-end;
-  gap: var(--eq-space-1);
+  gap: var(--ds-space-1);
   white-space: nowrap;
 }
 
@@ -831,36 +831,36 @@ textarea.input {
   display: inline-block;
   width: 1.125rem;
   height: 1.125rem;
-  border: 2px solid var(--eq-border-strong);
-  border-top-color: var(--eq-brand);
+  border: 2px solid var(--ds-border-strong);
+  border-top-color: var(--ds-brand);
   border-radius: 50%;
-  animation: eq-spin 0.8s linear infinite;
+  animation: ds-spin 0.8s linear infinite;
 }
 
 .skeleton {
   height: 5rem;
   background: linear-gradient(
     90deg,
-    var(--eq-surface-hover),
-    var(--eq-surface-sunken),
-    var(--eq-surface-hover)
+    var(--ds-surface-hover),
+    var(--ds-surface-sunken),
+    var(--ds-surface-hover)
   );
   background-size: 200% 100%;
-  border-radius: var(--eq-radius-lg);
-  animation: eq-shimmer 1.4s ease infinite;
+  border-radius: var(--ds-radius-lg);
+  animation: ds-shimmer 1.4s ease infinite;
 
   &--tall {
     height: 14rem;
   }
 }
 
-@keyframes eq-spin {
+@keyframes ds-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
-@keyframes eq-shimmer {
+@keyframes ds-shimmer {
   to {
     background-position: -200% 0;
   }

@@ -1,25 +1,25 @@
 # Sistema de diseño
 
-Todo el aspecto visual de Equisigner sale de **dos archivos** y de una biblioteca de clases reutilizables. Cambiar un valor en el origen se refleja en todas las pantallas (incluido PrimeNG y la página pública de firma).
+Todo el aspecto visual de DocSigner sale de **dos archivos** y de una biblioteca de clases reutilizables. Cambiar un valor en el origen se refleja en todas las pantallas (incluido PrimeNG y la página pública de firma).
 
 ## Dónde se cambia cada cosa
 
 | Quiero cambiar…                                         | Archivo                                    |
 | ------------------------------------------------------- | ------------------------------------------ |
-| El color de marca (botones, foco, enlaces, logotipo)    | `src/app/core/theme/equisigner.preset.ts` → `semantic.primary` |
-| La escala de grises (fondos, bordes, texto atenuado)    | `equisigner.preset.ts` → `colorScheme.light.surface` |
-| Aspecto de tablas, diálogos, botones de PrimeNG         | `equisigner.preset.ts` → `components`      |
+| El color de marca (botones, foco, enlaces, logotipo)    | `src/app/core/theme/docsigner.preset.ts` → `semantic.primary` |
+| La escala de grises (fondos, bordes, texto atenuado)    | `docsigner.preset.ts` → `colorScheme.light.surface` |
+| Aspecto de tablas, diálogos, botones de PrimeNG         | `docsigner.preset.ts` → `components`      |
 | Tipografía, espaciado, radios, sombras, tamaños de layout | `src/styles/_tokens.scss`                |
 | El color de un estado (éxito, aviso, error, info)       | `_tokens.scss` → mapa `$tones` (una línea) |
 | Cómo se ve una insignia, aviso, tarjeta, campo…         | `src/styles/_components.scss`              |
 
-**Regla de oro:** ningún componente usa colores, radios ni tamaños literales; solo `var(--eq-*)`. Si falta un valor, se añade como token.
+**Regla de oro:** ningún componente usa colores, radios ni tamaños literales; solo `var(--ds-*)`. Si falta un valor, se añade como token.
 
 ## Estructura de `src/styles/`
 
 ```
 styles.scss            punto de entrada (primeicons, tipografía Inter, y los parciales en orden)
-styles/_tokens.scss    variables CSS --eq-* (única fuente de verdad)
+styles/_tokens.scss    variables CSS --ds-* (única fuente de verdad)
 styles/_mixins.scss    puntos de ruptura (sm 640 · md 768 · lg 1024) y mixin de tonos
 styles/_base.scss      reinicio, tipografía base, foco, utilidades (.stack, .text-muted, .mono, .sr-only, .link)
 styles/_layout.scss    .page, .page-header, .brand
@@ -31,7 +31,7 @@ Los componentes solo tienen SCSS propio cuando es **composición exclusiva** de 
 
 ## Tipografía
 
-Inter (variable, autoalojada con `@fontsource-variable/inter`: sin peticiones a terceros). Escala: `--eq-text-xs … 2xl`; el cuerpo es `--eq-text-md` (15 px).
+Inter (variable, autoalojada con `@fontsource-variable/inter`: sin peticiones a terceros). Escala: `--ds-text-xs … 2xl`; el cuerpo es `--ds-text-md` (15 px).
 
 ## Biblioteca de componentes (clases)
 
@@ -60,7 +60,7 @@ Inter (variable, autoalojada con `@fontsource-variable/inter`: sin peticiones a 
 ## Layout y navegación
 
 - **≥ 1024 px:** barra lateral fija (marca, navegación agrupada en *Solicitudes* y *Administración*, usuario).
-- **< 1024 px:** barra superior (marca + usuario) y navegación inferior, al alcance del pulgar. Los elementos `sticky` inferiores se desplazan solos sobre ella (`--eq-sticky-offset`).
+- **< 1024 px:** barra superior (marca + usuario) y navegación inferior, al alcance del pulgar. Los elementos `sticky` inferiores se desplazan solos sobre ella (`--ds-sticky-offset`).
 
 ## Accesibilidad
 
@@ -68,7 +68,7 @@ Contraste AA en texto y estados (el ámbar usa el tinte 800); foco visible en to
 
 ## Modo oscuro
 
-`providePrimeNG` ya declara `darkModeSelector: '.app-dark'`. Como los tokens `--eq-*` derivan de `--p-surface-*` y `--p-primary-*`, solo hace falta definir `colorScheme.dark` en el preset para activarlo.
+`providePrimeNG` ya declara `darkModeSelector: '.app-dark'`. Como los tokens `--ds-*` derivan de `--p-surface-*` y `--p-primary-*`, solo hace falta definir `colorScheme.dark` en el preset para activarlo.
 
 ## Validación de formularios
 

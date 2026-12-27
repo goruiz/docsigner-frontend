@@ -12,12 +12,12 @@ src/app
 ├── app.ts / app.config.ts / app.routes.ts
 ├── core/
 │   ├── config/app-config.ts          APP_CONFIG: entorno activo inyectable
-│   ├── api/api-client.ts             ApiClient (apiBaseUrl, /Gestion) y NativeApiClient (apiNativaBaseUrl, /api/equisigner)
+│   ├── api/api-client.ts             ApiClient (apiBaseUrl, /Gestion) y NativeApiClient (apiNativaBaseUrl, /api/docsigner)
 │   ├── api/api-error.ts              ApiError, toApiError, errorDetail
 │   ├── interceptors/error.interceptor.ts   normaliza errores HTTP a ApiError
 │   ├── user/current-user.service.ts  usuario actual (punto de integración SSO)
 │   ├── permissions/                  PermissionsService + modelos (admin / filtros de seguridad)
-│   └── theme/equisigner.preset.ts    preset Aura con la paleta corporativa (fuente de verdad junto a `src/styles/_tokens.scss`)
+│   └── theme/docsigner.preset.ts    preset Aura con la paleta corporativa (fuente de verdad junto a `src/styles/_tokens.scss`)
 ├── shared/
 │   ├── models/api.models.ts          ApiResponse, PagedData, Catalogo
 │   ├── notifications/notification.service.ts   toast único (clave 'alert', 5 s)
@@ -35,7 +35,7 @@ src/app
 ## Decisiones principales
 
 ### Configuración y cliente API
-- `Environment` (tipado) define `apiBaseUrl` (incluye `/Gestion`), `apiNativaBaseUrl` (`/api/equisigner`), `currentUserEmail`, `production` y `name`.
+- `Environment` (tipado) define `apiBaseUrl` (incluye `/Gestion`), `apiNativaBaseUrl` (`/api/docsigner`), `currentUserEmail`, `production` y `name`.
   `angular.json` usa `fileReplacements` para `development`, `qa` y `production`; `environment.ts` es la base.
 - `ApiClient` es el único que construye URLs; los servicios de cada feature declaran rutas relativas
   (`'Grupo/GetByFilters'`) con tipos del contrato. Admite `DELETE` con cuerpo (`Quitar*`).
@@ -71,12 +71,12 @@ src/app
   son visibles mientras el grupo no sea `null`.
 - Los formularios de usuario y grupo se montan solo al abrir el diálogo (`@if`), de modo que no hay peticiones
   (p. ej. catálogo de permisos) hasta que se necesitan.
-- Rutas conservan los paths del portal (`visualizador-solicitudes-equisigner`, `gestion-usuarios-entidad-equisigner`,
-  `gestion-grupos-equisigner`) y se cargan de forma diferida.
+- Rutas conservan los paths del portal (`visualizador-solicitudes-docsigner`, `gestion-usuarios-entidad-docsigner`,
+  `gestion-grupos-docsigner`) y se cargan de forma diferida.
 
 ### Estilos
 El origen usaba primeflex + tailwind 3 + el tema Sakai. Ahora: `primeicons`, tipografía Inter autoalojada, el preset
-Aura con la paleta corporativa y `src/styles/` (tokens CSS `--eq-*`, base, layout y biblioteca de componentes BEM).
+Aura con la paleta corporativa y `src/styles/` (tokens CSS `--ds-*`, base, layout y biblioteca de componentes BEM).
 Los componentes no definen colores ni tamaños propios: consumen los tokens. Guía completa en
 [`SISTEMA_DE_DISENO.md`](SISTEMA_DE_DISENO.md).
 

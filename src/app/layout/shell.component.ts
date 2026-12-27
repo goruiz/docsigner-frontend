@@ -60,9 +60,9 @@ export class ShellComponent implements OnInit {
         {
           label: 'Consulta de Solicitudes',
           icon: 'pi pi-search',
-          path: '/visualizador-solicitudes-equisigner',
+          path: '/visualizador-solicitudes-docsigner',
         },
-        { label: 'Nueva solicitud', icon: 'pi pi-file-edit', path: '/nueva-solicitud-equisigner' },
+        { label: 'Nueva solicitud', icon: 'pi pi-file-edit', path: '/nueva-solicitud-docsigner' },
       ],
     },
     {
@@ -72,9 +72,9 @@ export class ShellComponent implements OnInit {
         {
           label: 'Usuarios Entidad',
           icon: 'pi pi-id-card',
-          path: '/gestion-usuarios-entidad-equisigner',
+          path: '/gestion-usuarios-entidad-docsigner',
         },
-        { label: 'Grupos', icon: 'pi pi-sitemap', path: '/gestion-grupos-equisigner' },
+        { label: 'Grupos', icon: 'pi pi-sitemap', path: '/gestion-grupos-docsigner' },
       ],
     },
   ];

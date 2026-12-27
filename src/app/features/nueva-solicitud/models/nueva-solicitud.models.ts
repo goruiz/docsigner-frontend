@@ -1,4 +1,4 @@
-/** Cuerpo de `POST /api/equisigner/solicitud` (`entidadId` es un Guid; `archivo` son PDF en Base64). */
+/** Cuerpo de `POST /api/docsigner/solicitud` (`entidadId` es un Guid; `archivo` son PDF en Base64). */
 export interface CrearSolicitudPeticion {
   entidadId: string;
   identificacion: string;

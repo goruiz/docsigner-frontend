@@ -18,10 +18,10 @@ $bp-lg: 64rem; // 1024 px · escritorio (aparece la barra lateral)
 
 // Define las variables locales de un tono de estado; las consumen badge, alert, empty-state y panel.
 @mixin tone($name) {
-  --tone: var(--eq-#{$name});
-  --tone-soft: var(--eq-#{$name}-soft);
-  --tone-border: var(--eq-#{$name}-border);
-  --tone-ink: var(--eq-#{$name}-ink);
+  --tone: var(--ds-#{$name});
+  --tone-soft: var(--ds-#{$name}-soft);
+  --tone-border: var(--ds-#{$name}-border);
+  --tone-ink: var(--ds-#{$name}-ink);
 }
 
 $tones: (success, warn, danger, info, neutral, brand);

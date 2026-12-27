@@ -18,12 +18,12 @@ describe('ShellComponent', () => {
       fixture.nativeElement.querySelectorAll('nav a'),
     ) as HTMLAnchorElement[];
     expect(links.map((a) => [a.textContent?.trim(), a.getAttribute('href')])).toEqual([
-      ['Consulta de Solicitudes', '/visualizador-solicitudes-equisigner'],
-      ['Nueva solicitud', '/nueva-solicitud-equisigner'],
-      ['Usuarios Entidad', '/gestion-usuarios-entidad-equisigner'],
-      ['Grupos', '/gestion-grupos-equisigner'],
+      ['Consulta de Solicitudes', '/visualizador-solicitudes-docsigner'],
+      ['Nueva solicitud', '/nueva-solicitud-docsigner'],
+      ['Usuarios Entidad', '/gestion-usuarios-entidad-docsigner'],
+      ['Grupos', '/gestion-grupos-docsigner'],
     ]);
-    expect(fixture.nativeElement.textContent).toContain('Equisigner');
+    expect(fixture.nativeElement.textContent).toContain('DocSigner');
   });
 
   it('oculta Usuarios y Grupos cuando el usuario no es administrador', async () => {

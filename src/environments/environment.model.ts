@@ -5,13 +5,13 @@ export interface Environment {
   /** Nombre del entorno (solo informativo). */
   readonly name: 'local' | 'development' | 'qa' | 'production';
   /**
-   * URL base de la API de Equisigner, incluyendo el prefijo `/Gestion` y SIN barra final.
-   * Ej.: `https://api.equisigner.example/Gestion`.
+   * URL base de la API de DocSigner, incluyendo el prefijo `/Gestion` y SIN barra final.
+   * Ej.: `https://api.docsigner.example/Gestion`.
    */
   readonly apiBaseUrl: string;
   /**
-   * URL base de la API nativa (`/api/equisigner`), SIN barra final. La usa la página pública de firma.
-   * Ej.: `https://api.equisigner.example/api/equisigner`.
+   * URL base de la API nativa (`/api/docsigner`), SIN barra final. La usa la página pública de firma.
+   * Ej.: `https://api.docsigner.example/api/docsigner`.
    */
   readonly apiNativaBaseUrl: string;
   /**

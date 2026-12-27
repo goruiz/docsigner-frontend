@@ -1,24 +1,24 @@
 @use 'mixins' as m;
 
-// Ajustes sobre PrimeNG que los tokens del preset no pueden expresar (ver `equisigner.preset.ts`).
+// Ajustes sobre PrimeNG que los tokens del preset no pueden expresar (ver `docsigner.preset.ts`).
 // Los colores, radios y espaciados de los componentes ya llegan del preset; aquí solo hay estructura.
 
 // ───── Tablas ─────
 .p-datatable {
   // Cabeceras compactas en versalitas: la jerarquía la marca el cuerpo, no la cabecera.
   .p-datatable-thead > tr > th {
-    font-size: var(--eq-text-xs);
+    font-size: var(--ds-text-xs);
     letter-spacing: 0.05em;
     text-transform: uppercase;
   }
 
   // La segunda fila de cabecera aloja los filtros de columna: texto normal y fondo de tarjeta.
   .p-datatable-thead > tr:not(:first-child) > th {
-    font-size: var(--eq-text-sm);
+    font-size: var(--ds-text-sm);
     font-weight: 400;
     letter-spacing: normal;
     text-transform: none;
-    background: var(--eq-surface);
+    background: var(--ds-surface);
 
     :is(.p-inputtext, .p-select) {
       width: 100%;
@@ -33,12 +33,12 @@
 
 // ───── Controles: misma tipografía y altura (input, select, selector de fechas y botón) ─────
 :is(.p-inputtext, .p-textarea, .p-select-label, .p-datepicker-input) {
-  font-size: var(--eq-text-md);
+  font-size: var(--ds-text-md);
   line-height: 1.25;
 }
 
 .p-button {
-  font-size: var(--eq-text-md);
+  font-size: var(--ds-text-md);
 }
 
 // Botón primario (sin severidad, ni texto/contorno/enlace): mismo degradado y sombra que `.btn--primary`.
@@ -54,11 +54,11 @@
   .p-button-outlined,
   .p-button-link
 ) {
-  background: var(--eq-gradient-brand);
-  box-shadow: var(--eq-shadow-brand);
+  background: var(--ds-gradient-brand);
+  box-shadow: var(--ds-shadow-brand);
 
   &:not(:disabled):hover {
-    background: var(--eq-gradient-brand-hover);
+    background: var(--ds-gradient-brand-hover);
   }
 }
 
@@ -87,9 +87,9 @@
 
 // ───── Botones de icono en filas de tabla ─────
 .table-actions .p-button {
-  color: var(--eq-text-muted);
+  color: var(--ds-text-muted);
 
   &.p-button-danger {
-    color: var(--eq-danger);
+    color: var(--ds-danger);
   }
 }

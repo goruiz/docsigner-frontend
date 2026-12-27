@@ -13,11 +13,11 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: var(--eq-font-sans);
-  font-size: var(--eq-text-md);
-  line-height: var(--eq-leading);
-  color: var(--eq-text);
-  background: var(--eq-bg);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-md);
+  line-height: var(--ds-leading);
+  color: var(--ds-text);
+  background: var(--ds-bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -45,7 +45,7 @@ h4 {
 }
 
 a {
-  color: var(--eq-brand-ink);
+  color: var(--ds-brand-ink);
 }
 
 img,
@@ -55,14 +55,14 @@ svg {
 }
 
 ::selection {
-  background: var(--eq-brand-soft);
-  color: var(--eq-brand-ink);
+  background: var(--ds-brand-soft);
+  color: var(--ds-brand-ink);
 }
 
 // Foco visible y coherente en todo lo que no sea un componente de PrimeNG (estos usan su propio anillo,
 // configurado con los mismos valores en el preset).
 :focus-visible {
-  outline: 2px solid var(--eq-brand);
+  outline: 2px solid var(--ds-brand);
   outline-offset: 2px;
 }
 
@@ -78,7 +78,7 @@ svg {
 }
 
 // PrimeIcons fija `font-size: 1rem` en cada icono; los contenedores de icono controlan su tamaño con su propio `font-size`.
-:is(.brand__logo, [class$='__icon']) > .pi {
+[class$='__icon'] > .pi {
   font-size: inherit;
 }
 
@@ -96,15 +96,15 @@ svg {
 }
 
 .text-muted {
-  color: var(--eq-text-muted);
+  color: var(--ds-text-muted);
 }
 
 .text-sm {
-  font-size: var(--eq-text-sm);
+  font-size: var(--ds-text-sm);
 }
 
 .mono {
-  font-family: var(--eq-font-mono);
+  font-family: var(--ds-font-mono);
   font-size: 0.875em;
 }
 
@@ -115,15 +115,15 @@ svg {
 .stack {
   display: flex;
   flex-direction: column;
-  gap: var(--eq-space-4);
+  gap: var(--ds-space-4);
 }
 
 .link {
   display: inline-flex;
   align-items: center;
-  gap: var(--eq-space-2);
+  gap: var(--ds-space-2);
   font-weight: 600;
-  color: var(--eq-brand-ink);
+  color: var(--ds-brand-ink);
   text-decoration: none;
 
   &:hover {

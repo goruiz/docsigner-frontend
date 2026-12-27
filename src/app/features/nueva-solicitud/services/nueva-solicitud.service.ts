@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { NativeApiClient } from '../../../core/api/api-client';
 import { CrearSolicitudPeticion, SolicitudCreada } from '../models/nueva-solicitud.models';
 
-/** Creación de solicitudes de firma (`POST /api/equisigner/solicitud`). */
+/** Creación de solicitudes de firma (`POST /api/docsigner/solicitud`). */
 @Injectable({ providedIn: 'root' })
 export class NuevaSolicitudService {
   private readonly api = inject(NativeApiClient);

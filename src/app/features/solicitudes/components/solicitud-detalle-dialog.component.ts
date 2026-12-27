@@ -28,7 +28,7 @@ interface SolicitudVm {
 }
 
 /**
- * Detalle de una solicitud Equisigner a partir de su GUID. Se abre con
+ * Detalle de una solicitud DocSigner a partir de su GUID. Se abre con
  * `SolicitudDetalleDialogService.abrir(guid, parametros)`.
  */
 @Component({
