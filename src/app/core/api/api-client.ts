@@ -62,6 +62,10 @@ export class NativeApiClient {
     return this.http.get<T>(this.url(path));
   }
 
+  delete<T>(path: string): Observable<T> {
+    return this.http.delete<T>(this.url(path));
+  }
+
   /** GET de un binario (p. ej. PDF). */
   getBlob(path: string): Observable<Blob> {
     return this.http.get(this.url(path), { responseType: 'blob' });

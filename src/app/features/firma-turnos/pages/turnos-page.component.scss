@@ -1,0 +1,54 @@
+@use '../../../../styles/mixins' as m;
+
+.envios,
+.turnos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.envio__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+}
+
+.turno {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3) 0;
+  border-top: 1px solid var(--ds-border);
+
+  &__num {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    font-weight: 700;
+    background: var(--ds-neutral-soft);
+  }
+
+  &__datos,
+  &__estado {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__datos {
+    flex: 1;
+  }
+
+  &__estado {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  @include m.down(m.$bp-sm) {
+    flex-wrap: wrap;
+  }
+}

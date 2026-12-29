@@ -109,6 +109,23 @@ describe('FirmaPageComponent', () => {
     expect(texto()).toContain('No estoy de acuerdo');
   });
 
+  it('firma por turnos: avisa que todavía no le toca y muestra su puesto', async () => {
+    await abrir();
+    http.expectOne(BASE).flush(
+      solicitudDePrueba({
+        estado: 'EnEspera',
+        puedeFirmar: false,
+        turno: 2,
+        totalFirmantes: 3,
+        documentos: [],
+      }),
+    );
+    await settle();
+    expect(texto()).toContain('Todavía no es su turno');
+    expect(texto()).toContain('número 2 de 3');
+    expect(boton('Firmar documento')).toBeUndefined();
+  });
+
   it('anulada: ofrece volver al inicio', async () => {
     await abrir();
     http.expectOne(BASE).flush(solicitudDePrueba({ estado: 'Anulada', puedeFirmar: false, documentos: [] }));

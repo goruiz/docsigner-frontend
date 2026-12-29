@@ -1,0 +1,133 @@
+<div class="page">
+  <app-page-header
+    title="Certificados de la empresa"
+    subtitle="Archivos .p12 con los que la empresa firma al final de un envío por turnos."
+  >
+    <p-button label="Nuevo certificado" icon="pi pi-plus" (onClick)="abrir()" />
+  </app-page-header>
+
+  <section class="card card--flush" aria-label="Listado de certificados">
+    <p-table [value]="certificados()" [loading]="cargando()">
+      <ng-template #header>
+        <tr>
+          <th>Nombre</th>
+          <th>Acrónimo</th>
+          <th class="col-actions">Acciones</th>
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-certificado>
+        <tr>
+          <td class="table-primary">{{ certificado.nombre }}</td>
+          <td class="table-muted">{{ certificado.acronimo }}</td>
+          <td>
+            <div class="table-actions">
+              <p-button
+                icon="pi pi-download"
+                severity="secondary"
+                [text]="true"
+                [rounded]="true"
+                [ariaLabel]="'Descargar ' + certificado.nombre"
+                (onClick)="descargar(certificado)"
+              />
+              <p-button
+                icon="pi pi-trash"
+                severity="danger"
+                [text]="true"
+                [rounded]="true"
+                [ariaLabel]="'Eliminar ' + certificado.nombre"
+                (onClick)="confirmarEliminar(certificado)"
+              />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="3">
+            <app-empty-state
+              icon="pi pi-verified"
+              title="No hay certificados"
+              text="Cargue el .p12 de la empresa con «Nuevo certificado»."
+            />
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </section>
+</div>
+
+<p-dialog
+  header="Nuevo certificado"
+  [visible]="abierto()"
+  (visibleChange)="!$event && cerrar()"
+  [modal]="true"
+  [draggable]="false"
+  styleClass="dialog--md"
+>
+  @if (abierto()) {
+    <form [formGroup]="form" (ngSubmit)="guardar()" novalidate class="stack">
+      <div class="field">
+        <label for="nombre">Nombre <span class="field__req">*</span></label>
+        <input pInputText id="nombre" formControlName="nombre" maxlength="200" autocomplete="off" />
+        @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+          <app-field-error>Ingrese el nombre.</app-field-error>
+        }
+      </div>
+      <div class="field">
+        <label for="acronimo">Acrónimo <span class="field__req">*</span></label>
+        <input
+          pInputText
+          id="acronimo"
+          formControlName="acronimo"
+          maxlength="20"
+          autocomplete="off"
+        />
+        @if (form.controls.acronimo.touched && form.controls.acronimo.invalid) {
+          <app-field-error>Ingrese un acrónimo corto (máximo 20 caracteres).</app-field-error>
+        }
+      </div>
+      <div class="field">
+        <label for="clave">Clave del certificado <span class="field__req">*</span></label>
+        <input
+          pInputText
+          id="clave"
+          type="password"
+          formControlName="clave"
+          autocomplete="new-password"
+        />
+        @if (form.controls.clave.touched && form.controls.clave.invalid) {
+          <app-field-error>Ingrese la clave.</app-field-error>
+        }
+      </div>
+      <div class="field">
+        <label for="archivo">Archivo .p12 o .pfx <span class="field__req">*</span></label>
+        <input id="archivo" type="file" accept=".p12,.pfx" (change)="seleccionar($event)" />
+        @if (errorArchivo(); as mensaje) {
+          <app-field-error role="alert">{{ mensaje }}</app-field-error>
+        }
+      </div>
+      <p class="next-hint">
+        <i class="pi pi-info-circle" aria-hidden="true"></i>
+        La clave se comprueba la primera vez que se usa el certificado en un envío.
+      </p>
+      <div class="actions actions--end">
+        <p-button
+          type="button"
+          label="Cancelar"
+          severity="secondary"
+          [outlined]="true"
+          (onClick)="cerrar()"
+        />
+        <p-button
+          type="submit"
+          label="Guardar"
+          icon="pi pi-check"
+          [loading]="guardando()"
+          [disabled]="guardando()"
+        />
+      </div>
+    </form>
+  }
+</p-dialog>

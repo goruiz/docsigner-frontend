@@ -19,7 +19,7 @@ Pantalla que abre el firmante desde el enlace del correo. Diseño propio, mobile
 - **OTP**: se muestra el campo cuando `requiereOtp` y se valida solo el formato (4–8 dígitos). El backend no verifica el código ni ofrece reenvío antes de firmar (ver `FIRMA_PUBLICA.md` del backend), por lo que **no hay reenvío ni cuenta atrás**: no se simulan.
 - **Datos enmascarados**: el navegador nunca recibe identificación, correo ni celular completos; firmar/rechazar solo envían la decisión.
 - **Doble envío**: el store ignora una segunda llamada mientras hay un envío en curso y el botón se deshabilita.
-- Solicitudes de firma masiva (enlaces de `SolicitudDetalle`) no están cubiertas: devuelven "no encontrada".
+- Firma por turnos (enlaces de `SolicitudDetalle`): la misma página muestra el puesto del firmante; antes de su turno el estado es `EnEspera`. Las pantallas de envío y seguimiento están en `features/firma-turnos` y los certificados de la empresa en `features/certificados`.
 - Sin toast: los errores se muestran en línea (`role="alert"`) porque la página está fuera del shell que aloja el `p-toast`; sí se reutilizan `ApiError`/`toApiError`.
 - Accesibilidad: foco visible, contraste AA, etiquetas, `aria-invalid`, estados con `role="status"/"alert"`, foco al título tras firmar, `prefers-reduced-motion`. La página añade `noindex` y `referrer: no-referrer`.
 

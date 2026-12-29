@@ -5,7 +5,9 @@ export type EstadoFirma =
   | 'Rechazada'
   | 'Anulada'
   | 'Vencida'
-  | 'NoDisponible';
+  | 'NoDisponible'
+  /** Firma por turnos: todavía no le toca. */
+  | 'EnEspera';
 
 export interface FirmaDocumento {
   id: string;
@@ -31,6 +33,9 @@ export interface FirmaSolicitud {
   permiteFirmaProveedor: boolean;
   /** Se puede firmar con un certificado .p12 propio. */
   permiteFirmaP12: boolean;
+  /** Firma por turnos: posición del firmante; no llega en una solicitud individual. */
+  turno?: number | null;
+  totalFirmantes?: number | null;
   documentos: FirmaDocumento[];
 }
 

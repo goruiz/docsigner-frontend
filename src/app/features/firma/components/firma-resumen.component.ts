@@ -19,6 +19,11 @@ import { formatearFecha, vigenciaRestante } from '../utils/firma.utils';
             : 'enviaron un documento para firmar.'
         }}
       </p>
+      @if (solicitud().turno) {
+        <p class="hello__text" data-testid="turno">
+          Usted firma en el puesto {{ solicitud().turno }} de {{ solicitud().totalFirmantes }}.
+        </p>
+      }
       <p class="hello__due">
         <span><i class="pi pi-clock" aria-hidden="true"></i> Firme hasta el {{ vigencia() }}</span>
         @if (restante()) {

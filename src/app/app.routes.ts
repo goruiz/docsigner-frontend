@@ -72,6 +72,18 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'solicitudes-turnos-docsigner',
+        title: 'Firma por turnos | DocSigner',
+        loadChildren: () =>
+          import('./features/firma-turnos/firma-turnos.routes').then((m) => m.FIRMA_TURNOS_ROUTES),
+      },
+      {
+        path: 'gestion-certificados-docsigner',
+        title: 'Certificados de la empresa | DocSigner',
+        loadChildren: () =>
+          import('./features/certificados/certificados.routes').then((m) => m.CERTIFICADOS_ROUTES),
+      },
+      {
         path: 'gestion-usuarios',
         title: 'Administración de usuarios | DocSigner',
         loadChildren: () =>

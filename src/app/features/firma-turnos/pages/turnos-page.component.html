@@ -1,0 +1,141 @@
+<div class="page">
+  <app-page-header
+    title="Firma por turnos"
+    subtitle="Varias personas firman los mismos documentos, una después de otra."
+  >
+    <p-button
+      label="Actualizar"
+      icon="pi pi-refresh"
+      severity="secondary"
+      [outlined]="true"
+      [loading]="cargando()"
+      (onClick)="cargar()"
+    />
+    <a class="btn btn--primary" routerLink="nuevo">
+      <i class="pi pi-plus" aria-hidden="true"></i> Nuevo envío
+    </a>
+  </app-page-header>
+
+  @if (fallo(); as mensaje) {
+    <div class="alert alert--danger" role="alert">
+      <p>{{ mensaje }}</p>
+    </div>
+  } @else if (cargando() && !envios().length) {
+    <div role="status" class="stack">
+      <span class="sr-only">Cargando envíos…</span>
+      <div class="skeleton skeleton--tall"></div>
+    </div>
+  } @else if (!envios().length) {
+    <section class="card card--pad">
+      <app-empty-state
+        icon="pi pi-sort-numeric-down"
+        title="Todavía no ha enviado documentos por turnos"
+        text="Use «Nuevo envío» para elegir los documentos y el orden en que firman las personas."
+      />
+    </section>
+  } @else {
+    <ul class="envios stack">
+      @for (e of envios(); track e.id) {
+        <li class="card card--pad stack" [attr.data-testid]="'envio-' + e.id">
+          <header class="envio__head">
+            <div>
+              <h2 class="step-title">{{ e.entidad }}{{ e.codigo ? ' · ' + e.codigo : '' }}</h2>
+              <p class="table-muted">
+                Enviado el {{ fecha(e.fechaIngreso) }} · Vence el {{ fecha(e.fechaVigencia) }}
+                @if (e.conSello) {
+                  · Con firma de la empresa al final
+                }
+              </p>
+            </div>
+            <span [class]="'badge badge--dot badge--' + etiquetaCadena[e.estado].tono">
+              {{ etiquetaCadena[e.estado].texto }}
+            </span>
+          </header>
+
+          <ol class="turnos">
+            @for (f of e.firmantes; track f.orden) {
+              <li class="turno">
+                <span class="turno__num" aria-hidden="true">{{ f.orden }}</span>
+                <span class="turno__datos">
+                  <strong>{{ f.nombre }}</strong>
+                  <small class="table-muted break-all">{{ f.email }}</small>
+                  @if (f.motivoRechazo) {
+                    <small>Motivo: {{ f.motivoRechazo }}</small>
+                  }
+                </span>
+                <span class="turno__estado">
+                  <span [class]="'badge badge--' + etiquetaTurno[f.estado].tono">
+                    {{ etiquetaTurno[f.estado].texto }}
+                  </span>
+                  @if (f.fecha) {
+                    <small class="table-muted">{{ fecha(f.fecha) }}</small>
+                  }
+                </span>
+                @if (f.urlFirma) {
+                  <p-button
+                    icon="pi pi-copy"
+                    severity="secondary"
+                    [text]="true"
+                    [rounded]="true"
+                    [ariaLabel]="'Copiar el enlace de firma de ' + f.nombre"
+                    (onClick)="copiarEnlace(f.urlFirma)"
+                  />
+                }
+              </li>
+            }
+          </ol>
+
+          @if (e.estado === 'PorCerrar') {
+            <div class="alert alert--warn" role="status">
+              <p>
+                Ya firmaron todos, pero falta generar el documento final. Si el envío lleva firma de
+                la empresa, revise su certificado y presione «Completar envío».
+              </p>
+            </div>
+          }
+
+          <div class="actions actions--end">
+            @if (e.estado === 'EnCurso') {
+              <p-button
+                label="Reenviar correo"
+                icon="pi pi-envelope"
+                severity="secondary"
+                [outlined]="true"
+                [loading]="ocupado() === e.id"
+                [disabled]="ocupado() !== null"
+                (onClick)="reenviar(e)"
+              />
+            }
+            @if (e.estado === 'PorCerrar') {
+              <p-button
+                label="Completar envío"
+                icon="pi pi-check"
+                [loading]="ocupado() === e.id"
+                [disabled]="ocupado() !== null"
+                (onClick)="reenviar(e)"
+              />
+            }
+            @if (e.documentoFinalId) {
+              <p-button
+                label="Descargar documento final"
+                icon="pi pi-download"
+                [loading]="ocupado() === e.id"
+                [disabled]="ocupado() !== null"
+                (onClick)="descargar(e)"
+              />
+            }
+          </div>
+        </li>
+      }
+    </ul>
+
+    @if (total() > tamano) {
+      <p-paginator
+        [first]="primero()"
+        [rows]="tamano"
+        [totalRecords]="total()"
+        (onPageChange)="paginar($event)"
+      />
+    }
+  }
+</div>

@@ -115,6 +115,13 @@ export class FirmaEstadoComponent {
           titulo: 'Solicitud anulada',
           texto: 'Quien envió esta solicitud la anuló. No necesita hacer nada.',
         };
+      case 'EnEspera':
+        return {
+          tono: 'info',
+          icono: 'pi pi-hourglass',
+          titulo: 'Todavía no es su turno',
+          texto: `Firman varias personas en orden y usted es la número ${s?.turno} de ${s?.totalFirmantes}. Recibirá un correo cuando le toque.`,
+        };
       case 'NoDisponible':
         return {
           tono: 'info',

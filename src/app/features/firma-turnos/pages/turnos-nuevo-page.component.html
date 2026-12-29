@@ -1,0 +1,278 @@
+<div class="page page--narrow">
+  <app-page-header
+    title="Nuevo envío por turnos"
+    subtitle="Se avisa solo al primero; cada uno recibe el documento con las firmas anteriores."
+  />
+
+  <form [formGroup]="form" (ngSubmit)="enviar()" novalidate class="stack">
+    <section class="card card--pad step-card stack" aria-labelledby="titulo-documentos">
+      <header class="step-head">
+        <span class="step-head__icon" aria-hidden="true"><i class="pi pi-file-pdf"></i></span>
+        <div>
+          <h2 class="step-title" id="titulo-documentos">Documentos</h2>
+          <p class="step-head__text">Todas las personas firman todos los documentos.</p>
+        </div>
+      </header>
+
+      <div class="field">
+        <label for="entidad">Entidad <span class="field__req">*</span></label>
+        <p-select
+          inputId="entidad"
+          [options]="entidades()"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Seleccione una entidad"
+          formControlName="entidadId"
+          [filter]="true"
+          filterMatchMode="contains"
+          filterPlaceholder="Buscar entidad"
+          appendTo="body"
+        />
+        @if (form.controls.entidadId.touched && form.controls.entidadId.invalid) {
+          <app-field-error>Seleccione una entidad.</app-field-error>
+        }
+      </div>
+
+      <label class="dropzone" [class.dropzone--compact]="archivos().length">
+        <input
+          id="archivos"
+          class="dropzone__input"
+          type="file"
+          accept="application/pdf,.pdf"
+          multiple
+          (change)="seleccionar($event)"
+        />
+        <span class="dropzone__icon" aria-hidden="true"><i class="pi pi-cloud-upload"></i></span>
+        <span class="dropzone__title">
+          {{ archivos().length ? 'Agregar más documentos' : 'Elegir los PDF' }}
+        </span>
+        <span class="dropzone__hint">Hasta {{ maxArchivos }} archivos · 20 MB cada uno</span>
+      </label>
+
+      @if (archivos().length) {
+        <ul class="file-list">
+          @for (a of archivos(); track $index) {
+            <li class="file-item">
+              <i class="pi pi-file-pdf file-item__icon" aria-hidden="true"></i>
+              <span class="file-item__name">{{ a.name }}</span>
+              <p-button
+                type="button"
+                icon="pi pi-trash"
+                severity="secondary"
+                [text]="true"
+                [rounded]="true"
+                size="small"
+                [ariaLabel]="'Quitar ' + a.name"
+                (onClick)="quitarArchivo($index)"
+              />
+            </li>
+          }
+        </ul>
+      }
+      @if (errorArchivos(); as mensaje) {
+        <app-field-error role="alert">{{ mensaje }}</app-field-error>
+      }
+    </section>
+
+    <section class="card card--pad step-card stack" aria-labelledby="titulo-firmantes">
+      <header class="step-head">
+        <span class="step-head__icon" aria-hidden="true"><i class="pi pi-users"></i></span>
+        <div>
+          <h2 class="step-title" id="titulo-firmantes">Quién firma, en orden</h2>
+          <p class="step-head__text">
+            El primero de la lista firma primero. Máximo {{ maxFirmantes }} personas.
+          </p>
+        </div>
+      </header>
+
+      <ng-container formArrayName="firmantes">
+        @for (grupo of firmantes.controls; track grupo; let i = $index; let ultimo = $last) {
+          <fieldset class="panel stack" [formGroupName]="i">
+            <div class="panel__head">
+              <legend class="panel__title">Firmante {{ i + 1 }}</legend>
+              <span class="table-actions">
+                <p-button
+                  type="button"
+                  icon="pi pi-arrow-up"
+                  severity="secondary"
+                  [text]="true"
+                  [rounded]="true"
+                  size="small"
+                  [disabled]="i === 0"
+                  [ariaLabel]="'Subir al firmante ' + (i + 1)"
+                  (onClick)="mover(i, -1)"
+                />
+                <p-button
+                  type="button"
+                  icon="pi pi-arrow-down"
+                  severity="secondary"
+                  [text]="true"
+                  [rounded]="true"
+                  size="small"
+                  [disabled]="ultimo"
+                  [ariaLabel]="'Bajar al firmante ' + (i + 1)"
+                  (onClick)="mover(i, 1)"
+                />
+                <p-button
+                  type="button"
+                  icon="pi pi-trash"
+                  severity="danger"
+                  [text]="true"
+                  [rounded]="true"
+                  size="small"
+                  [disabled]="firmantes.length === 1"
+                  [ariaLabel]="'Quitar al firmante ' + (i + 1)"
+                  (onClick)="quitarFirmante(i)"
+                />
+              </span>
+            </div>
+
+            <div class="form-grid form-grid--2">
+              <div class="field">
+                <label [for]="'identificacion' + i">Cédula o RUC *</label>
+                <input
+                  pInputText
+                  [id]="'identificacion' + i"
+                  formControlName="identificacion"
+                  inputmode="numeric"
+                  maxlength="13"
+                  autocomplete="off"
+                />
+                @if (error(i, 'identificacion'); as mensaje) {
+                  <app-field-error>{{ mensaje }}</app-field-error>
+                }
+              </div>
+              <div class="field">
+                <label [for]="'celular' + i">Celular *</label>
+                <input
+                  pInputText
+                  [id]="'celular' + i"
+                  formControlName="celular"
+                  type="tel"
+                  maxlength="20"
+                  autocomplete="off"
+                />
+                @if (error(i, 'celular'); as mensaje) {
+                  <app-field-error>{{ mensaje }}</app-field-error>
+                }
+              </div>
+              <div class="field">
+                <label [for]="'nombres' + i">Nombres *</label>
+                <input
+                  pInputText
+                  [id]="'nombres' + i"
+                  formControlName="nombres"
+                  maxlength="100"
+                  autocomplete="off"
+                />
+                @if (error(i, 'nombres'); as mensaje) {
+                  <app-field-error>{{ mensaje }}</app-field-error>
+                }
+              </div>
+              <div class="field">
+                <label [for]="'apellidos' + i">Apellidos *</label>
+                <input
+                  pInputText
+                  [id]="'apellidos' + i"
+                  formControlName="apellidos"
+                  maxlength="100"
+                  autocomplete="off"
+                />
+                @if (error(i, 'apellidos'); as mensaje) {
+                  <app-field-error>{{ mensaje }}</app-field-error>
+                }
+              </div>
+              <div class="field field--full">
+                <label [for]="'email' + i">Correo *</label>
+                <input
+                  pInputText
+                  [id]="'email' + i"
+                  formControlName="email"
+                  type="email"
+                  maxlength="200"
+                  autocomplete="off"
+                />
+                @if (error(i, 'email'); as mensaje) {
+                  <app-field-error>{{ mensaje }}</app-field-error>
+                }
+              </div>
+            </div>
+          </fieldset>
+        }
+      </ng-container>
+
+      @if (firmantes.length < maxFirmantes) {
+        <button type="button" class="btn btn--secondary" (click)="agregarFirmante()">
+          <i class="pi pi-user-plus" aria-hidden="true"></i> Agregar firmante
+        </button>
+      }
+    </section>
+
+    <section class="card card--pad step-card stack" aria-labelledby="titulo-opciones">
+      <header class="step-head">
+        <span class="step-head__icon" aria-hidden="true"><i class="pi pi-verified"></i></span>
+        <div>
+          <h2 class="step-title" id="titulo-opciones">Al terminar</h2>
+          <p class="step-head__text">Todo es opcional.</p>
+        </div>
+      </header>
+
+      <div class="form-grid form-grid--2">
+        <div class="field field--full">
+          <label for="sello">Firma de la empresa (certificado .p12)</label>
+          <p-select
+            inputId="sello"
+            [options]="sellos()"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Sin firma de la empresa"
+            formControlName="certificadoAcronimo"
+            [showClear]="true"
+            appendTo="body"
+          />
+          <small class="field__hint">
+            Se agrega cuando firman todos. Los certificados se cargan en «Certificados de la
+            empresa».
+          </small>
+        </div>
+        <div class="field">
+          <label for="codigo">Código o referencia</label>
+          <input
+            pInputText
+            id="codigo"
+            formControlName="codigo"
+            maxlength="100"
+            autocomplete="off"
+          />
+        </div>
+        <div class="field">
+          <label for="notificantes">Correos a notificar</label>
+          <input
+            pInputText
+            id="notificantes"
+            formControlName="emailNotificantes"
+            autocomplete="off"
+            placeholder="uno@correo.com, otro@correo.com"
+          />
+          @if (form.controls.emailNotificantes.touched && form.controls.emailNotificantes.invalid) {
+            <app-field-error>Revise los correos; sepárelos con comas.</app-field-error>
+          } @else {
+            <small class="field__hint">Reciben el documento final.</small>
+          }
+        </div>
+      </div>
+    </section>
+
+    <div class="actions actions--end actions--sticky">
+      <a class="btn btn--secondary" routerLink="..">Cancelar</a>
+      <p-button
+        type="submit"
+        label="Enviar al primero"
+        icon="pi pi-send"
+        size="large"
+        [loading]="enviando()"
+        [disabled]="enviando()"
+      />
+    </div>
+  </form>
+</div>
