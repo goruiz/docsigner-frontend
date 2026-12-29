@@ -77,6 +77,18 @@
     </div>
   </div>
 
+  <div class="field">
+    <label for="entidad-metodo-firma">Cómo puede firmar el cliente</label>
+    <p-select
+      inputId="entidad-metodo-firma"
+      formControlName="metodoFirma"
+      [options]="metodosFirma"
+      optionLabel="etiqueta"
+      optionValue="valor"
+      appendTo="body"
+    />
+  </div>
+
   <div class="panel switch-row">
     <span class="switch-row__text">
       <label class="switch-row__title" for="entidad-otp">Requiere código OTP para firmar</label>

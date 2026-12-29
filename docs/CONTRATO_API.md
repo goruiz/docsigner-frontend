@@ -232,7 +232,8 @@ Cuerpo (todos obligatorios en la UI):
 { "nombres": "Ana", "apellidos": "Paz", "email": "ana@dominio.com", "permisoVisualizacionId": 2, "estaActivo": true }
 ```
 
-El resultado solo se evalúa por el estado HTTP (2xx = creado). En error, la UI muestra `message`/`mensaje`.
+No lleva contraseña: el backend genera una temporal y la envía por correo. Responde `datos: null`, salvo que el usuario se haya
+creado pero el correo no haya salido: `datos: { "correoEnviado": false }` (la UI lo avisa). En error, la UI muestra `message`/`mensaje`.
 
 ### 5.4 `PUT UsuarioEntidad/Actualizar`
 
@@ -264,6 +265,19 @@ usuario se llama `usuarioId`.
 Usuarios disponibles para asignar. Respuesta `datos`: `[ { "id": 21, "nombres": "Luis", "apellidos": "Mora", "email": "..." } ]`.
 Aquí el id se llama `id` (es el valor que se envía como `entidadUsuarioId` al agregar). Si `datos` no es un
 arreglo se interpreta como lista vacía.
+
+## Contraseñas (API nativa, `/api/docsigner/auth`)
+
+| Método y ruta | Sesión | Cuerpo | Respuesta |
+|---|---|---|---|
+| `POST login` | No | `{ email, contrasena }` | `{ token, expiraEn, usuario }`; `usuario.debeCambiarContrasena` indica clave temporal |
+| `POST cambiar-contrasena` | Sí | `{ contrasenaActual, contrasenaNueva }` | Igual que `login`, con un token nuevo |
+| `POST olvide-contrasena` | No | `{ email }` | 200 `{ mensaje }`, exista o no el correo |
+| `POST restablecer-contrasena` | No | `{ token, contrasenaNueva }` | 200 `{ mensaje }`; 400 si el enlace no vale |
+
+Con clave temporal, el resto de la API responde 403. El correo de recuperación enlaza a
+`{Portal:UrlBase}/restablecer-contrasena#{token}`. Al actualizar un usuario, la contraseña que un administrador pone a otra
+persona también es temporal.
 
 ## 6. Grupos (`Grupo`)
 
@@ -349,3 +363,5 @@ La pantalla usa `id`, `urlFirma`, `email` y `fechaVigencia`.
 |---|---|
 | `GET UsuarioEntidad/Firmas?usuarioId=` | Datos del usuario y una línea por solicitud: estado, situación, fechas y `documentoId` |
 | `GET UsuarioEntidad/FirmasDocumento?usuarioId=&documentoId=` | PDF en base64 (sin envoltura); vacío si no es de ese usuario |
+| `GET Solicitud/MisFirmas` | Lo mismo que `UsuarioEntidad/Firmas`, para el usuario de la sesión (cualquier rol) |
+| `GET Solicitud/MisFirmasDocumento?documentoId=` | PDF en base64 de una firma propia; vacío si no es suya |

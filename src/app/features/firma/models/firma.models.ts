@@ -27,6 +27,10 @@ export interface FirmaSolicitud {
   motivoRechazo?: string;
   requiereOtp: boolean;
   puedeFirmar: boolean;
+  /** Se puede firmar con el proveedor de firma. */
+  permiteFirmaProveedor: boolean;
+  /** Se puede firmar con un certificado .p12 propio. */
+  permiteFirmaP12: boolean;
   documentos: FirmaDocumento[];
 }
 

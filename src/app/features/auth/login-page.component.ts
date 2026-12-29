@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
-import { toApiError } from '../../core/api/api-error';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { FieldErrorComponent } from '../../shared/ui/field-error.component';
 import { MensajesError, mensajeError } from '../../shared/validators/form-validators';
+import { mensajeFalloAcceso } from './auth-errores';
 
 const MENSAJES: Record<'email' | 'contrasena', MensajesError> = {
   email: {
@@ -19,10 +19,10 @@ const MENSAJES: Record<'email' | 'contrasena', MensajesError> = {
 
 @Component({
   selector: 'app-login-page',
-  imports: [ReactiveFormsModule, FieldErrorComponent],
+  imports: [ReactiveFormsModule, RouterLink, FieldErrorComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './login-page.component.html',
-  styleUrl: './login-page.component.scss',
+  styleUrl: './auth.scss',
 })
 export class LoginPageComponent {
   private readonly auth = inject(AuthService);
@@ -40,6 +40,8 @@ export class LoginPageComponent {
     }),
   });
 
+  /** Se llega así después de restablecer la contraseña. */
+  protected readonly restablecida = this.route.snapshot.queryParamMap.has('restablecida');
   protected readonly enviando = signal(false);
   protected readonly errorServidor = signal<string | null>(null);
   protected readonly verContrasena = signal(false);
@@ -65,12 +67,7 @@ export class LoginPageComponent {
       error: (err: unknown) => {
         this.enviando.set(false);
         this.form.controls.contrasena.reset();
-        const { status, serverMessage } = toApiError(err);
-        this.errorServidor.set(
-          status === 0
-            ? 'No se pudo conectar con el servidor. Inténtelo de nuevo.'
-            : (serverMessage ?? 'No se pudo iniciar sesión.'),
-        );
+        this.errorServidor.set(mensajeFalloAcceso(err, 'No se pudo iniciar sesión.'));
       },
     });
   }

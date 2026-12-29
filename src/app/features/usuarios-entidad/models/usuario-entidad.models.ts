@@ -29,14 +29,16 @@ export interface UsuarioEntidadCrear {
   nombres: string;
   apellidos: string;
   email: string;
-  /** Obligatoria al crear; al actualizar solo viaja si se quiere cambiar. */
-  contrasena?: string;
   permisoVisualizacionId: number;
   estaActivo: boolean;
 }
 
 /** Cuerpo de `UsuarioEntidad/Actualizar`: `id` más solo los campos modificados. */
-export type UsuarioEntidadActualizar = Partial<UsuarioEntidadCrear> & { id: number };
+export type UsuarioEntidadActualizar = Partial<UsuarioEntidadCrear> & {
+  id: number;
+  /** Solo si el administrador quiere cambiarla. */
+  contrasena?: string;
+};
 
 export type UsuarioEntidadPagedResponse = PagedResponse<UsuarioEntidad>;
 export type UsuarioEntidadResponse = ApiResponse<UsuarioEntidad>;

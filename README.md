@@ -48,11 +48,11 @@ La configuración vive en `src/environments/` y es tipada por `environment.model
 ### Usuario actual (sin autenticación)
 
 No hay login. El email del usuario se toma, en orden, de `CurrentUserService.setUser()`, de la clave
-`userLogged` de `localStorage` (JSON `{"email":"..."}`) o de `environment.currentUserEmail`. Para probar con otro
+`usuarioDocSigner` de `localStorage` (JSON `{"email":"..."}`) o de `environment.currentUserEmail`. Para probar con otro
 usuario en el navegador:
 
 ```js
-localStorage.setItem('userLogged', JSON.stringify({ email: 'otro@dominio.com' }));
+localStorage.setItem('usuarioDocSigner', JSON.stringify({ email: 'otro@dominio.com' }));
 ```
 
 ## Ejecución

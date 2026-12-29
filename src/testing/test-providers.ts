@@ -8,6 +8,13 @@ import { APP_CONFIG } from '../app/core/config/app-config';
 import { errorInterceptor } from '../app/core/interceptors/error.interceptor';
 import { Environment } from '../environments/environment.model';
 
+// jsdom no trae ResizeObserver y las pestañas de PrimeNG lo usan.
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+} as typeof ResizeObserver;
+
 export const TEST_API_URL = 'https://api.test.example/Gestion';
 export const TEST_NATIVA_API_URL = 'https://api.test.example/api/docsigner';
 

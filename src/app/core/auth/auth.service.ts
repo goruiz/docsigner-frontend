@@ -12,6 +12,8 @@ export interface UsuarioSesion {
   nombres: string;
   apellidos: string;
   rol: string;
+  /** La contraseña es temporal: hasta cambiarla solo se puede ver esa pantalla. */
+  debeCambiarContrasena?: boolean;
 }
 
 /** Opción de menú del perfil (`auth/menu`). */
@@ -42,15 +44,40 @@ export class AuthService {
     return null;
   }
 
+  get debeCambiarContrasena(): boolean {
+    try {
+      const usuario = JSON.parse(
+        localStorage.getItem(USER_STORAGE_KEY) ?? 'null',
+      ) as UsuarioSesion | null;
+      return usuario?.debeCambiarContrasena === true;
+    } catch {
+      return false;
+    }
+  }
+
   login(email: string, contrasena: string): Observable<UsuarioSesion> {
-    return this.api.post<RespuestaLogin>('auth/login', { email, contrasena }).pipe(
-      tap(({ token, usuario }) => {
-        localStorage.setItem(TOKEN_STORAGE_KEY, token);
-        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(usuario));
-        this.currentUser.setUser(null);
+    return this.abrirSesion(this.api.post<RespuestaLogin>('auth/login', { email, contrasena }));
+  }
+
+  /** Cambia la contraseña propia; el backend devuelve un token nuevo y el anterior deja de valer. */
+  cambiarContrasena(contrasenaActual: string, contrasenaNueva: string): Observable<UsuarioSesion> {
+    return this.abrirSesion(
+      this.api.post<RespuestaLogin>('auth/cambiar-contrasena', {
+        contrasenaActual,
+        contrasenaNueva,
       }),
-      map(({ usuario }) => usuario),
     );
+  }
+
+  olvideContrasena(email: string): Observable<{ mensaje: string }> {
+    return this.api.post<{ mensaje: string }>('auth/olvide-contrasena', { email });
+  }
+
+  restablecerContrasena(token: string, contrasenaNueva: string): Observable<{ mensaje: string }> {
+    return this.api.post<{ mensaje: string }>('auth/restablecer-contrasena', {
+      token,
+      contrasenaNueva,
+    });
   }
 
   /** Opciones de menú que corresponden al perfil de la sesión. */
@@ -62,6 +89,17 @@ export class AuthService {
     localStorage.removeItem(TOKEN_STORAGE_KEY);
     localStorage.removeItem(USER_STORAGE_KEY);
     this.currentUser.setUser(null);
+  }
+
+  private abrirSesion(respuesta: Observable<RespuestaLogin>): Observable<UsuarioSesion> {
+    return respuesta.pipe(
+      tap(({ token, usuario }) => {
+        localStorage.setItem(TOKEN_STORAGE_KEY, token);
+        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(usuario));
+        this.currentUser.setUser(null);
+      }),
+      map(({ usuario }) => usuario),
+    );
   }
 }
 

@@ -23,6 +23,15 @@ export class FirmaService {
     return this.api.post<FirmaResultado>(`${this.ruta(guid)}/firmar`, peticion);
   }
 
+  /** `POST firma-publica/{guid}/firmar-p12` (multipart): firma con el certificado del firmante. */
+  firmarConCertificado(guid: string, certificado: File, clave: string): Observable<FirmaResultado> {
+    const formulario = new FormData();
+    formulario.append('certificado', certificado);
+    formulario.append('clave', clave);
+    formulario.append('aceptaTerminos', 'true');
+    return this.api.post<FirmaResultado>(`${this.ruta(guid)}/firmar-p12`, formulario);
+  }
+
   /** `POST firma-publica/{guid}/rechazar`. */
   rechazar(guid: string, motivo: string): Observable<FirmaResultado> {
     return this.api.post<FirmaResultado>(`${this.ruta(guid)}/rechazar`, { motivo });

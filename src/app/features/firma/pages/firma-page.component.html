@@ -61,6 +61,38 @@
               <span>He revisado el documento y acepto firmarlo electrónicamente.</span>
             </label>
 
+            @if (store.eligeModo()) {
+              <fieldset class="sign__methods stack">
+                <legend>¿Cómo quiere firmar?</legend>
+                <label class="check-card">
+                  <input
+                    type="radio"
+                    name="modo-firma"
+                    value="proveedor"
+                    [checked]="store.modo() === 'proveedor'"
+                    [disabled]="store.enviando() !== null"
+                    (change)="store.modoElegido.set('proveedor')"
+                  />
+                  <span>Firma en línea</span>
+                </label>
+                <label class="check-card">
+                  <input
+                    type="radio"
+                    name="modo-firma"
+                    value="certificado"
+                    [checked]="store.modo() === 'certificado'"
+                    [disabled]="store.enviando() !== null"
+                    (change)="store.modoElegido.set('certificado')"
+                  />
+                  <span>Con mi certificado de firma electrónica (.p12)</span>
+                </label>
+              </fieldset>
+            }
+
+            @if (store.modo() === 'certificado') {
+              <app-firma-certificado [(archivo)]="store.certificado" [(clave)]="store.clave" />
+            }
+
             @if (store.requiereOtp()) {
               <app-firma-otp [(valor)]="store.otp" />
             }
@@ -86,6 +118,8 @@
                 Estamos firmando su documento. Puede tardar unos segundos; no cierre esta página.
               } @else if (!store.revisado()) {
                 Marque la confirmación para habilitar la firma.
+              } @else if (!store.certificadoListo()) {
+                Elija su certificado y escriba la clave para continuar.
               } @else if (!store.otpValido()) {
                 Ingrese el código de verificación para continuar.
               } @else {

@@ -9,17 +9,17 @@ export interface CurrentUser {
 }
 
 /** Clave de localStorage donde la sesión publica el usuario. */
-export const USER_STORAGE_KEY = 'userLogged';
+export const USER_STORAGE_KEY = 'usuarioDocSigner';
 
 /**
  * Proveedor del usuario actual (única fuente de identidad de la aplicación).
  *
  * El email se resuelve, en este orden:
  *  1. Un usuario fijado con `setUser()`.
- *  2. localStorage, clave `userLogged` (JSON con al menos `email`).
+ *  2. localStorage, clave `usuarioDocSigner` (JSON con al menos `email`).
  *  3. `environment.currentUserEmail` (vacío en los entornos reales).
  *
- * `AuthService` escribe la clave `userLogged` al iniciar sesión y la borra al cerrarla.
+ * `AuthService` escribe la clave `usuarioDocSigner` al iniciar sesión y la borra al cerrarla.
  */
 @Injectable({ providedIn: 'root' })
 export class CurrentUserService {

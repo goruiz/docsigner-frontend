@@ -1,0 +1,77 @@
+<main class="login" id="contenido">
+  <div class="login__panel">
+    <div class="brand login__brand">
+      <img class="brand__logo" src="logo.svg" alt="" />
+      <span class="brand__name">DocSigner</span>
+    </div>
+
+    <section class="card card--pad" aria-labelledby="restablecer-titulo">
+      <form class="stack" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <div>
+          <h1 class="login__title" id="restablecer-titulo">Crear contraseña nueva</h1>
+          <p class="login__subtitle">{{ ayuda }}</p>
+        </div>
+
+        @if (!token) {
+          <div class="alert alert--danger" role="alert">
+            <p>El enlace está incompleto. Ábralo de nuevo desde el correo o solicite otro.</p>
+          </div>
+        } @else {
+          @if (errorServidor(); as mensaje) {
+            <div class="alert alert--danger" role="alert">
+              <p>{{ mensaje }}</p>
+            </div>
+          }
+
+          <div class="field">
+            <label for="restablecer-nueva">Contraseña nueva</label>
+            <input
+              id="restablecer-nueva"
+              class="input"
+              [type]="ver() ? 'text' : 'password'"
+              formControlName="nueva"
+              autocomplete="new-password"
+              maxlength="100"
+              [attr.aria-invalid]="!!error('nueva')"
+            />
+            @if (error('nueva'); as mensaje) {
+              <app-field-error>{{ mensaje }}</app-field-error>
+            }
+          </div>
+
+          <div class="field">
+            <label for="restablecer-confirmacion">Repita la contraseña nueva</label>
+            <input
+              id="restablecer-confirmacion"
+              class="input"
+              [type]="ver() ? 'text' : 'password'"
+              formControlName="confirmacion"
+              autocomplete="new-password"
+              maxlength="100"
+              [attr.aria-invalid]="!!error('confirmacion')"
+            />
+            @if (error('confirmacion'); as mensaje) {
+              <app-field-error>{{ mensaje }}</app-field-error>
+            }
+          </div>
+
+          <label class="login__check">
+            <input type="checkbox" [checked]="ver()" (change)="ver.set(!ver())" />
+            Mostrar contraseñas
+          </label>
+
+          <button type="submit" class="btn btn--primary btn--lg btn--block" [disabled]="enviando()">
+            @if (enviando()) {
+              <i class="pi pi-spin pi-spinner" aria-hidden="true"></i> Guardando…
+            } @else {
+              Guardar contraseña
+            }
+          </button>
+        }
+
+        <a class="link login__link" routerLink="/olvide-contrasena">Solicitar otro enlace</a>
+        <a class="link login__link" routerLink="/login">Volver a iniciar sesión</a>
+      </form>
+    </section>
+  </div>
+</main>

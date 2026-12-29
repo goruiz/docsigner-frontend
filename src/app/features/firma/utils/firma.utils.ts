@@ -3,6 +3,8 @@ import { toApiError } from '../../../core/api/api-error';
 export const GUID_PATRON = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const OTP_PATRON = /^\d{4,8}$/;
 export const MOTIVO_MAXIMO = 300;
+/** Mismo límite que el backend: un certificado .p12 pesa pocos KB. */
+export const CERTIFICADO_MAXIMO_BYTES = 50 * 1024;
 
 export const esGuidValido = (valor: string | null | undefined): valor is string =>
   !!valor && GUID_PATRON.test(valor);
@@ -49,6 +51,13 @@ export function describirErrorFirma(error: unknown, accion: AccionFirma): ErrorF
       tipo: 'en-curso',
       mensaje:
         'Hay un proceso de firma en curso para esta solicitud. Espere unos segundos e intente nuevamente.',
+      reintentable: true,
+    };
+  }
+  if (e.status === 429) {
+    return {
+      tipo: 'servidor',
+      mensaje: e.serverMessage ?? 'Demasiados intentos. Espere un minuto y vuelva a probar.',
       reintentable: true,
     };
   }

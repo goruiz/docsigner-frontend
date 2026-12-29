@@ -3,6 +3,9 @@ import { Observable } from 'rxjs';
 import { ApiClient } from '../../../core/api/api-client';
 import { ApiResponse, Catalogo, PagedResponse } from '../../../shared/models/api.models';
 
+/** Con qué puede firmar el cliente en la página pública. */
+export type MetodoFirma = 'Proveedor' | 'CertificadoP12' | 'Ambos';
+
 /** Entidad de firma (`Entidad/GetByFilters` y `Entidad/GetById`). */
 export interface Entidad {
   id: string;
@@ -11,6 +14,7 @@ export interface Entidad {
   descripcion: string;
   mesesVigencia: number;
   requiereOtp: boolean;
+  metodoFirma: MetodoFirma;
   posicionFirma: string | null;
   clase: number;
   subClase: number;

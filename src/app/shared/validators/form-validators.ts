@@ -99,6 +99,19 @@ export const Validadores = {
   contrasena: desde('contrasena', esContrasenaSegura),
 } as const;
 
+/** Validador de grupo: marca `noCoincide` en el control de confirmación si difiere del original. */
+export const coinciden =
+  (campo: string, confirmacion: string): ValidatorFn =>
+  (grupo: AbstractControl): ValidationErrors | null => {
+    const control = grupo.get(confirmacion);
+    if (!control) return null;
+    const { noCoincide, ...otros } = control.errors ?? {};
+    const difiere = control.value !== '' && control.value !== grupo.get(campo)?.value;
+    if (difiere) control.setErrors({ ...otros, noCoincide: true });
+    else if (noCoincide) control.setErrors(Object.keys(otros).length ? otros : null);
+    return difiere ? { noCoincide: true } : null;
+  };
+
 /** Mensajes por clave de error; cada formulario declara los de sus campos (ver `mensajeError`). */
 export type MensajesError = Partial<Record<string, string>>;
 

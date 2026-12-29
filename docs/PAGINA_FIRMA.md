@@ -9,9 +9,10 @@ Pantalla que abre el firmante desde el enlace del correo. Diseño propio, mobile
    - **Firmada**: confirmación, fecha y visor/descarga del documento firmado. **Rechazada** (con motivo), **Anulada**, **Vencida**, **NoDisponible**, **no encontrada** (404 o GUID mal formado, sin consultar la API) y **error de carga** (con "Reintentar").
 3. Firmar: `POST .../firmar {aceptaTerminos:true, otp?}`. Éxito → se muestra "Documento firmado" y se recarga la solicitud para traer el documento firmado. Errores: 400 (mensaje del backend y resincronización del estado, p. ej. vencida), 404, **503 firma en curso** (reintentable), sin conexión (reintentable), 5xx (mensaje genérico).
 4. Rechazar: `POST .../rechazar {motivo}`.
+5. Certificado propio: si `permiteFirmaP12`, se piden el archivo `.p12`/`.pfx` (≤ 50 KB) y su clave y se envían por `POST .../firmar-p12` (multipart), sin OTP. Si además `permiteFirmaProveedor`, el firmante elige el método. El archivo y la clave solo viven en memoria hasta firmar.
 
 ## Endpoints usados
-`GET firma-publica/{guid}`, `GET firma-publica/{guid}/documentos/{id}` (blob), `POST .../firmar`, `POST .../rechazar`. Detalle en el backend: `docs/FIRMA_PUBLICA.md`. La URL base es `apiNativaBaseUrl` (`/api/docsigner`), servida por `NativeApiClient`; `ApiClient` sigue usando `/Gestion`.
+`GET firma-publica/{guid}`, `GET firma-publica/{guid}/documentos/{id}` (blob), `POST .../firmar`, `POST .../firmar-p12`, `POST .../rechazar`. Detalle en el backend: `docs/FIRMA_PUBLICA.md`. La URL base es `apiNativaBaseUrl` (`/api/docsigner`), servida por `NativeApiClient`; `ApiClient` sigue usando `/Gestion`.
 
 ## Decisiones y suposiciones (deducidas solo del backend)
 - **Términos**: las plantillas/textos de la entidad son textos de correo, no términos legales; por eso solo hay una confirmación explícita de revisión.

@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -9,14 +8,12 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
-import { TableModule } from 'primeng/table';
+import { TabsModule } from 'primeng/tabs';
 import { errorDetail } from '../../../core/api/api-error';
 import { downloadPdfFromBase64 } from '../../../shared/files/pdf-download';
 import { NotificationService } from '../../../shared/notifications/notification.service';
-import { EmptyStateComponent } from '../../../shared/ui/empty-state.component';
 import { PageHeaderComponent } from '../../../shared/ui/page-header.component';
-import { SolicitudEstadoTagComponent } from '../../../shared/ui/solicitud-estado-tag.component';
-import { ROWS_PER_PAGE_OPTIONS } from '../../../shared/utils/table.utils';
+import { FirmasTableComponent } from '../components/firmas-table.component';
 import { FirmasUsuario, SolicitudDeUsuario, Situacion } from '../models/usuario-entidad.models';
 import { UsuariosEntidadService } from '../services/usuarios-entidad.service';
 
@@ -26,13 +23,11 @@ type Filtro = Situacion | 'Todas';
 @Component({
   selector: 'app-usuario-firmas-page',
   imports: [
-    DatePipe,
     RouterLink,
     ButtonModule,
-    TableModule,
-    EmptyStateComponent,
+    TabsModule,
     PageHeaderComponent,
-    SolicitudEstadoTagComponent,
+    FirmasTableComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './usuario-firmas-page.component.html',
@@ -43,10 +38,13 @@ export class UsuarioFirmasPageComponent implements OnInit {
   private readonly notifications = inject(NotificationService);
   private readonly usuarioId = Number(inject(ActivatedRoute).snapshot.paramMap.get('id'));
 
-  protected readonly rowsPerPageOptions = ROWS_PER_PAGE_OPTIONS;
   protected readonly usuario = signal<FirmasUsuario | null>(null);
   protected readonly loading = signal(true);
   protected readonly filtro = signal<Filtro>('Todas');
+  protected readonly pestana = signal<'solicitudes' | 'firmas'>('solicitudes');
+  protected readonly totalFirmas = computed(
+    () => this.usuario()?.solicitudes.filter((s) => s.situacion === 'Firmada').length ?? 0,
+  );
 
   /** Las tarjetas de resumen son también el filtro de la tabla. */
   protected readonly resumen = computed(() => {
@@ -61,10 +59,14 @@ export class UsuarioFirmasPageComponent implements OnInit {
   });
 
   protected readonly filas = computed(() => {
-    const filtro = this.filtro();
+    const filtro = this.pestana() === 'firmas' ? 'Firmada' : this.filtro();
     const solicitudes = this.usuario()?.solicitudes ?? [];
     return filtro === 'Todas' ? solicitudes : solicitudes.filter((s) => s.situacion === filtro);
   });
+
+  protected cambiarPestana(valor: unknown): void {
+    this.pestana.set(valor === 'firmas' ? 'firmas' : 'solicitudes');
+  }
 
   ngOnInit(): void {
     this.service.getFirmas(this.usuarioId).subscribe({

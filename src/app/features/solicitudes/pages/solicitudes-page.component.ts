@@ -1,6 +1,13 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
+import { TabsModule } from 'primeng/tabs';
 import { AccessProfile } from '../../../core/permissions/permissions.models';
 import { PermissionsService } from '../../../core/permissions/permissions.service';
 import { NotificationService } from '../../../shared/notifications/notification.service';
@@ -8,6 +15,7 @@ import { PageHeaderComponent } from '../../../shared/ui/page-header.component';
 import { SolicitudesFilterBoxComponent } from '../components/solicitudes-filter-box.component';
 import { SolicitudesTableComponent } from '../components/solicitudes-table.component';
 import { SolicitudFiltros } from '../models/solicitud.models';
+import { MisFirmasComponent } from '../components/mis-firmas.component';
 
 /** Pantalla "Consulta de Solicitudes": filtros + tabla paginada con control de acceso. */
 @Component({
@@ -15,16 +23,18 @@ import { SolicitudFiltros } from '../models/solicitud.models';
   imports: [
     RouterLink,
     ButtonModule,
+    TabsModule,
     PageHeaderComponent,
     SolicitudesFilterBoxComponent,
     SolicitudesTableComponent,
+    MisFirmasComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
       <app-page-header
         title="Consulta de Solicitudes"
-        subtitle="Solicitudes en las que usted es firmante: revise su estado y descargue los documentos."
+        subtitle="Solicitudes que usted creó: revise su estado y descargue los documentos."
       >
         @if (access()?.isAdmin) {
           <p-button
@@ -35,15 +45,29 @@ import { SolicitudFiltros } from '../models/solicitud.models';
         }
       </app-page-header>
 
-      <section class="card card--pad" aria-label="Filtros de búsqueda">
-        <app-solicitudes-filter-box
-          (aplicarFiltros)="onAplicarFiltros($event)"
-          (limpiarFiltros)="onLimpiarFiltros()"
-        />
-      </section>
+      <p-tabs [value]="pestana()" (valueChange)="cambiarPestana($event)">
+        <p-tablist>
+          <p-tab value="solicitudes">Mis solicitudes</p-tab>
+          <p-tab value="firmas">Mis firmas</p-tab>
+        </p-tablist>
+      </p-tabs>
+
+      <!-- Los filtros son solo de las solicitudes; se ocultan sin perder lo escrito. -->
+      <div [hidden]="pestana() !== 'solicitudes'">
+        <section class="card card--pad" aria-label="Filtros de búsqueda">
+          <app-solicitudes-filter-box
+            (aplicarFiltros)="onAplicarFiltros($event)"
+            (limpiarFiltros)="onLimpiarFiltros()"
+          />
+        </section>
+      </div>
 
       <section class="card card--flush" aria-label="Resultados">
-        <app-solicitudes-table [filtros]="filtros()" [access]="access()" />
+        @if (pestana() === 'solicitudes') {
+          <app-solicitudes-table [filtros]="filtros()" [access]="access()" />
+        } @else {
+          <app-mis-firmas />
+        }
       </section>
     </div>
   `,
@@ -54,12 +78,17 @@ export class SolicitudesPageComponent implements OnInit {
 
   protected readonly filtros = signal<SolicitudFiltros>({});
   protected readonly access = signal<AccessProfile | null>(null);
+  protected readonly pestana = signal<'solicitudes' | 'firmas'>('solicitudes');
 
   ngOnInit(): void {
     this.permissions.resolveAccess().subscribe((access) => {
       this.notificarAcceso(access);
       this.access.set(access);
     });
+  }
+
+  protected cambiarPestana(valor: unknown): void {
+    this.pestana.set(valor === 'firmas' ? 'firmas' : 'solicitudes');
   }
 
   protected onAplicarFiltros(filtros: SolicitudFiltros): void {

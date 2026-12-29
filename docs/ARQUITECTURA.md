@@ -49,9 +49,9 @@ src/app
   con un único `<p-toast>` en el shell.
 
 ### Usuario actual y permisos
-- `CurrentUserService` es la única fuente de identidad: `setUser()` > `localStorage['userLogged']` >
+- `CurrentUserService` es la única fuente de identidad: `setUser()` > `localStorage['usuarioDocSigner']` >
   `environment.currentUserEmail`. **Punto de integración SSO**: al autenticar, llamar a `setUser()` (o escribir
-  `userLogged`); ningún otro código cambia.
+  `usuarioDocSigner`); ningún otro código cambia.
 - `PermissionsService.resolveAccess()` encapsula toda la lógica que estaba repetida en tres componentes:
   consulta `ObtenerPermisosByEmail`; `codigo === 200` + `permiso.descripcion === 'Administrador'` => admin; otro
   permiso => filtros de seguridad `UsuarioEntidadId` / `UsuarioEntidadEmail`; sin email, sin permisos o error se

@@ -77,4 +77,18 @@ describe('UsuarioFirmasPageComponent', () => {
     expect(filas()).toBe(1);
     expect(host.querySelector('tbody')!.textContent).toContain('Fianzas');
   });
+
+  it('pestaña "Firmas": solo las firmadas del usuario consultado', async () => {
+    const { fixture, host } = await abrir([
+      solicitud('Fianzas', 'Firmada'),
+      solicitud('Póliza', 'Pendiente'),
+    ]);
+    const tabs = Array.from(host.querySelectorAll<HTMLElement>('p-tab'));
+    expect(tabs.map((t) => t.textContent!.trim())).toEqual(['Solicitudes (2)', 'Firmas (1)']);
+
+    tabs[1].click();
+    fixture.detectChanges();
+    expect(host.querySelector('.resumen')).toBeNull();
+    expect(host.querySelectorAll('tbody tr').length).toBe(1);
+  });
 });

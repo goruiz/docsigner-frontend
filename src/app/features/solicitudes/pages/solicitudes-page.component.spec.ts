@@ -175,4 +175,34 @@ describe('SolicitudesPageComponent', () => {
       detail: 'No se pudo validar el acceso del usuario',
     });
   });
+
+  it('pestaña "Mis firmas": muestra solo lo que el usuario ya firmó', async () => {
+    start('');
+    flushCatalogos();
+    await settle();
+    const tab = [...fixture.nativeElement.querySelectorAll('p-tab')].find(
+      (b) => (b as HTMLElement).textContent?.trim() === 'Mis firmas',
+    ) as HTMLElement;
+    tab.click();
+    await settle();
+
+    const firma = (entidad: string, situacion: string) => ({
+      documentoId: null,
+      identificacion: '0900000000',
+      entidad,
+      estado: situacion,
+      situacion,
+      fechaSolicitud: '2026-03-01T10:00:00',
+      fechaFirma: null,
+      motivoRechazo: null,
+    });
+    http
+      .expectOne(`${TEST_API_URL}/Solicitud/MisFirmas`)
+      .flush(envelope({ solicitudes: [firma('Fianzas', 'Firmada'), firma('Póliza', 'Pendiente')] }));
+    await settle();
+
+    const cuerpo = fixture.nativeElement.querySelector('tbody').textContent;
+    expect(cuerpo).toContain('Fianzas');
+    expect(cuerpo).not.toContain('Póliza');
+  });
 });

@@ -96,12 +96,18 @@
     flex: none;
     width: 2.25rem;
     height: 2.25rem;
-    margin-left: auto;
     color: var(--ds-text-muted);
+    text-decoration: none;
     cursor: pointer;
     background: none;
     border: 0;
     border-radius: var(--ds-radius-sm);
+    margin-left: auto;
+
+    // Con dos botones seguidos, solo el primero empuja al extremo.
+    & + & {
+      margin-left: 0;
+    }
 
     &:hover {
       color: var(--ds-text);

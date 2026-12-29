@@ -15,6 +15,8 @@ export function solicitudDePrueba(cambios: Partial<FirmaSolicitud> = {}): FirmaS
     fechaVigencia: '2099-01-15T10:00:00',
     requiereOtp: false,
     puedeFirmar: true,
+    permiteFirmaProveedor: true,
+    permiteFirmaP12: false,
     documentos: [{ id: DOC_ID, nombre: 'contrato', extension: 'pdf' }],
     ...cambios,
   };

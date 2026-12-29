@@ -56,3 +56,21 @@
     }
   }
 }
+
+.login__check {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  font-size: var(--ds-text-sm);
+  cursor: pointer;
+}
+
+.login__link {
+  justify-self: center;
+  align-self: center;
+}
+
+.login__forgot {
+  align-self: flex-end;
+  font-size: var(--ds-text-sm);
+}

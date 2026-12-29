@@ -17,7 +17,7 @@ import { errorDetail } from '../../../core/api/api-error';
 import { Catalogo } from '../../../shared/models/api.models';
 import { NotificationService } from '../../../shared/notifications/notification.service';
 import { FieldErrorComponent } from '../../../shared/ui/field-error.component';
-import { EntidadGuardar, EntidadesService } from '../services/entidades.service';
+import { EntidadGuardar, EntidadesService, MetodoFirma } from '../services/entidades.service';
 
 /** Cuatro números separados por comas: x, y, ancho, alto. */
 const POSICION = /^\s*\d+(\s*,\s*\d+){3}\s*$/;
@@ -48,6 +48,12 @@ export class EntidadFormComponent implements OnInit {
   protected readonly aplicaciones = signal<Catalogo[]>([]);
   protected readonly guardando = signal(false);
 
+  protected readonly metodosFirma: { valor: MetodoFirma; etiqueta: string }[] = [
+    { valor: 'Proveedor', etiqueta: 'Firma en línea (Eclisoft)' },
+    { valor: 'CertificadoP12', etiqueta: 'Certificado propio (.p12)' },
+    { valor: 'Ambos', etiqueta: 'Ambos: el cliente elige' },
+  ];
+
   protected readonly textos = [
     { campo: 'textoContenido', etiqueta: 'Texto del contenido' },
     { campo: 'textoAceptacion', etiqueta: 'Texto de aceptación' },
@@ -67,6 +73,7 @@ export class EntidadFormComponent implements OnInit {
       validators: [Validators.required, Validators.min(1), Validators.max(120)],
     }),
     requiereOtp: new FormControl(false, { nonNullable: true }),
+    metodoFirma: new FormControl<MetodoFirma>('Proveedor', { nonNullable: true }),
     posicionFirma: new FormControl('', {
       nonNullable: true,
       validators: Validators.pattern(POSICION),

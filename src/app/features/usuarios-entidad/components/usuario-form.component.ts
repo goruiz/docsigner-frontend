@@ -46,7 +46,6 @@ const MENSAJES: Record<Campo, MensajesError> = {
     maxlength: 'Máximo 200 caracteres.',
   },
   contrasena: {
-    required: 'Ingrese una contraseña.',
     contrasena: 'Mínimo 8 caracteres, con mayúscula, minúscula y número.',
   },
   permiso: { required: 'Seleccione un permiso.' },
@@ -101,12 +100,6 @@ export class UsuarioFormComponent implements OnInit {
   constructor() {
     effect(() => {
       const id = this.idUsuario();
-      // Obligatoria solo al crear; al editar, en blanco significa "sin cambio".
-      const { contrasena } = this.form.controls;
-      contrasena.setValidators(
-        id ? Validadores.contrasena : [Validators.required, Validadores.contrasena],
-      );
-      contrasena.updateValueAndValidity();
       if (id) {
         this.cargarUsuario(id);
       } else {
@@ -146,7 +139,9 @@ export class UsuarioFormComponent implements OnInit {
       }
       this.actualizar(payload);
     } else {
-      this.crear(this.valoresLimpios() as UsuarioEntidadCrear);
+      // La contraseña no viaja al crear: la genera el backend y la envía por correo.
+      const { contrasena: _, ...datos } = this.valoresLimpios();
+      this.crear(datos as UsuarioEntidadCrear);
     }
   }
 
@@ -157,8 +152,15 @@ export class UsuarioFormComponent implements OnInit {
 
   private crear(payload: UsuarioEntidadCrear): void {
     this.service.crear(payload).subscribe({
-      next: () => {
-        this.notifications.success('Éxito', 'Usuario creado correctamente');
+      next: (resp) => {
+        if ((resp.datos as { correoEnviado?: boolean } | null)?.correoEnviado === false) {
+          this.notifications.warn(
+            'Usuario creado sin correo',
+            'No se pudo enviar la clave temporal. Pídale que use «¿Olvidó su contraseña?».',
+          );
+        } else {
+          this.notifications.success('Éxito', 'Usuario creado. Se le envió una clave temporal.');
+        }
         this.cerrar();
       },
       error: (err) =>

@@ -68,7 +68,7 @@ inventó un acceso nuevo desde la tabla de solicitudes.
 ## Limitaciones
 
 - **Sin autenticación/SSO**: cualquier persona que abra la aplicación actúa como el usuario configurado
-  (`currentUserEmail` o `localStorage['userLogged']`). El backend no recibe credenciales. La seguridad real (token,
+  (`currentUserEmail` o `localStorage['usuarioDocSigner']`). El backend no recibe credenciales. La seguridad real (token,
   expiración de sesión) debe integrarse más adelante en `CurrentUserService` y en un interceptor.
 - Las restricciones de visibilidad se aplican en el frontend (UX) y mediante los filtros de seguridad enviados al
   backend; el backend debe volver a validarlas.

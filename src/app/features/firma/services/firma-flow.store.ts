@@ -13,6 +13,9 @@ import { FirmaService } from './firma.service';
 /** Lo que muestra la página: una carga, un fallo de carga o el estado de la solicitud. */
 export type VistaFirma = 'cargando' | 'no-encontrada' | 'error-carga' | EstadoFirma;
 
+/** Con qué está firmando: el proveedor de firma o el certificado propio. */
+export type ModoFirma = 'proveedor' | 'certificado';
+
 /**
  * Estado y acciones de la página de firma (un store por página: se provee en el componente).
  * Garantiza: un solo envío a la vez (doble clic/toque ignorado), respuestas de cargas antiguas descartadas
@@ -31,6 +34,10 @@ export class FirmaFlowStore {
   /** El firmante confirmó que revisó el documento. */
   readonly revisado = signal(false);
   readonly otp = signal('');
+  readonly certificado = signal<File | null>(null);
+  readonly clave = signal('');
+  /** Método que eligió el firmante; solo cuenta cuando la solicitud admite los dos. */
+  readonly modoElegido = signal<ModoFirma>('proveedor');
   readonly enviando = signal<'firmar' | 'rechazar' | null>(null);
   readonly errorAccion = signal<ErrorFirma | null>(null);
   /** Verdadero si la firma/rechazo se completó en esta sesión (para el mensaje de confirmación). */
@@ -43,8 +50,25 @@ export class FirmaFlowStore {
     return this.errorCarga()?.tipo === 'no-encontrada' ? 'no-encontrada' : 'error-carga';
   });
 
-  readonly requiereOtp = computed(() => this.solicitud()?.requiereOtp ?? false);
+  readonly eligeModo = computed(() => {
+    const s = this.solicitud();
+    return !!s?.permiteFirmaProveedor && !!s.permiteFirmaP12;
+  });
+  readonly modo = computed<ModoFirma>(() => {
+    const s = this.solicitud();
+    if (!s?.permiteFirmaP12) return 'proveedor';
+    return s.permiteFirmaProveedor ? this.modoElegido() : 'certificado';
+  });
+
+  /** El código de verificación es del proveedor de firma: con certificado propio no se pide. */
+  readonly requiereOtp = computed(
+    () => this.modo() === 'proveedor' && (this.solicitud()?.requiereOtp ?? false),
+  );
   readonly otpValido = computed(() => !this.requiereOtp() || esOtpValido(this.otp()));
+
+  readonly certificadoListo = computed(
+    () => this.modo() !== 'certificado' || (!!this.certificado() && this.clave().length > 0),
+  );
 
   readonly puedeFirmar = computed(
     () =>
@@ -52,12 +76,18 @@ export class FirmaFlowStore {
       !!this.solicitud()?.puedeFirmar &&
       this.revisado() &&
       this.otpValido() &&
+      this.certificadoListo() &&
       this.enviando() === null,
   );
 
   /** Carga (o recarga) la solicitud del enlace. */
   cargar(guid: string | null, opciones: { silencioso?: boolean } = {}): void {
     const token = ++this.cargaActual;
+    if (guid !== this.guid()) {
+      // Otra solicitud: el certificado elegido para la anterior no se arrastra.
+      this.certificado.set(null);
+      this.clave.set('');
+    }
     this.guid.set(guid);
 
     if (!esGuidValido(guid)) {
@@ -99,29 +129,37 @@ export class FirmaFlowStore {
 
     this.enviando.set('firmar');
     this.errorAccion.set(null);
-    this.service
-      .firmar(guid, { aceptaTerminos: true, otp: this.requiereOtp() ? this.otp() : undefined })
-      .subscribe({
-        next: (resultado) => {
-          this.enviando.set(null);
-          this.completadoAhora.set(true);
-          // Muestra el resultado de inmediato y completa con los documentos firmados del servidor.
-          this.solicitud.update((s) =>
-            s
-              ? {
-                  ...s,
-                  estado: 'Firmada',
-                  puedeFirmar: false,
-                  fechaResultado: resultado.fechaResultado,
-                  // Los documentos firmados son otros registros: se cargan en la recarga siguiente (los originales ya no son visibles).
-                  documentos: [],
-                }
-              : s,
-          );
-          this.cargar(guid, { silencioso: true });
-        },
-        error: (error: unknown) => this.alFallar(guid, error, 'firmar'),
-      });
+    const firma$ =
+      this.modo() === 'certificado'
+        ? this.service.firmarConCertificado(guid, this.certificado()!, this.clave())
+        : this.service.firmar(guid, {
+            aceptaTerminos: true,
+            otp: this.requiereOtp() ? this.otp() : undefined,
+          });
+
+    firma$.subscribe({
+      next: (resultado) => {
+        this.enviando.set(null);
+        this.completadoAhora.set(true);
+        this.certificado.set(null);
+        this.clave.set('');
+        // Muestra el resultado de inmediato y completa con los documentos firmados del servidor.
+        this.solicitud.update((s) =>
+          s
+            ? {
+                ...s,
+                estado: 'Firmada',
+                puedeFirmar: false,
+                fechaResultado: resultado.fechaResultado,
+                // Los documentos firmados son otros registros: se cargan en la recarga siguiente (los originales ya no son visibles).
+                documentos: [],
+              }
+            : s,
+        );
+        this.cargar(guid, { silencioso: true });
+      },
+      error: (error: unknown) => this.alFallar(guid, error, 'firmar'),
+    });
   }
 
   /** Rechaza con un motivo obligatorio (máx. 300 caracteres). */

@@ -1,0 +1,96 @@
+<main class="login" id="contenido">
+  <div class="login__panel">
+    <div class="brand login__brand">
+      <img class="brand__logo" src="logo.svg" alt="" />
+      <span class="brand__name">DocSigner</span>
+    </div>
+
+    <section class="card card--pad" aria-labelledby="cambiar-titulo">
+      <form class="stack" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <div>
+          <h1 class="login__title" id="cambiar-titulo">Cambiar contraseña</h1>
+          <p class="login__subtitle">
+            {{
+              obligatorio
+                ? 'Su contraseña es temporal. Cree una propia para continuar.'
+                : 'Escriba su contraseña actual y la nueva.'
+            }}
+          </p>
+        </div>
+
+        @if (errorServidor(); as mensaje) {
+          <div class="alert alert--danger" role="alert">
+            <p>{{ mensaje }}</p>
+          </div>
+        }
+
+        <div class="field">
+          <label for="cambiar-actual">{{
+            obligatorio ? 'Contraseña temporal' : 'Contraseña actual'
+          }}</label>
+          <input
+            id="cambiar-actual"
+            class="input"
+            [type]="ver() ? 'text' : 'password'"
+            formControlName="actual"
+            autocomplete="current-password"
+            maxlength="100"
+            [attr.aria-invalid]="!!error('actual')"
+          />
+          @if (error('actual'); as mensaje) {
+            <app-field-error>{{ mensaje }}</app-field-error>
+          }
+        </div>
+
+        <div class="field">
+          <label for="cambiar-nueva">Contraseña nueva</label>
+          <input
+            id="cambiar-nueva"
+            class="input"
+            [type]="ver() ? 'text' : 'password'"
+            formControlName="nueva"
+            autocomplete="new-password"
+            maxlength="100"
+            [attr.aria-invalid]="!!error('nueva')"
+          />
+          <span class="field__hint">{{ ayuda }}</span>
+          @if (error('nueva'); as mensaje) {
+            <app-field-error>{{ mensaje }}</app-field-error>
+          }
+        </div>
+
+        <div class="field">
+          <label for="cambiar-confirmacion">Repita la contraseña nueva</label>
+          <input
+            id="cambiar-confirmacion"
+            class="input"
+            [type]="ver() ? 'text' : 'password'"
+            formControlName="confirmacion"
+            autocomplete="new-password"
+            maxlength="100"
+            [attr.aria-invalid]="!!error('confirmacion')"
+          />
+          @if (error('confirmacion'); as mensaje) {
+            <app-field-error>{{ mensaje }}</app-field-error>
+          }
+        </div>
+
+        <label class="login__check">
+          <input type="checkbox" [checked]="ver()" (change)="ver.set(!ver())" />
+          Mostrar contraseñas
+        </label>
+
+        <button type="submit" class="btn btn--primary btn--lg btn--block" [disabled]="enviando()">
+          @if (enviando()) {
+            <i class="pi pi-spin pi-spinner" aria-hidden="true"></i> Guardando…
+          } @else {
+            Guardar contraseña
+          }
+        </button>
+        <button type="button" class="btn btn--ghost btn--block" (click)="salir()">
+          {{ obligatorio ? 'Cerrar sesión' : 'Volver' }}
+        </button>
+      </form>
+    </section>
+  </div>
+</main>

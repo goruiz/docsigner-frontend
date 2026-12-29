@@ -12,6 +12,12 @@
           <p class="login__subtitle">Ingrese con su cuenta del portal.</p>
         </div>
 
+        @if (restablecida && !errorServidor()) {
+          <div class="alert alert--success" role="status">
+            <p>Contraseña actualizada. Ya puede iniciar sesión.</p>
+          </div>
+        }
+
         @if (errorServidor(); as mensaje) {
           <div class="alert alert--danger" role="alert">
             <p>{{ mensaje }}</p>
@@ -62,6 +68,8 @@
             <app-field-error>{{ mensaje }}</app-field-error>
           }
         </div>
+
+        <a class="link login__forgot" routerLink="/olvide-contrasena">¿Olvidó su contraseña?</a>
 
         <button type="submit" class="btn btn--primary btn--lg btn--block" [disabled]="enviando()">
           @if (enviando()) {

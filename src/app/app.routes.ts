@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, invitadoGuard } from './core/auth/auth.guard';
+import { authGuard, invitadoGuard, sesionGuard } from './core/auth/auth.guard';
 import { ShellComponent } from './layout/shell.component';
 
 /** Rutas conservadas del portal de origen para mantener las URL existentes. */
@@ -16,6 +16,33 @@ export const routes: Routes = [
     canActivate: [invitadoGuard],
     loadComponent: () =>
       import('./features/auth/login-page.component').then((m) => m.LoginPageComponent),
+  },
+  {
+    path: 'olvide-contrasena',
+    title: 'Olvidé mi contraseña | DocSigner',
+    canActivate: [invitadoGuard],
+    loadComponent: () =>
+      import('./features/auth/olvide-contrasena-page.component').then(
+        (m) => m.OlvideContrasenaPageComponent,
+      ),
+  },
+  // Sin guard: el enlace del correo debe abrir aunque haya otra sesión en el navegador.
+  {
+    path: 'restablecer-contrasena',
+    title: 'Restablecer contraseña | DocSigner',
+    loadComponent: () =>
+      import('./features/auth/restablecer-contrasena-page.component').then(
+        (m) => m.RestablecerContrasenaPageComponent,
+      ),
+  },
+  {
+    path: 'cambiar-contrasena',
+    title: 'Cambiar contraseña | DocSigner',
+    canActivate: [sesionGuard],
+    loadComponent: () =>
+      import('./features/auth/cambiar-contrasena-page.component').then(
+        (m) => m.CambiarContrasenaPageComponent,
+      ),
   },
   {
     path: '',

@@ -290,4 +290,67 @@ describe('FirmaPageComponent', () => {
       await servirPdf();
     });
   });
+
+  describe('firma con certificado .p12', () => {
+    const elegirArchivo = async (tamano = 100) => {
+      const campo = el().querySelector<HTMLInputElement>('input[type=file]')!;
+      const archivo = new File([new Uint8Array(tamano)], 'firma.p12');
+      Object.defineProperty(campo, 'files', { value: [archivo], configurable: true });
+      campo.dispatchEvent(new Event('change'));
+      await settle();
+    };
+
+    const escribirClave = async (clave: string) => {
+      const campo = el().querySelector<HTMLInputElement>('input[type=password]')!;
+      campo.value = clave;
+      campo.dispatchEvent(new Event('input'));
+      await settle();
+    };
+
+    it('entidad sin .p12: no pide certificado', async () => {
+      await abrirPendiente();
+      expect(el().querySelector('input[type=file]')).toBeNull();
+    });
+
+    it('solo .p12: exige archivo y clave, sin OTP, y envía el formulario', async () => {
+      await abrirPendiente({ permiteFirmaProveedor: false, permiteFirmaP12: true, requiereOtp: true });
+      expect(el().querySelector('#firma-otp')).toBeNull();
+      await marcarRevisado();
+      expect(boton('Firmar documento')!.disabled).toBe(true);
+      await elegirArchivo();
+      expect(boton('Firmar documento')!.disabled).toBe(true);
+      await escribirClave('secreta');
+
+      boton('Firmar documento')!.click();
+      await settle();
+
+      const peticion = http.expectOne(`${BASE}/firmar-p12`);
+      const cuerpo = peticion.request.body as FormData;
+      expect((cuerpo.get('certificado') as File).name).toBe('firma.p12');
+      expect(cuerpo.get('clave')).toBe('secreta');
+      expect(cuerpo.get('aceptaTerminos')).toBe('true');
+      peticion.flush({ mensaje: 'La clave es incorrecta.' }, { status: 400, statusText: 'Bad Request' });
+      await settle();
+      expect(texto()).toContain('La clave es incorrecta.');
+      http.expectOne(BASE).flush(solicitudDePrueba({ permiteFirmaProveedor: false, permiteFirmaP12: true }));
+      await settle();
+    });
+
+    it('rechaza en el navegador un archivo demasiado grande', async () => {
+      await abrirPendiente({ permiteFirmaP12: true, permiteFirmaProveedor: false });
+      await marcarRevisado();
+      await escribirClave('secreta');
+      await elegirArchivo(60 * 1024);
+      expect(texto()).toContain('demasiado grande');
+      expect(boton('Firmar documento')!.disabled).toBe(true);
+    });
+
+    it('con ambos métodos el firmante elige', async () => {
+      await abrirPendiente({ permiteFirmaP12: true });
+      expect(el().querySelector('input[type=file]')).toBeNull();
+      el().querySelector<HTMLInputElement>('input[value=certificado]')!.click();
+      await settle();
+      expect(el().querySelector('input[type=file]')).not.toBeNull();
+    });
+  });
 });

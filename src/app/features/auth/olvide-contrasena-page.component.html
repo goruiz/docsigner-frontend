@@ -1,0 +1,55 @@
+<main class="login" id="contenido">
+  <div class="login__panel">
+    <div class="brand login__brand">
+      <img class="brand__logo" src="logo.svg" alt="" />
+      <span class="brand__name">DocSigner</span>
+    </div>
+
+    <section class="card card--pad" aria-labelledby="olvide-titulo">
+      <form class="stack" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+        <div>
+          <h1 class="login__title" id="olvide-titulo">Olvidé mi contraseña</h1>
+          <p class="login__subtitle">Le enviaremos un enlace para crear una nueva.</p>
+        </div>
+
+        @if (enviado(); as mensaje) {
+          <div class="alert alert--success" role="status">
+            <p>{{ mensaje }} Revise también la carpeta de correo no deseado.</p>
+          </div>
+        } @else {
+          @if (errorServidor(); as mensaje) {
+            <div class="alert alert--danger" role="alert">
+              <p>{{ mensaje }}</p>
+            </div>
+          }
+
+          <div class="field">
+            <label for="olvide-email">Correo</label>
+            <input
+              id="olvide-email"
+              class="input"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              maxlength="200"
+              [attr.aria-invalid]="!!error()"
+            />
+            @if (error(); as mensaje) {
+              <app-field-error>{{ mensaje }}</app-field-error>
+            }
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--lg btn--block" [disabled]="enviando()">
+            @if (enviando()) {
+              <i class="pi pi-spin pi-spinner" aria-hidden="true"></i> Enviando…
+            } @else {
+              Enviar enlace
+            }
+          </button>
+        }
+
+        <a class="link login__link" routerLink="/login">Volver a iniciar sesión</a>
+      </form>
+    </section>
+  </div>
+</main>

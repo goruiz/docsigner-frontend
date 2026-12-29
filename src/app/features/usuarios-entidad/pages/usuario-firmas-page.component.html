@@ -16,6 +16,15 @@
     <div class="panel panel--info" role="status">Este usuario no tiene solicitudes ni firmas.</div>
   } @else {
     @if (usuario()) {
+      <p-tabs [value]="pestana()" (valueChange)="cambiarPestana($event)">
+        <p-tablist>
+          <p-tab value="solicitudes">Solicitudes ({{ usuario()!.solicitudes.length }})</p-tab>
+          <p-tab value="firmas">Firmas ({{ totalFirmas() }})</p-tab>
+        </p-tablist>
+      </p-tabs>
+    }
+
+    @if (usuario() && pestana() === 'solicitudes') {
       <div class="resumen" role="group" aria-label="Resumen y filtro por situación">
         @for (item of resumen(); track item.valor) {
           <button
@@ -33,67 +42,12 @@
     }
 
     <section class="card card--flush" aria-label="Solicitudes del usuario">
-      <p-table
-        [value]="filas()"
+      <app-firmas-table
+        [solicitudes]="filas()"
         [loading]="loading()"
-        [paginator]="filas().length > 10"
-        [rows]="10"
-        [rowsPerPageOptions]="rowsPerPageOptions"
-        sortField="fechaSolicitud"
-        [sortOrder]="-1"
-      >
-        <ng-template #header>
-          <tr>
-            <th pSortableColumn="entidad">Entidad <p-sortIcon field="entidad" /></th>
-            <th>Identificación</th>
-            <th pSortableColumn="estado">Estado <p-sortIcon field="estado" /></th>
-            <th pSortableColumn="fechaSolicitud">
-              Fecha de solicitud <p-sortIcon field="fechaSolicitud" />
-            </th>
-            <th pSortableColumn="fechaFirma">Fecha de firma <p-sortIcon field="fechaFirma" /></th>
-            <th class="col-actions">Documento</th>
-          </tr>
-        </ng-template>
-
-        <ng-template #body let-row>
-          <tr>
-            <td class="table-primary">{{ row.entidad }}</td>
-            <td>{{ row.identificacion }}</td>
-            <td>
-              <app-solicitud-estado-tag [descripcion]="row.estado" />
-              @if (row.motivoRechazo) {
-                <div class="table-muted">{{ row.motivoRechazo }}</div>
-              }
-            </td>
-            <td class="table-muted">{{ row.fechaSolicitud | date: 'short' }}</td>
-            <td class="table-muted">{{ (row.fechaFirma | date: 'short') ?? '—' }}</td>
-            <td>
-              @if (row.documentoId) {
-                <p-button
-                  label="Descargar"
-                  icon="pi pi-download"
-                  severity="secondary"
-                  size="small"
-                  [outlined]="true"
-                  (onClick)="descargar(row)"
-                />
-              }
-            </td>
-          </tr>
-        </ng-template>
-
-        <ng-template #emptymessage>
-          <tr>
-            <td colspan="6">
-              <app-empty-state
-                icon="pi pi-file"
-                title="No hay solicitudes para mostrar"
-                text="Se listan las solicitudes enviadas al correo de este usuario."
-              />
-            </td>
-          </tr>
-        </ng-template>
-      </p-table>
+        textoVacio="Se listan las solicitudes creadas por este usuario."
+        (descargar)="descargar($event)"
+      />
     </section>
   }
 </div>

@@ -9,6 +9,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Meta } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
+import { FirmaCertificadoComponent } from '../components/firma-certificado.component';
 import { FirmaEstadoComponent } from '../components/firma-estado.component';
 import { FirmaOtpComponent } from '../components/firma-otp.component';
 import { FirmaRechazoComponent } from '../components/firma-rechazo.component';
@@ -23,6 +24,7 @@ import { FirmaFlowStore } from '../services/firma-flow.store';
 @Component({
   selector: 'app-firma-page',
   imports: [
+    FirmaCertificadoComponent,
     FirmaEstadoComponent,
     FirmaOtpComponent,
     FirmaRechazoComponent,

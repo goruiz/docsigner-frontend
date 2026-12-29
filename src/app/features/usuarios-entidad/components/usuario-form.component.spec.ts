@@ -119,10 +119,10 @@ describe('UsuarioFormComponent', () => {
       expect(form().controls['email'].valid).toBe(true);
     });
 
-    it('al crear exige una contraseña segura', async () => {
+    it('al editar, la contraseña nueva debe ser segura', async () => {
       await create();
       llenar();
-      for (const contrasena of ['', 'corta1A', 'sinmayuscula1', 'SinNumero']) {
+      for (const contrasena of ['corta1A', 'sinmayuscula1', 'SinNumero']) {
         form().patchValue({ contrasena });
         expect(form().controls['contrasena'].valid).toBe(false);
       }
@@ -147,15 +147,23 @@ describe('UsuarioFormComponent', () => {
         nombres: 'Ana',
         apellidos: 'Pérez',
         email: 'ana@test.example',
-        contrasena: 'Clave-Segura-1',
         permisoVisualizacionId: 2,
         estaActivo: true,
       });
       req.flush(envelope(null));
       expect(lastToast()).toMatchObject({
         severity: 'success',
-        detail: 'Usuario creado correctamente',
+        detail: 'Usuario creado. Se le envió una clave temporal.',
       });
+      expect(closed).toBe(1);
+    });
+
+    it('avisa si el usuario se creó pero el correo no salió', async () => {
+      await create();
+      llenar();
+      component.guardar();
+      http.expectOne(`${API}/Crear`).flush(envelope({ correoEnviado: false }));
+      expect(lastToast()).toMatchObject({ severity: 'warn', summary: 'Usuario creado sin correo' });
       expect(closed).toBe(1);
     });
 
