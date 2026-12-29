@@ -1,0 +1,292 @@
+@use 'mixins' as m;
+
+// ═════════════════════════════════════════════════════════════════════════════
+//  FLUJO GUIADO — subir documento, crear la solicitud y firmar.
+//  Se carga después de `_components.scss` y amplía sus piezas (stepper, dropzone, archivos).
+// ═════════════════════════════════════════════════════════════════════════════
+
+// ───── Indicador de pasos: círculos grandes unidos por una línea ─────
+.stepper--flow {
+  gap: 0;
+
+  .stepper__item {
+    position: relative;
+    flex: 1;
+
+    // La línea va de cada círculo al siguiente.
+    &::after {
+      position: absolute;
+      top: 1.25rem;
+      left: calc(50% + 1.75rem);
+      width: calc(100% - 3.5rem);
+      height: 0.1875rem;
+      margin: 0;
+      background: var(--ds-border);
+    }
+
+    &--current::after {
+      background: var(--ds-border);
+    }
+
+    &--done::after {
+      background: var(--ds-success);
+    }
+
+    &:last-child::after {
+      display: none;
+    }
+  }
+
+  .stepper__button {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .stepper__num {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-weight: 700;
+    border-width: 2px;
+    transition:
+      background var(--ds-duration) var(--ds-ease),
+      box-shadow var(--ds-duration) var(--ds-ease);
+  }
+
+  .stepper__item--current .stepper__num {
+    box-shadow: 0 0 0 0.3125rem var(--ds-brand-soft);
+  }
+
+  .stepper__item--done .stepper__num {
+    color: var(--ds-on-brand);
+    background: var(--ds-success);
+    border-color: var(--ds-success);
+  }
+
+  .stepper__label {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+
+  .stepper__help {
+    font-size: var(--ds-text-xs);
+    font-weight: 400;
+    color: var(--ds-text-muted);
+  }
+
+  @include m.down(m.$bp-sm) {
+    .stepper__item--current {
+      flex: 1;
+    }
+
+    .stepper__item .stepper__label {
+      display: flex;
+      font-size: var(--ds-text-sm);
+    }
+
+    .stepper__help {
+      display: none;
+    }
+  }
+}
+
+// ───── Tarjeta de paso: entra con suavidad y explica qué hacer ─────
+.step-card {
+  animation: ds-rise 260ms var(--ds-ease) both;
+}
+
+.step-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-4);
+  margin-bottom: var(--ds-space-5);
+
+  .step-title {
+    margin-bottom: 0;
+    font-size: var(--ds-text-xl);
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.35rem;
+    color: var(--ds-brand-ink);
+    background: var(--ds-brand-soft);
+    border-radius: var(--ds-radius-lg);
+  }
+
+  &__text {
+    margin-top: var(--ds-space-1);
+    color: var(--ds-text-muted);
+  }
+}
+
+.stack > .step-head {
+  margin-bottom: 0;
+}
+
+// ───── Zona de carga: protagonista vacía, compacta cuando ya hay archivos ─────
+.dropzone {
+  gap: var(--ds-space-2);
+  padding-block: var(--ds-space-10);
+
+  &__icon {
+    width: 4rem;
+    height: 4rem;
+    font-size: 1.75rem;
+  }
+
+  &__title {
+    font-size: var(--ds-text-lg);
+  }
+
+  &__cta {
+    padding: 0.5rem 1.25rem;
+    font-weight: 600;
+    color: var(--ds-on-brand);
+    background: var(--ds-gradient-brand);
+    border-radius: var(--ds-radius-md);
+    box-shadow: var(--ds-shadow-brand);
+  }
+
+  &--active {
+    transform: scale(1.01);
+  }
+
+  &--compact {
+    flex-flow: row wrap;
+    justify-content: center;
+    padding-block: var(--ds-space-4);
+
+    .dropzone__icon {
+      width: 2rem;
+      height: 2rem;
+      margin: 0;
+      font-size: var(--ds-text-md);
+    }
+
+    .dropzone__title {
+      font-size: var(--ds-text-md);
+    }
+
+    .dropzone__hint {
+      flex-basis: 100%;
+    }
+  }
+}
+
+.file-count {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  font-weight: 600;
+  color: var(--ds-success-ink);
+}
+
+.file-item {
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow-xs);
+  animation: ds-rise 220ms var(--ds-ease) both;
+}
+
+// ───── Resumen antes de enviar ─────
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+  margin-bottom: var(--ds-space-2);
+
+  .panel__title {
+    margin-bottom: 0;
+  }
+}
+
+.summary-files {
+  margin: 0;
+  padding-left: var(--ds-space-5);
+  font-weight: 500;
+}
+
+.more {
+  summary {
+    padding-block: var(--ds-space-2);
+    font-weight: 600;
+    color: var(--ds-brand-ink);
+    cursor: pointer;
+  }
+
+  &[open] summary {
+    margin-bottom: var(--ds-space-3);
+  }
+}
+
+.next-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  font-size: var(--ds-text-sm);
+  color: var(--ds-text-muted);
+}
+
+// ───── Página de firma ─────
+.hello {
+  background: linear-gradient(135deg, var(--ds-brand-soft), var(--ds-surface) 70%);
+  border-color: var(--ds-brand-border);
+
+  &__title {
+    font-size: var(--ds-text-2xl);
+  }
+
+  &__text {
+    margin: var(--ds-space-1) 0 var(--ds-space-3);
+    font-size: var(--ds-text-lg);
+  }
+}
+
+.hello__due {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+
+  small {
+    font-size: var(--ds-text-sm);
+    color: var(--ds-text-muted);
+  }
+}
+
+// El icono de resultado (firmado, vencido…) aparece con un pequeño rebote.
+.empty-state--card .empty-state__icon {
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 2rem;
+  animation: ds-pop 480ms var(--ds-ease) both;
+}
+
+@keyframes ds-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@keyframes ds-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  70% {
+    transform: scale(1.12);
+  }
+}

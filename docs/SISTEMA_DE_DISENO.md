@@ -24,6 +24,7 @@ styles/_mixins.scss    puntos de ruptura (sm 640 · md 768 · lg 1024) y mixin d
 styles/_base.scss      reinicio, tipografía base, foco, utilidades (.stack, .text-muted, .mono, .sr-only, .link)
 styles/_layout.scss    .page, .page-header, .brand
 styles/_components.scss biblioteca de componentes (ver abajo)
+styles/_flow.scss       flujo guiado: subir documento, crear solicitud y firmar (pasos, carga, saludo)
 styles/_primeng.scss   ajustes estructurales sobre PrimeNG que el preset no puede expresar
 ```
 

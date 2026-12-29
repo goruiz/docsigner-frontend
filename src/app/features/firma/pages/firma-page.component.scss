@@ -46,3 +46,28 @@
     font-weight: 600;
   }
 }
+
+// Barra fija con la acción principal: siempre a la vista, con la indicación de qué falta.
+.sign__dock {
+  position: sticky;
+  bottom: var(--ds-space-3);
+  z-index: 5;
+  display: grid;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-brand-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-float);
+}
+
+.sign__hint {
+  font-size: var(--ds-text-sm);
+  color: var(--ds-text-muted);
+  text-align: center;
+
+  &--ready {
+    font-weight: 600;
+    color: var(--ds-success-ink);
+  }
+}

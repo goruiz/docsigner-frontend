@@ -5,7 +5,6 @@ import {
   Injector,
   OnInit,
   afterNextRender,
-  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -41,11 +40,16 @@ interface Opcion {
 type Paso = 1 | 2 | 3;
 type Campo = 'entidadId' | 'identificacion' | 'email' | 'celular' | 'codigo' | 'emailNotificantes';
 
-/** Pasos del asistente, con los campos del formulario que valida cada uno (el 2.º valida los PDF). */
-const PASOS: readonly { n: Paso; titulo: string; campos: readonly Campo[] }[] = [
-  { n: 1, titulo: 'Firmante', campos: ['entidadId', 'identificacion', 'celular', 'email'] },
-  { n: 2, titulo: 'Documentos', campos: [] },
-  { n: 3, titulo: 'Envío', campos: ['codigo', 'emailNotificantes'] },
+/** Pasos del asistente, con los campos del formulario que valida cada uno (el 1.º valida los PDF). */
+const PASOS: readonly { n: Paso; titulo: string; ayuda: string; campos: readonly Campo[] }[] = [
+  { n: 1, titulo: 'Documentos', ayuda: 'Suba sus PDF', campos: [] },
+  {
+    n: 2,
+    titulo: 'Firmante',
+    ayuda: 'Quién firma',
+    campos: ['entidadId', 'identificacion', 'celular', 'email'],
+  },
+  { n: 3, titulo: 'Enviar', ayuda: 'Revise y cree', campos: ['codigo', 'emailNotificantes'] },
 ];
 
 const MENSAJES: Record<Campo, MensajesError> = {
@@ -72,7 +76,7 @@ const MENSAJES: Record<Campo, MensajesError> = {
 };
 
 /**
- * Pantalla "Nueva solicitud": asistente de tres pasos (firmante → documentos → envío) que se puede recorrer
+ * Pantalla "Nueva solicitud": asistente de tres pasos (documentos → firmante → envío) que se puede recorrer
  * hacia atrás sin perder lo escrito. Cada paso se valida antes de avanzar. Al crear la solicitud se abre
  * directamente la página de firma.
  */
@@ -134,11 +138,11 @@ export class NuevaSolicitudPageComponent implements OnInit {
     envioLink: new FormControl(false, { nonNullable: true }),
   });
 
-  /** Nombre de la entidad elegida, para el resumen del último paso. */
-  protected readonly entidadElegida = computed(() => {
+  /** Nombre de la entidad elegida, para el resumen (método: el valor del formulario no es un signal). */
+  protected entidadElegida(): string {
     const id = this.form.controls.entidadId.value;
     return this.entidades().find((e) => e.value === id)?.label ?? '';
-  });
+  }
 
   ngOnInit(): void {
     this.catalogos.getEntidades().subscribe({
@@ -195,7 +199,7 @@ export class NuevaSolicitudPageComponent implements OnInit {
     const definicion = PASOS.find((p) => p.n === n)!;
     definicion.campos.forEach((c) => this.form.controls[c].markAsTouched());
     const camposOk = definicion.campos.every((c) => this.form.controls[c].valid);
-    if (n !== 2) return camposOk;
+    if (n !== 1) return camposOk;
     const errorArch = this.validarArchivos(this.archivos());
     this.errorArchivos.set(errorArch);
     return !errorArch;
@@ -225,6 +229,13 @@ export class NuevaSolicitudPageComponent implements OnInit {
     const restantes = this.archivos().filter((_, i) => i !== indice);
     this.archivos.set(restantes);
     this.errorArchivos.set(restantes.length ? this.validarArchivos(restantes) : null);
+  }
+
+  /** Abre el PDF elegido en otra pestaña para comprobar que es el correcto antes de enviarlo. */
+  protected ver(archivo: File): void {
+    const url = URL.createObjectURL(archivo);
+    window.open(url, '_blank', 'noopener');
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
   }
 
   protected tamano(bytes: number): string {

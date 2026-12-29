@@ -22,6 +22,33 @@
         @let s = store.solicitud()!;
         <app-firma-resumen [solicitud]="s" />
 
+        @if (s.puedeFirmar) {
+          <ol class="stepper stepper--flow" aria-label="Avance de la firma">
+            @for (p of pasos; track p.titulo; let i = $index) {
+              <li
+                class="stepper__item"
+                [class.stepper__item--current]="i === pasoActual()"
+                [class.stepper__item--done]="i < pasoActual()"
+                [attr.aria-current]="i === pasoActual() ? 'step' : null"
+              >
+                <span class="stepper__button">
+                  <span class="stepper__num" aria-hidden="true">
+                    @if (i < pasoActual()) {
+                      <i class="pi pi-check"></i>
+                    } @else {
+                      {{ i + 1 }}
+                    }
+                  </span>
+                  <span class="stepper__label">
+                    {{ p.titulo }}
+                    <small class="stepper__help">{{ p.ayuda }}</small>
+                  </span>
+                </span>
+              </li>
+            }
+          </ol>
+        }
+
         @if (!s.puedeFirmar) {
           <div class="alert alert--danger" role="alert">
             <p>
@@ -35,10 +62,14 @@
             </a>
           </div>
         } @else {
-          <section class="card card--pad" aria-labelledby="paso-revisar">
-            <h2 class="step-title" id="paso-revisar">
-              <span class="step-title__num">1</span> Revise el documento
-            </h2>
+          <section class="card card--pad step-card" aria-labelledby="paso-revisar">
+            <header class="step-head">
+              <span class="step-head__icon" aria-hidden="true"><i class="pi pi-eye"></i></span>
+              <div>
+                <h2 class="step-title" id="paso-revisar">Revise el documento</h2>
+                <p class="step-head__text">Léalo completo antes de firmar.</p>
+              </div>
+            </header>
             <app-firma-visor-pdf
               [guid]="s.id"
               [documentos]="s.documentos"
@@ -46,10 +77,16 @@
             />
           </section>
 
-          <section class="card card--pad stack" aria-labelledby="paso-firmar">
-            <h2 class="step-title" id="paso-firmar">
-              <span class="step-title__num">2</span> Confirme y firme
-            </h2>
+          <section class="card card--pad step-card stack" aria-labelledby="paso-firmar">
+            <header class="step-head">
+              <span class="step-head__icon" aria-hidden="true"
+                ><i class="pi pi-pen-to-square"></i
+              ></span>
+              <div>
+                <h2 class="step-title" id="paso-firmar">Confirme y firme</h2>
+                <p class="step-head__text">Marque la casilla y presione “Firmar documento”.</p>
+              </div>
+            </header>
 
             <label class="check-card">
               <input
@@ -73,7 +110,10 @@
                     [disabled]="store.enviando() !== null"
                     (change)="store.modoElegido.set('proveedor')"
                   />
-                  <span>Firma en línea</span>
+                  <span class="choice">
+                    <strong>Firma en línea</strong>
+                    <small>La opción más rápida. No necesita archivos.</small>
+                  </span>
                 </label>
                 <label class="check-card">
                   <input
@@ -84,7 +124,10 @@
                     [disabled]="store.enviando() !== null"
                     (change)="store.modoElegido.set('certificado')"
                   />
-                  <span>Con mi certificado de firma electrónica (.p12)</span>
+                  <span class="choice">
+                    <strong>Con mi certificado de firma electrónica (.p12)</strong>
+                    <small>Si ya tiene su archivo de firma y la clave.</small>
+                  </span>
                 </label>
               </fieldset>
             }
@@ -112,8 +155,15 @@
                 }
               </div>
             }
+          </section>
 
-            <p id="firma-ayuda" class="text-muted text-sm" role="status">
+          <div class="sign__dock">
+            <p
+              id="firma-ayuda"
+              class="sign__hint"
+              [class.sign__hint--ready]="store.puedeFirmar()"
+              role="status"
+            >
               @if (store.enviando() === 'firmar') {
                 Estamos firmando su documento. Puede tardar unos segundos; no cierre esta página.
               } @else if (!store.revisado()) {
@@ -126,19 +176,23 @@
                 Todo listo: presione “Firmar documento”.
               }
             </p>
-          </section>
-
-          <div class="actions actions--sticky">
             <button
               type="button"
-              class="btn btn--primary btn--lg"
+              class="btn btn--primary btn--lg btn--block"
               [disabled]="!store.puedeFirmar()"
               [attr.aria-busy]="store.enviando() === 'firmar' ? 'true' : null"
               aria-describedby="firma-ayuda"
               (click)="store.firmar()"
             >
-              {{ store.enviando() === 'firmar' ? 'Firmando…' : 'Firmar documento' }}
+              @if (store.enviando() === 'firmar') {
+                <span class="spinner" aria-hidden="true"></span> Firmando…
+              } @else {
+                <i class="pi pi-check" aria-hidden="true"></i> Firmar documento
+              }
             </button>
+          </div>
+
+          <div class="actions actions--center">
             <a class="btn btn--secondary" href="/" data-testid="volver-inicio">
               <i class="pi pi-arrow-left" aria-hidden="true"></i> Volver al inicio
             </a>

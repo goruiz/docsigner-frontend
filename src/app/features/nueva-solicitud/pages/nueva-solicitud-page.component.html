@@ -1,11 +1,11 @@
 <div class="page page--narrow">
   <app-page-header
     title="Nueva solicitud de firma"
-    subtitle="Complete los datos del firmante, adjunte los PDF y cree la solicitud en tres pasos."
+    subtitle="Tres pasos sencillos: suba el documento, indique quién firma y envíe."
   />
 
   <!-- Indicador de progreso: los pasos ya recorridos son botones para volver atrás. -->
-  <ol class="stepper" aria-label="Progreso de la solicitud">
+  <ol class="stepper stepper--flow" aria-label="Progreso de la solicitud">
     @for (p of pasos; track p.n) {
       <li
         class="stepper__item"
@@ -23,10 +23,14 @@
           <span class="stepper__num" aria-hidden="true">
             @if (p.n < paso()) {
               <i class="pi pi-check"></i>
+            } @else {
               {{ p.n }}
             }
           </span>
-          <span class="stepper__label">{{ p.titulo }}</span>
+          <span class="stepper__label">
+            {{ p.titulo }}
+            <small class="stepper__help">{{ p.ayuda }}</small>
+          </span>
         </button>
       </li>
     }
@@ -34,12 +38,103 @@
 
   <form [formGroup]="form" (ngSubmit)="accionPrincipal()" novalidate class="stack">
     @switch (paso()) {
-      <!-- Paso 1 -->
+      <!-- Paso 1: documentos -->
       @case (1) {
-        <section class="card card--pad" aria-labelledby="paso1">
-          <h2 class="step-title" id="paso1" tabindex="-1">
-            <span class="step-title__num">1</span> ¿Quién firma?
-          </h2>
+        <section class="card card--pad step-card" aria-labelledby="paso1">
+          <header class="step-head">
+            <span class="step-head__icon" aria-hidden="true"><i class="pi pi-file-pdf"></i></span>
+            <div>
+              <h2 class="step-title" id="paso1" tabindex="-1">Suba los documentos</h2>
+              <p class="step-head__text">Elija los PDF que la otra persona debe firmar.</p>
+            </div>
+          </header>
+
+          <div class="stack">
+            <label
+              class="dropzone"
+              [class.dropzone--compact]="archivos().length"
+              [class.dropzone--active]="arrastrando()"
+              [class.dropzone--error]="errorArchivos() && !archivos().length"
+              (dragover)="arrastrarSobre($event)"
+              (dragleave)="arrastrando.set(false)"
+              (drop)="soltar($event)"
+            >
+              <input
+                id="archivos"
+                class="dropzone__input"
+                type="file"
+                accept="application/pdf,.pdf"
+                multiple
+                (change)="seleccionar($event)"
+              />
+              <span class="dropzone__icon" aria-hidden="true">
+                <i [class]="archivos().length ? 'pi pi-plus' : 'pi pi-cloud-upload'"></i>
+              </span>
+              <span class="dropzone__title">
+                {{ archivos().length ? 'Agregar más documentos' : 'Arrastre sus PDF hasta aquí' }}
+              </span>
+              @if (!archivos().length) {
+                <span class="dropzone__cta">Elegir archivos</span>
+              }
+              <span class="dropzone__hint"
+                >Solo PDF · hasta {{ maxArchivos }} archivos · 20 MB cada uno</span
+              >
+            </label>
+
+            @if (archivos().length) {
+              <p class="file-count" role="status">
+                <i class="pi pi-check-circle" aria-hidden="true"></i>
+                {{ archivos().length }}
+                {{ archivos().length === 1 ? 'documento listo' : 'documentos listos' }}
+              </p>
+              <ul class="file-list">
+                @for (a of archivos(); track $index) {
+                  <li class="file-item">
+                    <i class="pi pi-file-pdf file-item__icon" aria-hidden="true"></i>
+                    <span class="file-item__name">{{ a.name }}</span>
+                    <span class="file-item__size">{{ tamano(a.size) }}</span>
+                    <p-button
+                      icon="pi pi-eye"
+                      severity="secondary"
+                      [text]="true"
+                      [rounded]="true"
+                      size="small"
+                      [ariaLabel]="'Ver ' + a.name"
+                      (onClick)="ver(a)"
+                    />
+                    <p-button
+                      icon="pi pi-trash"
+                      severity="secondary"
+                      [text]="true"
+                      [rounded]="true"
+                      size="small"
+                      [ariaLabel]="'Quitar ' + a.name"
+                      (onClick)="quitar($index)"
+                    />
+                  </li>
+                }
+              </ul>
+            }
+            @if (errorArchivos(); as msg) {
+              <app-field-error role="alert">{{ msg }}</app-field-error>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- Paso 2: firmante -->
+      @case (2) {
+        <section class="card card--pad step-card" aria-labelledby="paso2">
+          <header class="step-head">
+            <span class="step-head__icon" aria-hidden="true"><i class="pi pi-user"></i></span>
+            <div>
+              <h2 class="step-title" id="paso2" tabindex="-1">¿Quién firma?</h2>
+              <p class="step-head__text">
+                La persona que debe firmar. Los campos con * son obligatorios.
+              </p>
+            </div>
+          </header>
+
           <div class="form-grid form-grid--2">
             <div class="field field--full">
               <label for="entidad">Entidad <span class="field__req">*</span></label>
@@ -116,81 +211,41 @@
         </section>
       }
 
-      <!-- Paso 2 -->
-      @case (2) {
-        <section class="card card--pad" aria-labelledby="paso2">
-          <h2 class="step-title" id="paso2" tabindex="-1">
-            <span class="step-title__num">2</span> Documentos a firmar
-          </h2>
-
-          <div class="stack">
-            <label
-              class="dropzone"
-              [class.dropzone--active]="arrastrando()"
-              [class.dropzone--error]="errorArchivos() && !archivos().length"
-              (dragover)="arrastrarSobre($event)"
-              (dragleave)="arrastrando.set(false)"
-              (drop)="soltar($event)"
-            >
-              <input
-                id="archivos"
-                class="dropzone__input"
-                type="file"
-                accept="application/pdf,.pdf"
-                multiple
-                (change)="seleccionar($event)"
-              />
-              <span class="dropzone__icon" aria-hidden="true"
-                ><i class="pi pi-cloud-upload"></i
-              ></span>
-              <span class="dropzone__title"
-                >Arrastre sus PDF aquí o <u>búsquelos en su equipo</u></span
-              >
-              <span class="dropzone__hint"
-                >Hasta {{ maxArchivos }} archivos PDF, 20 MB cada uno.</span
-              >
-            </label>
-
-            @if (archivos().length) {
-              <ul class="file-list">
-                @for (a of archivos(); track $index) {
-                  <li class="file-item">
-                    <i class="pi pi-file-pdf file-item__icon" aria-hidden="true"></i>
-                    <span class="file-item__name">{{ a.name }}</span>
-                    <span class="file-item__size">{{ tamano(a.size) }}</span>
-                    <p-button
-                      icon="pi pi-times"
-                      severity="secondary"
-                      [text]="true"
-                      [rounded]="true"
-                      size="small"
-                      [ariaLabel]="'Quitar ' + a.name"
-                      (onClick)="quitar($index)"
-                    />
-                  </li>
-                }
-              </ul>
-            }
-            @if (errorArchivos(); as msg) {
-              <app-field-error role="alert">{{ msg }}</app-field-error>
-            }
-          </div>
-        </section>
-      }
-
-      <!-- Paso 3 -->
+      <!-- Paso 3: revisar y enviar -->
       @case (3) {
-        <section class="card card--pad" aria-labelledby="paso3">
-          <h2 class="step-title" id="paso3" tabindex="-1">
-            <span class="step-title__num">3</span> Opciones de envío
-            <span class="badge badge--neutral">opcional</span>
-          </h2>
+        <section class="card card--pad step-card" aria-labelledby="paso3">
+          <header class="step-head">
+            <span class="step-head__icon" aria-hidden="true"><i class="pi pi-send"></i></span>
+            <div>
+              <h2 class="step-title" id="paso3" tabindex="-1">Revise y envíe</h2>
+              <p class="step-head__text">Compruebe que todo esté correcto.</p>
+            </div>
+          </header>
 
           <div class="stack">
             <div class="panel">
-              <h3 class="panel__title">
-                <i class="pi pi-list-check" aria-hidden="true"></i> Resumen
-              </h3>
+              <div class="panel__head">
+                <h3 class="panel__title">
+                  <i class="pi pi-file-pdf" aria-hidden="true"></i> Documentos
+                </h3>
+                <button type="button" class="btn btn--ghost" (click)="irAPaso(1)">
+                  <i class="pi pi-pencil" aria-hidden="true"></i> Cambiar
+                </button>
+              </div>
+              <ul class="summary-files">
+                @for (a of archivos(); track $index) {
+                  <li class="break-all">{{ a.name }}</li>
+                }
+              </ul>
+            </div>
+
+            <div class="panel">
+              <div class="panel__head">
+                <h3 class="panel__title"><i class="pi pi-user" aria-hidden="true"></i> Firmante</h3>
+                <button type="button" class="btn btn--ghost" (click)="irAPaso(2)">
+                  <i class="pi pi-pencil" aria-hidden="true"></i> Cambiar
+                </button>
+              </div>
               <dl class="detail-list">
                 <div>
                   <dt>Entidad</dt>
@@ -208,49 +263,7 @@
                   <dt>Correo</dt>
                   <dd>{{ form.controls.email.value.trim() }}</dd>
                 </div>
-                <div>
-                  <dt>Documentos</dt>
-                  <dd>{{ archivos().length }} PDF</dd>
-                </div>
               </dl>
-            </div>
-
-            <div class="form-grid form-grid--2">
-              <div class="field">
-                <label for="codigo">Código / referencia</label>
-                <input
-                  pInputText
-                  id="codigo"
-                  formControlName="codigo"
-                  maxlength="100"
-                  autocomplete="off"
-                />
-                @if (error('codigo'); as mensaje) {
-                  <app-field-error>{{ mensaje }}</app-field-error>
-                } @else {
-                  <small class="field__hint"
-                    >Un identificador propio para reconocer la solicitud.</small
-                  >
-                }
-              </div>
-
-              <div class="field">
-                <label for="notificantes">Correos a notificar</label>
-                <input
-                  pInputText
-                  id="notificantes"
-                  formControlName="emailNotificantes"
-                  autocomplete="off"
-                  placeholder="uno@correo.com, otro@correo.com"
-                />
-                @if (error('emailNotificantes'); as mensaje) {
-                  <app-field-error>{{ mensaje }}</app-field-error>
-                } @else {
-                  <small class="field__hint"
-                    >Reciben aviso cuando se firme. Sepárelos con comas.</small
-                  >
-                }
-              </div>
             </div>
 
             <div class="panel switch-row">
@@ -268,6 +281,52 @@
               </span>
               <p-toggleswitch inputId="envioLink" formControlName="envioLink" />
             </div>
+
+            <details class="more" [open]="!!(error('codigo') || error('emailNotificantes'))">
+              <summary>Más opciones (opcional)</summary>
+              <div class="form-grid form-grid--2">
+                <div class="field">
+                  <label for="codigo">Código / referencia</label>
+                  <input
+                    pInputText
+                    id="codigo"
+                    formControlName="codigo"
+                    maxlength="100"
+                    autocomplete="off"
+                  />
+                  @if (error('codigo'); as mensaje) {
+                    <app-field-error>{{ mensaje }}</app-field-error>
+                  } @else {
+                    <small class="field__hint"
+                      >Un identificador propio para reconocer la solicitud.</small
+                    >
+                  }
+                </div>
+
+                <div class="field">
+                  <label for="notificantes">Correos a notificar</label>
+                  <input
+                    pInputText
+                    id="notificantes"
+                    formControlName="emailNotificantes"
+                    autocomplete="off"
+                    placeholder="uno@correo.com, otro@correo.com"
+                  />
+                  @if (error('emailNotificantes'); as mensaje) {
+                    <app-field-error>{{ mensaje }}</app-field-error>
+                  } @else {
+                    <small class="field__hint"
+                      >Reciben aviso cuando se firme. Sepárelos con comas.</small
+                    >
+                  }
+                </div>
+              </div>
+            </details>
+
+            <p class="next-hint">
+              <i class="pi pi-info-circle" aria-hidden="true"></i>
+              Al crear la solicitud se abrirá la página de firma.
+            </p>
           </div>
         </section>
       }
@@ -286,12 +345,19 @@
         />
       }
       @if (paso() < 3) {
-        <p-button type="submit" label="Siguiente" icon="pi pi-arrow-right" iconPos="right" />
+        <p-button
+          type="submit"
+          label="Siguiente"
+          icon="pi pi-arrow-right"
+          iconPos="right"
+          size="large"
+        />
       } @else {
         <p-button
           type="submit"
           label="Crear solicitud"
           icon="pi pi-send"
+          size="large"
           [loading]="enviando()"
           [disabled]="enviando()"
         />

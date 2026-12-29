@@ -7,35 +7,37 @@ import { formatearFecha, vigenciaRestante } from '../utils/firma.utils';
   selector: 'app-firma-resumen',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="card card--pad" aria-labelledby="resumen-titulo">
-      <h2 id="resumen-titulo" class="card__title">
-        {{ solicitud().entidad || 'Documento para firmar' }}
-      </h2>
-      <dl class="detail-list">
-        @if (solicitud().nombreFirmante) {
-          <div>
-            <dt>Firmante</dt>
-            <dd>{{ solicitud().nombreFirmante }}</dd>
-          </div>
+    <section class="card card--pad hello" aria-labelledby="resumen-titulo">
+      <h1 id="resumen-titulo" class="hello__title">
+        Hola{{ solicitud().nombreFirmante ? ', ' + solicitud().nombreFirmante : '' }}
+      </h1>
+      <p class="hello__text">
+        <strong>{{ solicitud().entidad || 'Le' }}</strong>
+        {{
+          solicitud().entidad
+            ? 'le envió un documento para firmar.'
+            : 'enviaron un documento para firmar.'
+        }}
+      </p>
+      <p class="hello__due">
+        <span><i class="pi pi-clock" aria-hidden="true"></i> Firme hasta el {{ vigencia() }}</span>
+        @if (restante()) {
+          <span class="badge badge--warn">{{ restante() }}</span>
         }
-        <div>
-          <dt>Identificación</dt>
-          <dd>{{ solicitud().identificacionEnmascarada }}</dd>
-        </div>
-        <div>
-          <dt>Correo</dt>
-          <dd>{{ solicitud().emailEnmascarado }}</dd>
-        </div>
-        <div>
-          <dt>Vigente hasta</dt>
-          <dd>
-            {{ vigencia() }}
-            @if (restante()) {
-              <span class="badge badge--warn">{{ restante() }}</span>
-            }
-          </dd>
-        </div>
-      </dl>
+      </p>
+      <details class="more">
+        <summary>Ver mis datos</summary>
+        <dl class="detail-list">
+          <div>
+            <dt>Identificación</dt>
+            <dd>{{ solicitud().identificacionEnmascarada }}</dd>
+          </div>
+          <div>
+            <dt>Correo</dt>
+            <dd>{{ solicitud().emailEnmascarado }}</dd>
+          </div>
+        </dl>
+      </details>
     </section>
   `,
 })

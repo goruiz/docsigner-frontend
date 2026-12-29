@@ -76,12 +76,33 @@ describe('NuevaSolicitudPageComponent (asistente)', () => {
 
   afterEach(() => http.verify());
 
-  it('empieza en el paso 1 y no ofrece «Anterior»', () => {
-    expect(titulo()).toContain('¿Quién firma?');
+  /** Del paso 1 (documentos) al paso 3 con datos válidos. */
+  async function hastaPaso3() {
+    await elegirPdf();
+    await siguiente();
+    await paso1Valido();
+    await siguiente();
+  }
+
+  it('empieza pidiendo los documentos y no ofrece «Anterior»', () => {
+    expect(titulo()).toContain('Suba los documentos');
     expect(boton('Anterior')).toBeUndefined();
   });
 
-  it('no avanza con el paso 1 vacío y muestra qué falta', async () => {
+  it('no avanza sin al menos un PDF', async () => {
+    await siguiente();
+    expect(titulo()).toContain('Suba los documentos');
+    expect(texto()).toContain('Seleccione al menos un PDF.');
+
+    await elegirPdf();
+    expect(texto()).toContain('contrato.pdf');
+    await siguiente();
+    expect(titulo()).toContain('¿Quién firma?');
+  });
+
+  it('no avanza con los datos del firmante vacíos y muestra qué falta', async () => {
+    await elegirPdf();
+    await siguiente();
     await siguiente();
     expect(titulo()).toContain('¿Quién firma?');
     expect(texto()).toContain('Seleccione una entidad.');
@@ -91,6 +112,8 @@ describe('NuevaSolicitudPageComponent (asistente)', () => {
   });
 
   it('rechaza cédula, celular y correo mal formados', async () => {
+    await elegirPdf();
+    await siguiente();
     await paso1Valido();
     await escribir('identificacion', '1710034066'); // dígito verificador incorrecto
     await escribir('celular', '12345');
@@ -103,31 +126,8 @@ describe('NuevaSolicitudPageComponent (asistente)', () => {
     expect(texto()).toContain('Correo no válido');
   });
 
-  it('con datos válidos pasa al paso 2, que exige al menos un PDF', async () => {
-    await paso1Valido();
-    await siguiente();
-    expect(titulo()).toContain('Documentos a firmar');
-
-    await siguiente();
-    expect(titulo()).toContain('Documentos a firmar');
-    expect(texto()).toContain('Seleccione al menos un PDF.');
-
-    await elegirPdf();
-    expect(texto()).toContain('contrato.pdf');
-    await siguiente();
-    expect(titulo()).toContain('Opciones de envío');
-  });
-
   it('«Anterior» vuelve al paso previo conservando lo escrito y los archivos', async () => {
-    await paso1Valido();
-    await siguiente();
-    await elegirPdf();
-    await siguiente();
-
-    boton('Anterior')!.click();
-    await refrescar();
-    expect(titulo()).toContain('Documentos a firmar');
-    expect(texto()).toContain('contrato.pdf');
+    await hastaPaso3();
 
     boton('Anterior')!.click();
     await refrescar();
@@ -135,27 +135,31 @@ describe('NuevaSolicitudPageComponent (asistente)', () => {
     expect(campo('identificacion').value).toBe('1710034065');
     expect(campo('celular').value).toBe('0991234567');
     expect(campo('email').value).toBe('firmante@correo.com');
+
+    boton('Anterior')!.click();
+    await refrescar();
+    expect(titulo()).toContain('Suba los documentos');
+    expect(texto()).toContain('contrato.pdf');
   });
 
   it('el indicador de pasos permite volver atrás, pero no saltar adelante', async () => {
-    await paso1Valido();
+    await elegirPdf();
     await siguiente();
     const pasos = [...el().querySelectorAll<HTMLButtonElement>('.stepper__button')];
     expect(pasos.map((b) => b.disabled)).toEqual([false, true, true]);
 
     pasos[0].click();
     await refrescar();
-    expect(titulo()).toContain('¿Quién firma?');
+    expect(titulo()).toContain('Suba los documentos');
   });
 
   it('en el último paso valida los correos a notificar y resume lo ingresado', async () => {
-    await paso1Valido();
-    await siguiente();
-    await elegirPdf();
-    await siguiente();
+    await hastaPaso3();
 
+    expect(titulo()).toContain('Revise y envíe');
     expect(texto()).toContain('Entidad Uno');
     expect(texto()).toContain('1710034065');
+    expect(texto()).toContain('contrato.pdf');
     await escribir('notificantes', 'ok@correo.com, malo');
     boton('Crear solicitud')!.click();
     await refrescar();
@@ -166,10 +170,7 @@ describe('NuevaSolicitudPageComponent (asistente)', () => {
 
   it('al crear la solicitud abre directamente la página de firma', async () => {
     const navegar = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    await paso1Valido();
-    await siguiente();
-    await elegirPdf();
-    await siguiente();
+    await hastaPaso3();
 
     boton('Crear solicitud')!.click();
     await refrescar();

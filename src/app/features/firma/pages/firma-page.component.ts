@@ -3,6 +3,7 @@ import {
   Component,
   DestroyRef,
   OnInit,
+  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -43,6 +44,17 @@ export class FirmaPageComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly rechazando = signal(false);
+
+  /** Avance que ve el firmante; el paso actual se deduce de lo que ya completó. */
+  protected readonly pasos = [
+    { titulo: 'Revisar', ayuda: 'Lea el documento' },
+    { titulo: 'Confirmar', ayuda: 'Acepte y complete' },
+    { titulo: 'Firmar', ayuda: 'Un solo clic' },
+  ] as const;
+  protected readonly pasoActual = computed(() => {
+    if (!this.store.revisado()) return 0;
+    return this.store.otpValido() && this.store.certificadoListo() ? 2 : 1;
+  });
 
   ngOnInit(): void {
     // Página con un enlace privado: no debe indexarse ni enviar el enlace como "referrer".
