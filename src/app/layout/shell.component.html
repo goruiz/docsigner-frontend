@@ -11,18 +11,18 @@
     </a>
 
     <nav class="sidenav" aria-label="Navegación principal">
-      @for (grupo of grupos; track grupo.label) {
+      @for (grupo of grupos(); track grupo.label) {
         <div class="sidenav__group">
           <span class="sidenav__label">{{ grupo.label }}</span>
-          @for (item of grupo.items; track item.path) {
+          @for (item of grupo.items; track item.ruta) {
             <a
               class="sidenav__link"
-              [routerLink]="item.path"
+              [routerLink]="item.ruta"
               routerLinkActive="sidenav__link--active"
               ariaCurrentWhenActive="page"
             >
-              <i [class]="item.icon" aria-hidden="true"></i>
-              <span>{{ item.label }}</span>
+              <i [class]="item.icono" aria-hidden="true"></i>
+              <span>{{ item.descripcion }}</span>
             </a>
           }
         </div>

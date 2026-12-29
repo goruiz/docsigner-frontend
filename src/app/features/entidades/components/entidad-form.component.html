@@ -1,0 +1,111 @@
+<form class="stack" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+  <div class="field">
+    <label for="entidad-descripcion">Nombre <span class="field__req">*</span></label>
+    <input id="entidad-descripcion" pInputText formControlName="descripcion" maxlength="250" />
+    @if (invalido('descripcion')) {
+      <app-field-error>Ingrese el nombre.</app-field-error>
+    }
+  </div>
+
+  <div class="field">
+    <label for="entidad-aplicacion">Aplicación <span class="field__req">*</span></label>
+    <p-select
+      inputId="entidad-aplicacion"
+      formControlName="aplicacionId"
+      [options]="aplicaciones()"
+      optionLabel="descripcion"
+      optionValue="id"
+      placeholder="Seleccione aplicación"
+      appendTo="body"
+    />
+    @if (invalido('aplicacionId')) {
+      <app-field-error>Seleccione la aplicación.</app-field-error>
+    }
+  </div>
+
+  <div class="form-grid">
+    <div class="field">
+      <label for="entidad-vigencia">Meses de vigencia <span class="field__req">*</span></label>
+      <input id="entidad-vigencia" pInputText type="number" formControlName="mesesVigencia" />
+      @if (invalido('mesesVigencia')) {
+        <app-field-error>Entre 1 y 120 meses.</app-field-error>
+      }
+    </div>
+
+    <div class="field">
+      <label for="entidad-posicion">Posición de firma</label>
+      <input
+        id="entidad-posicion"
+        pInputText
+        formControlName="posicionFirma"
+        maxlength="50"
+        placeholder="10, 10, 150, 59"
+      />
+      @if (invalido('posicionFirma')) {
+        <app-field-error>Cuatro números: x, y, ancho, alto.</app-field-error>
+      }
+    </div>
+
+    <div class="field">
+      <label for="entidad-tipo-documento">Tipo de documento</label>
+      <input
+        id="entidad-tipo-documento"
+        pInputText
+        formControlName="tipoDocumento"
+        maxlength="250"
+      />
+    </div>
+
+    <div class="field">
+      <label for="entidad-tipo-envio">Tipo de documento de envío</label>
+      <input
+        id="entidad-tipo-envio"
+        pInputText
+        type="number"
+        formControlName="tipoDocumentoEnvio"
+      />
+    </div>
+
+    <div class="field">
+      <label for="entidad-clase">Clase</label>
+      <input id="entidad-clase" pInputText type="number" formControlName="clase" />
+    </div>
+
+    <div class="field">
+      <label for="entidad-subclase">Subclase</label>
+      <input id="entidad-subclase" pInputText type="number" formControlName="subClase" />
+    </div>
+  </div>
+
+  <div class="panel switch-row">
+    <span class="switch-row__text">
+      <label class="switch-row__title" for="entidad-otp">Requiere código OTP para firmar</label>
+    </span>
+    <p-toggleswitch inputId="entidad-otp" formControlName="requiereOtp" />
+  </div>
+
+  <div class="panel switch-row">
+    <span class="switch-row__text">
+      <label class="switch-row__title" for="entidad-gestor">Subir al gestor documental</label>
+    </span>
+    <p-toggleswitch inputId="entidad-gestor" formControlName="subirGestorDocumental" />
+  </div>
+
+  @for (texto of textos; track texto.campo) {
+    <div class="field">
+      <label [for]="texto.campo">{{ texto.etiqueta }}</label>
+      <textarea pTextarea [id]="texto.campo" [formControlName]="texto.campo" rows="3"></textarea>
+    </div>
+  }
+
+  <div class="actions actions--end actions--divided">
+    <p-button
+      type="button"
+      label="Cancelar"
+      severity="secondary"
+      [text]="true"
+      (onClick)="closed.emit()"
+    />
+    <p-button type="submit" label="Guardar" icon="pi pi-check" [loading]="guardando()" />
+  </div>
+</form>

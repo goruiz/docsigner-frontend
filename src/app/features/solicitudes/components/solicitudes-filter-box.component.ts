@@ -38,7 +38,6 @@ export class SolicitudesFilterBoxComponent implements OnInit {
   protected readonly entidades = signal<Opcion[]>([]);
 
   protected readonly form = new FormGroup({
-    solicitudId: new FormControl('', { nonNullable: true }),
     identificacion: new FormControl('', { nonNullable: true }),
     rangoFechas: new FormControl<Array<Date | null> | null>(null),
     estadoId: new FormControl<string | null>(null),
@@ -69,12 +68,10 @@ export class SolicitudesFilterBoxComponent implements OnInit {
 
   /** Construye los filtros omitiendo valores nulos o cadenas vacías. */
   private construirFiltros(): SolicitudFiltros {
-    const { solicitudId, identificacion, rangoFechas, estadoId, entidadId } =
-      this.form.getRawValue();
+    const { identificacion, rangoFechas, estadoId, entidadId } = this.form.getRawValue();
     const filtros: SolicitudFiltros = {};
 
     if (identificacion.trim()) filtros.identificacion = identificacion;
-    if (solicitudId.trim()) filtros.solicitudId = solicitudId;
     if (estadoId !== null) filtros.estadoId = estadoId;
     if (entidadId !== null) filtros.entidadId = entidadId;
 

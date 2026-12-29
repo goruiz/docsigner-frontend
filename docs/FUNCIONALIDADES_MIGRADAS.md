@@ -8,7 +8,7 @@ portal, a `sso-conector`, a su módulo de autenticación ni a sus URLs.
 | Pantalla | Ruta | Contenido migrado |
 |---|---|---|
 | Consulta de Solicitudes | `/visualizador-solicitudes-docsigner` | Caja de filtros (Solicitud ID, Identificación, rango de fechas `dd/mm/yy`, Estado, Entidad con búsqueda; botones Buscar y Limpiar), tabla lazy (ID, Identificación, Email, Entidad, Estado, Fecha Ingreso, Acciones) con paginador 10/20/50 y botón Descargar |
-| Usuarios Entidad | `/gestion-usuarios-entidad-docsigner` | Tabla lazy con filtros por columna (Nombres, Apellidos, Email, Estado), indicador "Mostrando x a y de z registros", Permiso, editar y eliminar; botón Nuevo; diálogo con formulario (Nombres, Apellidos, Email, Permiso, Estado) |
+| Usuarios Entidad | `/gestion-usuarios` | Tabla lazy con filtros por columna (Nombres, Apellidos, Email, Estado), indicador "Mostrando x a y de z registros", Permiso, editar y eliminar; botón Nuevo; diálogo con formulario (Nombres, Apellidos, Email, Permiso, Estado) |
 | Grupos | `/gestion-grupos-docsigner` | Tabla lazy con filtros (Nombre, Estado), acciones Gestionar entidades / usuarios, Editar, Eliminar; botón Nuevo; diálogo de formulario (Nombre, Estado); diálogos "Entidades del grupo" y "Usuarios del grupo" (selector de no asignados + Agregar, tabla con búsqueda global, filtro de estado, etiqueta Activo/Inactivo e interruptor de asignación) |
 
 Comportamientos conservados: textos y toasts (`Filtros aplicados`, `Filtros limpiados`, `Sin resultados`,

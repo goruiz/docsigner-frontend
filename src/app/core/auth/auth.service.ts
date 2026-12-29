@@ -14,6 +14,13 @@ export interface UsuarioSesion {
   rol: string;
 }
 
+/** Opción de menú del perfil (`auth/menu`). */
+export interface MenuSesion {
+  descripcion: string;
+  icono: string;
+  ruta: string;
+}
+
 export interface RespuestaLogin {
   token: string;
   expiraEn: string;
@@ -44,6 +51,11 @@ export class AuthService {
       }),
       map(({ usuario }) => usuario),
     );
+  }
+
+  /** Opciones de menú que corresponden al perfil de la sesión. */
+  menu(): Observable<MenuSesion[]> {
+    return this.api.get<MenuSesion[]>('auth/menu');
   }
 
   logout(): void {

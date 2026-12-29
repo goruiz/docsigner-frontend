@@ -31,6 +31,12 @@ export const routes: Routes = [
           import('./features/solicitudes/solicitudes.routes').then((m) => m.SOLICITUDES_ROUTES),
       },
       {
+        path: 'gestion-entidades-docsigner',
+        title: 'Entidades | DocSigner',
+        loadChildren: () =>
+          import('./features/entidades/entidades.routes').then((m) => m.ENTIDADES_ROUTES),
+      },
+      {
         path: 'nueva-solicitud-docsigner',
         title: 'Nueva solicitud | DocSigner',
         loadChildren: () =>
@@ -39,17 +45,12 @@ export const routes: Routes = [
           ),
       },
       {
-        path: 'gestion-usuarios-entidad-docsigner',
-        title: 'Usuarios Entidad | DocSigner',
+        path: 'gestion-usuarios',
+        title: 'Administración de usuarios | DocSigner',
         loadChildren: () =>
           import('./features/usuarios-entidad/usuarios-entidad.routes').then(
             (m) => m.USUARIOS_ENTIDAD_ROUTES,
           ),
-      },
-      {
-        path: 'gestion-grupos-docsigner',
-        title: 'Grupos | DocSigner',
-        loadChildren: () => import('./features/grupos/grupos.routes').then((m) => m.GRUPOS_ROUTES),
       },
     ],
   },

@@ -24,13 +24,15 @@ import { SolicitudFiltros } from '../models/solicitud.models';
     <div class="page">
       <app-page-header
         title="Consulta de Solicitudes"
-        subtitle="Busque solicitudes de firma, revise su estado y descargue los documentos."
+        subtitle="Solicitudes en las que usted es firmante: revise su estado y descargue los documentos."
       >
-        <p-button
-          label="Nueva solicitud"
-          icon="pi pi-plus"
-          routerLink="/nueva-solicitud-docsigner"
-        />
+        @if (access()?.isAdmin) {
+          <p-button
+            label="Nueva solicitud"
+            icon="pi pi-plus"
+            routerLink="/nueva-solicitud-docsigner"
+          />
+        }
       </app-page-header>
 
       <section class="card card--pad" aria-label="Filtros de búsqueda">

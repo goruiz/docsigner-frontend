@@ -71,7 +71,7 @@ src/app
   son visibles mientras el grupo no sea `null`.
 - Los formularios de usuario y grupo se montan solo al abrir el diálogo (`@if`), de modo que no hay peticiones
   (p. ej. catálogo de permisos) hasta que se necesitan.
-- Rutas conservan los paths del portal (`visualizador-solicitudes-docsigner`, `gestion-usuarios-entidad-docsigner`,
+- Rutas conservan los paths del portal (`visualizador-solicitudes-docsigner`, `gestion-usuarios`,
   `gestion-grupos-docsigner`) y se cargan de forma diferida.
 
 ### Estilos

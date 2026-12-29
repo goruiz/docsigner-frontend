@@ -23,8 +23,8 @@ import { UsuariosEntidadService } from '../services/usuarios-entidad.service';
   template: `
     <div class="page">
       <app-page-header
-        title="Usuarios Entidad"
-        subtitle="Defina quién puede entrar y qué permiso tiene: Administrador (ve todo) o Visualizador (solo lo suyo)."
+        title="Administración de usuarios"
+        subtitle="Cree usuarios y asigne su perfil: Administrador o Usuario."
       >
         <p-button label="Nuevo usuario" icon="pi pi-plus" (onClick)="nuevo()" />
       </app-page-header>

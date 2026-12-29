@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { AdminAreaComponent } from '../../shared/ui/admin-area.component';
 
-export const GRUPOS_ROUTES: Routes = [
+export const ENTIDADES_ROUTES: Routes = [
   {
     path: '',
     component: AdminAreaComponent,
@@ -9,7 +9,7 @@ export const GRUPOS_ROUTES: Routes = [
       {
         path: '',
         loadComponent: () =>
-          import('./pages/grupos-page.component').then((m) => m.GruposPageComponent),
+          import('./pages/entidades-page.component').then((m) => m.EntidadesPageComponent),
       },
     ],
   },

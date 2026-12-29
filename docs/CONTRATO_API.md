@@ -183,7 +183,7 @@ Respuesta esperada:
   "datos": {
     "usuarioId": 7,
     "email": "visor@dominio.com",
-    "permiso": { "id": 2, "descripcion": "Visualizador" }
+    "permiso": { "id": 2, "descripcion": "Usuario" }
   },
   "codigo": 200,
   "mensaje": ""
@@ -245,7 +245,7 @@ Parámetro de consulta `id`. Sin cuerpo. Resultado evaluado por estado HTTP.
 
 ### 5.6 `GET UsuarioEntidad/PermisosVisualizacion`
 
-Respuesta: `{ "datos": [ { "id": 1, "descripcion": "Administrador" }, { "id": 2, "descripcion": "Visualizador" } ] }`
+Respuesta: `{ "datos": [ { "id": 1, "descripcion": "Administrador" }, { "id": 2, "descripcion": "Usuario" } ] }`
 (alimenta el selector "Permiso"; etiqueta = `descripcion`, valor = `id`).
 
 ### 5.7 `GET UsuarioEntidad/BuscarPorGrupo?grupoId={id}`
@@ -331,3 +331,14 @@ Cuerpo: `{ "entidadId": "guid", "identificacion": "", "email": "", "celular": ""
 
 Respuesta **201**: la solicitud creada, p. ej. `{ "id": "guid", "estadoId": "guid", "entidadId": "guid", "identificacion": "", "email": "", "fechaVigencia": "...", "urlFirma": "..." }`.
 La pantalla usa `id`, `urlFirma`, `email` y `fechaVigencia`.
+
+## Administración de entidades (solo administradores)
+
+| Método y ruta | Uso |
+|---|---|
+| `POST Entidad/GetByFilters` | Listado paginado (`page`, `pageSize`, `descripcion`) |
+| `GET Entidad/GetById?id=` | Una entidad |
+| `GET Entidad/Aplicaciones` | Aplicaciones para el formulario |
+| `POST Entidad/Crear` | Crear |
+| `PUT Entidad/Actualizar` | Editar (cuerpo completo con `id`) |
+| `DELETE Entidad/Eliminar?id=` | Borrado lógico; las entidades del sistema no se pueden eliminar |

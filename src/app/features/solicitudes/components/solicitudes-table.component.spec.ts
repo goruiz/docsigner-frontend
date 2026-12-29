@@ -88,7 +88,6 @@ describe('SolicitudesTableComponent', () => {
 
     const headers = [...host().querySelectorAll('th')].map((th) => th.textContent?.trim());
     expect(headers).toEqual([
-      'ID',
       'Identificación',
       'Email',
       'Entidad',
@@ -99,14 +98,13 @@ describe('SolicitudesTableComponent', () => {
     const rows = host().querySelectorAll('tbody tr');
     expect(rows.length).toBe(2);
     const cells = [...rows[0].querySelectorAll('td')].map((td) => td.textContent?.trim());
-    expect(cells.slice(0, 5)).toEqual([
-      'guid-1',
+    expect(cells.slice(0, 4)).toEqual([
       '0102030405',
       'guid-1@cliente.example',
       'Entidad Uno',
       'Firmado',
     ]);
-    expect(cells[5]).toMatch(/3\/10\/26/);
+    expect(cells[4]).toMatch(/3\/10\/26/);
     expect(rows[0].querySelector('button')?.textContent).toContain('Descargar');
     expect(host().querySelector('.p-paginator, p-paginator')).not.toBeNull();
   });
@@ -129,7 +127,10 @@ describe('SolicitudesTableComponent', () => {
     await settle();
     expectQuery().flush(page([item('g')]));
 
-    fixture.componentRef.setInput('filtros', { identificacion: '99', estadoId: '00000000-0000-0000-0000-000000000004' });
+    fixture.componentRef.setInput('filtros', {
+      identificacion: '99',
+      estadoId: '00000000-0000-0000-0000-000000000004',
+    });
     await settle();
     const req = expectQuery();
     expect(req.request.body).toEqual({

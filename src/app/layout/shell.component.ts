@@ -9,20 +9,32 @@ import {
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ToastModule } from 'primeng/toast';
-import { AuthService } from '../core/auth/auth.service';
+import { AuthService, MenuSesion } from '../core/auth/auth.service';
 import { PermissionsService } from '../core/permissions/permissions.service';
 import { CurrentUserService } from '../core/user/current-user.service';
 import { TOAST_KEY } from '../shared/notifications/notification.service';
 
-interface NavItem {
-  label: string;
-  icon: string;
-  path: string;
-}
-
 interface NavGroup {
   label: string;
-  items: readonly NavItem[];
+  items: readonly MenuSesion[];
+}
+
+/** Si el menú no se puede cargar, queda la única opción que tienen todos los perfiles. */
+const MENU_MINIMO: MenuSesion[] = [
+  {
+    descripcion: 'Consulta de Solicitudes',
+    icono: 'pi pi-search',
+    ruta: '/visualizador-solicitudes-docsigner',
+  },
+];
+
+/** Reparte las opciones en las secciones de la barra lateral. */
+function agrupar(menu: MenuSesion[]): NavGroup[] {
+  const esDeSolicitudes = (m: MenuSesion) => m.ruta.includes('solicitud');
+  return [
+    { label: 'Solicitudes', items: menu.filter(esDeSolicitudes) },
+    { label: 'Administración', items: menu.filter((m) => !esDeSolicitudes(m)) },
+  ].filter((grupo) => grupo.items.length > 0);
 }
 
 /**
@@ -51,22 +63,10 @@ export class ShellComponent implements OnInit {
 
   protected readonly rol = computed(() => {
     const admin = this.esAdmin();
-    return admin === null ? '' : admin ? 'Administrador' : 'Visualizador';
+    return admin === null ? '' : admin ? 'Administrador' : 'Usuario';
   });
 
-  protected readonly grupos: readonly NavGroup[] = [
-    {
-      label: 'Solicitudes',
-      items: [
-        {
-          label: 'Consulta de Solicitudes',
-          icon: 'pi pi-search',
-          path: '/visualizador-solicitudes-docsigner',
-        },
-        { label: 'Nueva solicitud', icon: 'pi pi-file-edit', path: '/nueva-solicitud-docsigner' },
-      ],
-    },
-  ];
+  protected readonly grupos = signal<NavGroup[]>([]);
 
   protected cerrarSesion(): void {
     this.auth.logout();
@@ -75,5 +75,9 @@ export class ShellComponent implements OnInit {
 
   ngOnInit(): void {
     this.permissions.resolveAccess().subscribe((access) => this.esAdmin.set(access.isAdmin));
+    this.auth.menu().subscribe({
+      next: (menu) => this.grupos.set(agrupar(menu)),
+      error: () => this.grupos.set(agrupar(MENU_MINIMO)),
+    });
   }
 }

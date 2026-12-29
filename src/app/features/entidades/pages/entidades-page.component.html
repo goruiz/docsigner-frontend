@@ -1,0 +1,93 @@
+<div class="page">
+  <app-page-header title="Entidades" subtitle="Cree y configure las entidades de firma.">
+    <p-button label="Nueva entidad" icon="pi pi-plus" (onClick)="abrir(null)" />
+  </app-page-header>
+
+  <section class="card card--flush" aria-label="Listado de entidades">
+    <p-table
+      [value]="entidades()"
+      [lazy]="true"
+      (onLazyLoad)="onLazyLoad($event)"
+      [paginator]="true"
+      [rows]="defaultRows"
+      [totalRecords]="total()"
+      [loading]="loading()"
+      [rowsPerPageOptions]="rowsPerPageOptions"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    >
+      <ng-template #header>
+        <tr>
+          <th>Nombre</th>
+          <th>Aplicación</th>
+          <th>Vigencia (meses)</th>
+          <th>OTP</th>
+          <th class="col-actions">Acciones</th>
+        </tr>
+        <tr>
+          <th><p-columnFilter field="descripcion" type="text" placeholder="Buscar nombre" /></th>
+          <th></th>
+          <th></th>
+          <th></th>
+          <th></th>
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-entidad>
+        <tr>
+          <td class="table-primary">{{ entidad.descripcion }}</td>
+          <td class="table-muted">{{ entidad.aplicacion }}</td>
+          <td>{{ entidad.mesesVigencia }}</td>
+          <td>{{ entidad.requiereOtp ? 'Sí' : 'No' }}</td>
+          <td>
+            <div class="table-actions">
+              <p-button
+                icon="pi pi-pencil"
+                severity="secondary"
+                [text]="true"
+                [rounded]="true"
+                ariaLabel="Editar entidad"
+                (onClick)="abrir(entidad.id)"
+              />
+              @if (!entidad.esDelSistema) {
+                <p-button
+                  icon="pi pi-trash"
+                  severity="danger"
+                  [text]="true"
+                  [rounded]="true"
+                  ariaLabel="Eliminar entidad"
+                  (onClick)="confirmarEliminar(entidad)"
+                />
+              }
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="5">
+            <app-empty-state
+              icon="pi pi-building"
+              title="No hay entidades para mostrar"
+              text="Cree una entidad con «Nueva entidad» o cambie la búsqueda."
+            />
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </section>
+</div>
+
+<p-dialog
+  [header]="idEntidad() ? 'Editar entidad' : 'Nueva entidad'"
+  [visible]="displayModal()"
+  (visibleChange)="!$event && cerrarModal()"
+  [modal]="true"
+  [draggable]="false"
+  styleClass="dialog--md"
+>
+  @if (displayModal()) {
+    <app-entidad-form [idEntidad]="idEntidad()" (closed)="cerrarModal()" />
+  }
+</p-dialog>

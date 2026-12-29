@@ -14,7 +14,6 @@
 >
   <ng-template #header>
     <tr>
-      <th>ID</th>
       <th>Identificación</th>
       <th>Email</th>
       <th>Entidad</th>
@@ -26,7 +25,6 @@
 
   <ng-template #body let-row>
     <tr>
-      <td class="table-id" [attr.title]="row.solicitudId">{{ row.solicitudId }}</td>
       <td class="table-primary">{{ row.solicitud.identificacion }}</td>
       <td class="table-muted">{{ row.solicitud.email }}</td>
       <td>{{ row.solicitud.entidad.descripcion }}</td>
@@ -49,7 +47,7 @@
 
   <ng-template #emptymessage>
     <tr>
-      <td colspan="7">
+      <td colspan="6">
         <app-empty-state
           icon="pi pi-search"
           title="No hay solicitudes para mostrar"

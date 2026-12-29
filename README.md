@@ -1,7 +1,7 @@
 # DocSigner - Frontend
 
 Aplicación Angular 21 independiente para consultar solicitudes de firma electrónica (DocSigner) y gestionar
-usuarios con permiso de visualización y grupos de entidades. Usa PrimeNG 21 (tema Aura personalizado; ver [docs/SISTEMA_DE_DISENO.md](docs/SISTEMA_DE_DISENO.md)), standalone
+usuarios con permiso de visualización. Usa PrimeNG 21 (tema Aura personalizado; ver [docs/SISTEMA_DE_DISENO.md](docs/SISTEMA_DE_DISENO.md)), standalone
 components, signals y detección de cambios `OnPush` (sin zone.js).
 
 Documentación:
@@ -63,7 +63,7 @@ npm run start:qa               # contra la URL de QA
 npx ng serve --port 4300       # otro puerto
 ```
 
-Rutas: `/visualizador-solicitudes-docsigner` (inicio), `/gestion-usuarios-entidad-docsigner`, `/gestion-grupos-docsigner`.
+Rutas: `/visualizador-solicitudes-docsigner` (inicio), `/gestion-usuarios`.
 Ruta pública (sin shell ni permisos): `/firmar/:guid`, la que abre el firmante desde el correo.
 
 ## Build
@@ -93,7 +93,7 @@ src/app/
   core/        configuración, cliente API, errores/interceptor, usuario actual, permisos, tema
   shared/      modelos de la API, notificaciones (toast), descarga de PDF, utilidades de tabla, UI común
   layout/      shell con navegación y toast global
-  features/    solicitudes/ usuarios-entidad/ grupos/  (models, services, components, pages, routes)
+  features/    solicitudes/ usuarios-entidad/  (models, services, components, pages, routes)
 src/environments/   configuración por entorno
 src/testing/        utilidades de prueba
 ```

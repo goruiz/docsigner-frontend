@@ -51,7 +51,9 @@ describe('SolicitudesFilterBoxComponent', () => {
       { label: 'Pendiente', value: '00000000-0000-0000-0000-000000000001' },
       { label: 'Firmado', value: '00000000-0000-0000-0000-000000000002' },
     ]);
-    expect(state.entidades()).toEqual([{ label: 'Entidad A', value: '00000000-0000-0000-0000-000000000010' }]);
+    expect(state.entidades()).toEqual([
+      { label: 'Entidad A', value: '00000000-0000-0000-0000-000000000010' },
+    ]);
   });
 
   it('Buscar sin datos emite un objeto vacío', () => {
@@ -60,19 +62,27 @@ describe('SolicitudesFilterBoxComponent', () => {
   });
 
   it('omite valores vacíos o en blanco y conserva los informados', () => {
-    form().patchValue({ solicitudId: '   ', identificacion: '0912', estadoId: '00000000-0000-0000-0000-000000000002', entidadId: null });
+    form().patchValue({
+      identificacion: '0912',
+      estadoId: '00000000-0000-0000-0000-000000000002',
+      entidadId: null,
+    });
     component.aplicar();
-    expect(emitted).toEqual([{ identificacion: '0912', estadoId: '00000000-0000-0000-0000-000000000002' }]);
+    expect(emitted).toEqual([
+      { identificacion: '0912', estadoId: '00000000-0000-0000-0000-000000000002' },
+    ]);
   });
 
   it('el rango de fechas se envía como ISO en fechaInicio y fechaFin', () => {
     const inicio = new Date(2026, 0, 5);
     const fin = new Date(2026, 0, 20);
-    form().patchValue({ rangoFechas: [inicio, fin], solicitudId: 'S-1', entidadId: '00000000-0000-0000-0000-000000000010' });
+    form().patchValue({
+      rangoFechas: [inicio, fin],
+      entidadId: '00000000-0000-0000-0000-000000000010',
+    });
     component.aplicar();
     expect(emitted).toEqual([
       {
-        solicitudId: 'S-1',
         entidadId: '00000000-0000-0000-0000-000000000010',
         fechaInicio: inicio.toISOString(),
         fechaFin: fin.toISOString(),
@@ -88,11 +98,14 @@ describe('SolicitudesFilterBoxComponent', () => {
   });
 
   it('Limpiar restablece el formulario y emite limpiarFiltros', () => {
-    form().patchValue({ identificacion: 'x', estadoId: '00000000-0000-0000-0000-000000000001', rangoFechas: [new Date(), new Date()] });
+    form().patchValue({
+      identificacion: 'x',
+      estadoId: '00000000-0000-0000-0000-000000000001',
+      rangoFechas: [new Date(), new Date()],
+    });
     component.limpiar();
     expect(cleared).toBe(1);
     expect(form().getRawValue()).toEqual({
-      solicitudId: '',
       identificacion: '',
       rangoFechas: null,
       estadoId: null,
@@ -104,7 +117,7 @@ describe('SolicitudesFilterBoxComponent', () => {
 
   it('muestra los botones y campos esperados', () => {
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelector('input[placeholder="Solicitud ID"]')).not.toBeNull();
+    expect(el.querySelector('input[placeholder="Solicitud ID"]')).toBeNull();
     expect(el.querySelector('input[placeholder="Identificación"]')).not.toBeNull();
     const labels = [...el.querySelectorAll('button')].map((b) => b.textContent?.trim());
     expect(labels).toEqual(expect.arrayContaining(['Buscar', 'Limpiar']));

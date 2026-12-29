@@ -30,8 +30,8 @@ describe('UsuariosEntidadPageComponent', () => {
 
   afterEach(() => http.verify());
 
-  it('muestra el panel "Usuarios Entidad" con el botón Nuevo', () => {
-    expect(host().textContent).toContain('Usuarios Entidad');
+  it('muestra el panel "Administración de usuarios" con el botón Nuevo', () => {
+    expect(host().textContent).toContain('Administración de usuarios');
     expect(host().textContent).toContain('Nuevo');
   });
 
