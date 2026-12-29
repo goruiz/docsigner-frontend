@@ -49,6 +49,16 @@
       <td>
         <div class="table-actions">
           <p-button
+            icon="pi pi-file"
+            severity="secondary"
+            [text]="true"
+            [rounded]="true"
+            pTooltip="Ver solicitudes y firmas"
+            tooltipPosition="top"
+            ariaLabel="Ver solicitudes y firmas"
+            (onClick)="view.emit(user.id)"
+          />
+          <p-button
             icon="pi pi-pencil"
             severity="secondary"
             [text]="true"

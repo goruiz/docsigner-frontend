@@ -41,3 +41,27 @@ export type UsuarioEntidadActualizar = Partial<UsuarioEntidadCrear> & { id: numb
 export type UsuarioEntidadPagedResponse = PagedResponse<UsuarioEntidad>;
 export type UsuarioEntidadResponse = ApiResponse<UsuarioEntidad>;
 export type PermisosVisualizacionResponse = ApiResponse<PermisoVisualizacion[]>;
+
+export type Situacion = 'Firmada' | 'Pendiente' | 'Rechazada' | 'Otra';
+
+/** Una solicitud vista desde la firma del usuario (`UsuarioEntidad/Firmas`). */
+export interface SolicitudDeUsuario {
+  /** `null` si no hay documentos para descargar. */
+  documentoId: string | null;
+  identificacion: string;
+  entidad: string;
+  estado: string;
+  situacion: Situacion;
+  fechaSolicitud: string;
+  fechaFirma: string | null;
+  motivoRechazo: string | null;
+}
+
+export interface FirmasUsuario {
+  id: number;
+  nombres: string;
+  apellidos: string;
+  email: string;
+  perfil: string;
+  solicitudes: SolicitudDeUsuario[];
+}

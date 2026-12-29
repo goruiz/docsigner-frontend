@@ -13,6 +13,12 @@ export const USUARIOS_ENTIDAD_ROUTES: Routes = [
             (m) => m.UsuariosEntidadPageComponent,
           ),
       },
+      {
+        path: ':id/solicitudes',
+        title: 'Solicitudes y firmas | DocSigner',
+        loadComponent: () =>
+          import('./pages/usuario-firmas-page.component').then((m) => m.UsuarioFirmasPageComponent),
+      },
     ],
   },
 ];

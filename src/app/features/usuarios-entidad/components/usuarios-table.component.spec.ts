@@ -106,14 +106,16 @@ describe('UsuariosTableComponent', () => {
     http.expectOne(URL).flush(envelope({ total: 1, page: 1, pageSize: 10, data: [usuario(7)] }));
     await settle();
     const ids: string[] = [];
+    fixture.componentInstance.view.subscribe((id) => ids.push(`view:${id}`));
     fixture.componentInstance.edit.subscribe((id) => ids.push(`edit:${id}`));
     fixture.componentInstance.remove.subscribe((id) => ids.push(`remove:${id}`));
 
-    const [editar, eliminar] = Array.from(
+    const [ver, editar, eliminar] = Array.from(
       host().querySelectorAll('tbody button'),
     ) as HTMLButtonElement[];
+    ver.click();
     editar.click();
     eliminar.click();
-    expect(ids).toEqual(['edit:7', 'remove:7']);
+    expect(ids).toEqual(['view:7', 'edit:7', 'remove:7']);
   });
 });

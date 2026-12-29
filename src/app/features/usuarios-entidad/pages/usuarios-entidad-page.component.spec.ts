@@ -1,5 +1,6 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { envelope, provideTestingBase, TEST_API_URL } from '../../../../testing/test-providers';
 import { UsuariosEntidadPageComponent } from './usuarios-entidad-page.component';
@@ -70,6 +71,32 @@ describe('UsuariosEntidadPageComponent', () => {
     expect(del.request.params.get('id')).toBe('12');
     del.flush(envelope(null));
     http.expectOne(`${API}/GetByFilters`).flush(vacio);
+  });
+
+  const verFirmas = (solicitudes: unknown[]) => {
+    (fixture.componentInstance as unknown as { verFirmas(id: number): void }).verFirmas(12);
+    http
+      .expectOne((r) => r.url === `${API}/Firmas`)
+      .flush(envelope({ id: 12, nombres: 'Ana', apellidos: 'Paz', solicitudes }));
+  };
+
+  it('Firmas sin solicitudes: solo informa y se queda en la lista', () => {
+    const add = vi.spyOn(TestBed.inject(MessageService), 'add');
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    verFirmas([]);
+    expect(add).toHaveBeenCalledWith(
+      expect.objectContaining({
+        severity: 'info',
+        detail: 'Ana Paz no tiene solicitudes ni firmas.',
+      }),
+    );
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('Firmas con solicitudes: abre el detalle del usuario', () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    verFirmas([{}]);
+    expect(navigate).toHaveBeenCalledWith(['/gestion-usuarios', 12, 'solicitudes']);
   });
 
   it('eliminar con error: avisa y no recarga', () => {

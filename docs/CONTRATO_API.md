@@ -342,3 +342,10 @@ La pantalla usa `id`, `urlFirma`, `email` y `fechaVigencia`.
 | `POST Entidad/Crear` | Crear |
 | `PUT Entidad/Actualizar` | Editar (cuerpo completo con `id`) |
 | `DELETE Entidad/Eliminar?id=` | Borrado lógico; las entidades del sistema no se pueden eliminar |
+
+## Solicitudes y firmas por usuario (solo administradores)
+
+| Método y ruta | Uso |
+|---|---|
+| `GET UsuarioEntidad/Firmas?usuarioId=` | Datos del usuario y una línea por solicitud: estado, situación, fechas y `documentoId` |
+| `GET UsuarioEntidad/FirmasDocumento?usuarioId=&documentoId=` | PDF en base64 (sin envoltura); vacío si no es de ese usuario |

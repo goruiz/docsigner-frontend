@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { ConfirmationService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
@@ -24,13 +25,17 @@ import { UsuariosEntidadService } from '../services/usuarios-entidad.service';
     <div class="page">
       <app-page-header
         title="Administración de usuarios"
-        subtitle="Cree usuarios y asigne su perfil: Administrador o Usuario."
+        subtitle="Cree usuarios, asigne su perfil y revise las solicitudes y firmas de cada uno."
       >
         <p-button label="Nuevo usuario" icon="pi pi-plus" (onClick)="nuevo()" />
       </app-page-header>
 
       <section class="card card--flush" aria-label="Listado de usuarios">
-        <app-usuarios-table (edit)="editar($event)" (remove)="confirmarEliminar($event)" />
+        <app-usuarios-table
+          (view)="verFirmas($event)"
+          (edit)="editar($event)"
+          (remove)="confirmarEliminar($event)"
+        />
       </section>
     </div>
 
@@ -50,12 +55,34 @@ import { UsuariosEntidadService } from '../services/usuarios-entidad.service';
 })
 export class UsuariosEntidadPageComponent {
   private readonly service = inject(UsuariosEntidadService);
+  private readonly router = inject(Router);
   private readonly notifications = inject(NotificationService);
   private readonly confirmation = inject(ConfirmationService);
   private readonly table = viewChild.required(UsuariosTableComponent);
 
   protected readonly displayModal = signal(false);
   protected readonly idUsuario = signal<number | null>(null);
+
+  /** Solo abre el detalle si hay algo que mostrar; si no, avisa y se queda en la lista. */
+  protected verFirmas(id: number): void {
+    this.service.getFirmas(id).subscribe({
+      next: ({ datos }) => {
+        if (datos.solicitudes.length) {
+          void this.router.navigate(['/gestion-usuarios', id, 'solicitudes']);
+          return;
+        }
+        this.notifications.info(
+          'Sin solicitudes',
+          `${datos.nombres} ${datos.apellidos} no tiene solicitudes ni firmas.`,
+        );
+      },
+      error: (err) =>
+        this.notifications.error(
+          'Error',
+          errorDetail(err, 'No se pudieron consultar las solicitudes del usuario'),
+        ),
+    });
+  }
 
   protected nuevo(): void {
     this.idUsuario.set(null);

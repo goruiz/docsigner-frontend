@@ -1,0 +1,99 @@
+<div class="page">
+  <app-page-header
+    [title]="usuario() ? usuario()!.nombres + ' ' + usuario()!.apellidos : 'Solicitudes y firmas'"
+    [subtitle]="usuario() ? usuario()!.email + ' · ' + usuario()!.perfil : ''"
+  >
+    <p-button
+      label="Volver a usuarios"
+      icon="pi pi-arrow-left"
+      severity="secondary"
+      [text]="true"
+      routerLink="/gestion-usuarios"
+    />
+  </app-page-header>
+
+  @if (usuario()?.solicitudes?.length === 0) {
+    <div class="panel panel--info" role="status">Este usuario no tiene solicitudes ni firmas.</div>
+  } @else {
+    @if (usuario()) {
+      <div class="resumen" role="group" aria-label="Resumen y filtro por situación">
+        @for (item of resumen(); track item.valor) {
+          <button
+            type="button"
+            class="card resumen__item"
+            [class.resumen__item--activo]="filtro() === item.valor"
+            [attr.aria-pressed]="filtro() === item.valor"
+            (click)="filtro.set(item.valor)"
+          >
+            <span class="resumen__total">{{ item.total }}</span>
+            <span class="resumen__etiqueta">{{ item.etiqueta }}</span>
+          </button>
+        }
+      </div>
+    }
+
+    <section class="card card--flush" aria-label="Solicitudes del usuario">
+      <p-table
+        [value]="filas()"
+        [loading]="loading()"
+        [paginator]="filas().length > 10"
+        [rows]="10"
+        [rowsPerPageOptions]="rowsPerPageOptions"
+        sortField="fechaSolicitud"
+        [sortOrder]="-1"
+      >
+        <ng-template #header>
+          <tr>
+            <th pSortableColumn="entidad">Entidad <p-sortIcon field="entidad" /></th>
+            <th>Identificación</th>
+            <th pSortableColumn="estado">Estado <p-sortIcon field="estado" /></th>
+            <th pSortableColumn="fechaSolicitud">
+              Fecha de solicitud <p-sortIcon field="fechaSolicitud" />
+            </th>
+            <th pSortableColumn="fechaFirma">Fecha de firma <p-sortIcon field="fechaFirma" /></th>
+            <th class="col-actions">Documento</th>
+          </tr>
+        </ng-template>
+
+        <ng-template #body let-row>
+          <tr>
+            <td class="table-primary">{{ row.entidad }}</td>
+            <td>{{ row.identificacion }}</td>
+            <td>
+              <app-solicitud-estado-tag [descripcion]="row.estado" />
+              @if (row.motivoRechazo) {
+                <div class="table-muted">{{ row.motivoRechazo }}</div>
+              }
+            </td>
+            <td class="table-muted">{{ row.fechaSolicitud | date: 'short' }}</td>
+            <td class="table-muted">{{ (row.fechaFirma | date: 'short') ?? '—' }}</td>
+            <td>
+              @if (row.documentoId) {
+                <p-button
+                  label="Descargar"
+                  icon="pi pi-download"
+                  severity="secondary"
+                  size="small"
+                  [outlined]="true"
+                  (onClick)="descargar(row)"
+                />
+              }
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template #emptymessage>
+          <tr>
+            <td colspan="6">
+              <app-empty-state
+                icon="pi pi-file"
+                title="No hay solicitudes para mostrar"
+                text="Se listan las solicitudes enviadas al correo de este usuario."
+              />
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </section>
+  }
+</div>

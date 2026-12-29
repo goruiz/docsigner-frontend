@@ -3,6 +3,7 @@ import { Observable } from 'rxjs';
 import { ApiClient } from '../../../core/api/api-client';
 import { ApiResponse } from '../../../shared/models/api.models';
 import {
+  FirmasUsuario,
   PermisosVisualizacionResponse,
   UsuarioEntidadActualizar,
   UsuarioEntidadCrear,
@@ -42,6 +43,15 @@ export class UsuariosEntidadService {
 
   eliminar(id: number): Observable<ApiResponse<unknown>> {
     return this.api.delete<ApiResponse<unknown>>('UsuarioEntidad/Eliminar', { id });
+  }
+
+  getFirmas(usuarioId: number): Observable<ApiResponse<FirmasUsuario>> {
+    return this.api.get<ApiResponse<FirmasUsuario>>('UsuarioEntidad/Firmas', { usuarioId });
+  }
+
+  /** PDFs en base64 (sin envoltura) de una solicitud del usuario. */
+  getDocumentoFirma(usuarioId: number, documentoId: string): Observable<string[]> {
+    return this.api.get<string[]>('UsuarioEntidad/FirmasDocumento', { usuarioId, documentoId });
   }
 
   getPermisosVisualizacion(): Observable<PermisosVisualizacionResponse> {

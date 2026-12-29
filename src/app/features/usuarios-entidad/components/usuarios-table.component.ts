@@ -50,6 +50,7 @@ export class UsuariosTableComponent {
   private readonly service = inject(UsuariosEntidadService);
   private readonly notifications = inject(NotificationService);
 
+  readonly view = output<number>();
   readonly edit = output<number>();
   readonly remove = output<number>();
 

@@ -13,7 +13,7 @@ Es un sistema de **firma electrónica de documentos**. Una empresa de seguros lo
 ## Qué hacía el módulo del Portal Interno (el frontend)
 Era la **pantalla de consulta y administración** para el personal interno. Tiene tres partes:
 - **Consulta de solicitudes.** Se buscan solicitudes por identificación, estado, entidad o fechas, y se descargan los PDF.
-- **Usuarios.** Se define quién puede entrar y con qué perfil. El Usuario consulta las solicitudes y documentos en los que es firmante; el Administrador, además, administra usuarios y entidades y crea solicitudes.
+- **Usuarios.** Se define quién puede entrar y con qué perfil. El Usuario consulta las solicitudes y documentos en los que es firmante; el Administrador, además, administra usuarios y entidades, crea solicitudes y revisa las solicitudes y firmas de cada usuario.
 
 ## En una frase
 El backend **gestiona las firmas electrónicas**, y el módulo del portal es la **pantalla interna para consultarlas y controlar quién puede verlas**.
