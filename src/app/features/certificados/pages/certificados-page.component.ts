@@ -10,6 +10,7 @@ import { NotificationService } from '../../../shared/notifications/notification.
 import { EmptyStateComponent } from '../../../shared/ui/empty-state.component';
 import { FieldErrorComponent } from '../../../shared/ui/field-error.component';
 import { PageHeaderComponent } from '../../../shared/ui/page-header.component';
+import { DEFAULT_PAGE_SIZE, ROWS_PER_PAGE_OPTIONS } from '../../../shared/utils/table.utils';
 import { archivoABase64 } from '../../nueva-solicitud/services/nueva-solicitud.service';
 import { Certificado, CertificadosService } from '../services/certificados.service';
 
@@ -38,6 +39,8 @@ export class CertificadosPageComponent implements OnInit {
 
   protected readonly certificados = signal<Certificado[]>([]);
   protected readonly cargando = signal(true);
+  protected readonly filasPorPagina = DEFAULT_PAGE_SIZE;
+  protected readonly opcionesDeFilas = ROWS_PER_PAGE_OPTIONS;
   protected readonly abierto = signal(false);
   protected readonly guardando = signal(false);
   protected readonly archivo = signal<File | null>(null);

@@ -73,7 +73,7 @@ export const routes: Routes = [
       },
       {
         path: 'solicitudes-turnos-docsigner',
-        title: 'Firma por turnos | DocSigner',
+        title: 'Firma masiva | DocSigner',
         loadChildren: () =>
           import('./features/firma-turnos/firma-turnos.routes').then((m) => m.FIRMA_TURNOS_ROUTES),
       },

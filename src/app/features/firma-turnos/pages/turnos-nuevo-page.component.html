@@ -1,6 +1,6 @@
 <div class="page page--narrow">
   <app-page-header
-    title="Nuevo envío por turnos"
+    title="Nuevo envío de firma masiva"
     subtitle="Se avisa solo al primero; cada uno recibe el documento con las firmas anteriores."
   />
 
@@ -218,23 +218,25 @@
       </header>
 
       <div class="form-grid form-grid--2">
-        <div class="field field--full">
-          <label for="sello">Firma de la empresa (certificado .p12)</label>
-          <p-select
-            inputId="sello"
-            [options]="sellos()"
-            optionLabel="label"
-            optionValue="value"
-            placeholder="Sin firma de la empresa"
-            formControlName="certificadoAcronimo"
-            [showClear]="true"
-            appendTo="body"
-          />
-          <small class="field__hint">
-            Se agrega cuando firman todos. Los certificados se cargan en «Certificados de la
-            empresa».
-          </small>
-        </div>
+        @if (esAdmin()) {
+          <div class="field field--full">
+            <label for="sello">Firma de la empresa (certificado .p12)</label>
+            <p-select
+              inputId="sello"
+              [options]="sellos()"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="Sin firma de la empresa"
+              formControlName="certificadoAcronimo"
+              [showClear]="true"
+              appendTo="body"
+            />
+            <small class="field__hint">
+              Se agrega cuando firman todos. Los certificados se cargan en «Certificados de la
+              empresa».
+            </small>
+          </div>
+        }
         <div class="field">
           <label for="codigo">Código o referencia</label>
           <input

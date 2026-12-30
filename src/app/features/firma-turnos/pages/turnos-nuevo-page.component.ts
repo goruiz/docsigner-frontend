@@ -12,6 +12,7 @@ import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { SelectModule } from 'primeng/select';
 import { errorDetail } from '../../../core/api/api-error';
+import { PermissionsService } from '../../../core/permissions/permissions.service';
 import { NotificationService } from '../../../shared/notifications/notification.service';
 import { FieldErrorComponent } from '../../../shared/ui/field-error.component';
 import { PageHeaderComponent } from '../../../shared/ui/page-header.component';
@@ -99,6 +100,7 @@ export class TurnosNuevoPageComponent implements OnInit {
   private readonly servicio = inject(FirmaTurnosService);
   private readonly catalogos = inject(SolicitudesService);
   private readonly certificados = inject(CertificadosService);
+  private readonly permisos = inject(PermissionsService);
   private readonly notifications = inject(NotificationService);
   private readonly router = inject(Router);
   private readonly cambios = inject(ChangeDetectorRef);
@@ -107,6 +109,8 @@ export class TurnosNuevoPageComponent implements OnInit {
   protected readonly maxFirmantes = MAX_FIRMANTES;
   protected readonly entidades = signal<Opcion[]>([]);
   protected readonly sellos = signal<Opcion[]>([]);
+  /** La firma de la empresa solo la puede agregar un administrador. */
+  protected readonly esAdmin = signal(false);
   protected readonly archivos = signal<File[]>([]);
   protected readonly errorArchivos = signal<string | null>(null);
   protected readonly enviando = signal(false);
@@ -133,6 +137,13 @@ export class TurnosNuevoPageComponent implements OnInit {
       error: (err) =>
         this.notifications.error('Error', errorDetail(err, 'No se pudieron cargar las entidades')),
     });
+    this.permisos.resolveAccess().subscribe((acceso) => {
+      this.esAdmin.set(acceso.isAdmin);
+      if (acceso.isAdmin) this.cargarSellos();
+    });
+  }
+
+  private cargarSellos(): void {
     this.certificados.listar().subscribe({
       next: (lista) =>
         this.sellos.set(

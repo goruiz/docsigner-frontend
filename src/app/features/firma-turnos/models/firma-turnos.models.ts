@@ -45,14 +45,9 @@ export interface EnvioTurnos {
   fechaIngreso: string;
   fechaVigencia: string;
   documentoFinalId?: string | null;
+  usuarioId?: number | null;
+  usuario?: string | null;
   firmantes: FirmanteSeguimiento[];
-}
-
-export interface PaginaTurnos {
-  total: number;
-  pagina: number;
-  tamanoPagina: number;
-  elementos: EnvioTurnos[];
 }
 
 interface Etiqueta {
@@ -75,3 +70,41 @@ export const ETIQUETA_TURNO: Record<EstadoTurno, Etiqueta> = {
   Firmado: { texto: 'Firmó', tono: 'success' },
   Rechazado: { texto: 'Rechazó', tono: 'danger' },
 };
+
+export interface Pagina<T> {
+  total: number;
+  pagina: number;
+  tamanoPagina: number;
+  elementos: T[];
+}
+
+/** Fila de la tabla de usuarios que ve el administrador. */
+export interface UsuarioFirmaMasiva {
+  usuarioId: number;
+  nombre: string;
+  email: string;
+  total: number;
+  /** En curso o por cerrar. */
+  pendientes: number;
+  completados: number;
+  /** Rechazados, anulados o vencidos. */
+  noCompletados: number;
+  ultimoEnvio?: string | null;
+}
+
+/** Fila de la tabla de envíos. */
+export interface EnvioResumen {
+  id: string;
+  entidad: string;
+  codigo?: string | null;
+  estado: EstadoCadena;
+  fechaIngreso: string;
+  fechaVigencia: string;
+  firmados: number;
+  totalFirmantes: number;
+}
+
+export interface PaginaEnvios extends Pagina<EnvioResumen> {
+  usuarioId: number;
+  usuario?: string | null;
+}

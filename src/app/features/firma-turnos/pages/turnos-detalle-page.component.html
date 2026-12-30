@@ -1,0 +1,139 @@
+<div class="page">
+  <app-page-header title="Detalle de firma masiva">
+    @if (esAdmin() && envio()?.usuarioId) {
+      <a class="link" [routerLink]="['/solicitudes-turnos-docsigner/usuarios', envio()!.usuarioId]">
+        <i class="pi pi-arrow-left" aria-hidden="true"></i> Volver a la lista
+      </a>
+    } @else {
+      <a class="link" routerLink="/solicitudes-turnos-docsigner">
+        <i class="pi pi-arrow-left" aria-hidden="true"></i> Volver a la lista
+      </a>
+    }
+    <p-button
+      label="Actualizar"
+      icon="pi pi-refresh"
+      severity="secondary"
+      [outlined]="true"
+      [loading]="cargando()"
+      (onClick)="cargar()"
+    />
+  </app-page-header>
+
+  @if (fallo(); as mensaje) {
+    <div class="alert alert--danger" role="alert">
+      <p>{{ mensaje }}</p>
+    </div>
+  } @else if (envio(); as e) {
+    <section class="card card--pad stack">
+      <div>
+        <h2 class="step-title">{{ e.entidad }}{{ e.codigo ? ' · ' + e.codigo : '' }}</h2>
+        <p class="table-muted">
+          Enviado el {{ fecha(e.fechaIngreso) }} · Vence el {{ fecha(e.fechaVigencia) }}
+          @if (e.usuario) {
+            · Enviado por {{ e.usuario }}
+          }
+          @if (e.conSello) {
+            · Con firma de la empresa al final
+          }
+        </p>
+        <span [class]="'badge badge--dot badge--' + etiquetaCadena[e.estado].tono">
+          {{ etiquetaCadena[e.estado].texto }}
+        </span>
+      </div>
+
+      @if (e.estado === 'PorCerrar') {
+        <div class="alert alert--warn" role="status">
+          <p>
+            Ya firmaron todos, pero falta generar el documento final. Si el envío lleva firma de la
+            empresa, revise su certificado y presione «Completar envío».
+          </p>
+        </div>
+      }
+
+      <div class="actions actions--end">
+        @if (e.estado === 'EnCurso') {
+          <p-button
+            label="Reenviar correo"
+            icon="pi pi-envelope"
+            severity="secondary"
+            [outlined]="true"
+            [loading]="ocupado()"
+            (onClick)="reenviar(e)"
+          />
+        }
+        @if (e.estado === 'PorCerrar') {
+          <p-button
+            label="Completar envío"
+            icon="pi pi-check"
+            [loading]="ocupado()"
+            (onClick)="reenviar(e)"
+          />
+        }
+        @if (e.documentoFinalId) {
+          <p-button
+            label="Descargar documento final"
+            icon="pi pi-download"
+            [loading]="ocupado()"
+            (onClick)="descargar(e)"
+          />
+        }
+      </div>
+    </section>
+
+    <section class="card card--flush" aria-label="Firmantes">
+      <p-table
+        [value]="e.firmantes"
+        [paginator]="true"
+        [rows]="filasPorPagina"
+        [rowsPerPageOptions]="opcionesDeFilas"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+      >
+        <ng-template #header>
+          <tr>
+            <th>Orden</th>
+            <th>Firmante</th>
+            <th>Email</th>
+            <th>Estado</th>
+            <th>Fecha</th>
+            <th class="col-actions">Enlace</th>
+          </tr>
+        </ng-template>
+
+        <ng-template #body let-f>
+          <tr>
+            <td>{{ f.orden }}</td>
+            <td class="table-primary">{{ f.nombre }}</td>
+            <td class="table-muted break-all">{{ f.email }}</td>
+            <td>
+              <span [class]="'badge badge--' + etiquetaDe(f).tono">
+                {{ etiquetaDe(f).texto }}
+              </span>
+              @if (f.motivoRechazo) {
+                <div class="table-muted">Motivo: {{ f.motivoRechazo }}</div>
+              }
+            </td>
+            <td class="table-muted">{{ f.fecha ? fecha(f.fecha) : '—' }}</td>
+            <td>
+              @if (f.urlFirma) {
+                <p-button
+                  icon="pi pi-copy"
+                  severity="secondary"
+                  [text]="true"
+                  [rounded]="true"
+                  [ariaLabel]="'Copiar el enlace de firma de ' + f.nombre"
+                  (onClick)="copiarEnlace(f.urlFirma)"
+                />
+              }
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </section>
+  } @else {
+    <div role="status" class="stack">
+      <span class="sr-only">Cargando…</span>
+      <div class="skeleton skeleton--tall"></div>
+    </div>
+  }
+</div>

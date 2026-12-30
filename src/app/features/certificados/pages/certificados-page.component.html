@@ -1,13 +1,21 @@
 <div class="page">
   <app-page-header
     title="Certificados de la empresa"
-    subtitle="Archivos .p12 con los que la empresa firma al final de un envío por turnos."
+    subtitle="Archivos .p12 con los que la empresa firma al final de un envío de firma masiva."
   >
     <p-button label="Nuevo certificado" icon="pi pi-plus" (onClick)="abrir()" />
   </app-page-header>
 
   <section class="card card--flush" aria-label="Listado de certificados">
-    <p-table [value]="certificados()" [loading]="cargando()">
+    <p-table
+      [value]="certificados()"
+      [loading]="cargando()"
+      [paginator]="true"
+      [rows]="filasPorPagina"
+      [rowsPerPageOptions]="opcionesDeFilas"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    >
       <ng-template #header>
         <tr>
           <th>Nombre</th>

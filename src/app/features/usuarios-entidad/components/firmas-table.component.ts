@@ -4,7 +4,7 @@ import { ButtonModule } from 'primeng/button';
 import { TableModule } from 'primeng/table';
 import { EmptyStateComponent } from '../../../shared/ui/empty-state.component';
 import { SolicitudEstadoTagComponent } from '../../../shared/ui/solicitud-estado-tag.component';
-import { ROWS_PER_PAGE_OPTIONS } from '../../../shared/utils/table.utils';
+import { DEFAULT_PAGE_SIZE, ROWS_PER_PAGE_OPTIONS } from '../../../shared/utils/table.utils';
 import { SolicitudDeUsuario } from '../models/usuario-entidad.models';
 
 /** Tabla de solicitudes vistas desde la firma de un usuario. */
@@ -16,9 +16,11 @@ import { SolicitudDeUsuario } from '../models/usuario-entidad.models';
     <p-table
       [value]="solicitudes()"
       [loading]="loading()"
-      [paginator]="solicitudes().length > 10"
-      [rows]="10"
+      [paginator]="true"
+      [rows]="filasPorPagina"
       [rowsPerPageOptions]="rowsPerPageOptions"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
       sortField="fechaSolicitud"
       [sortOrder]="-1"
     >
@@ -83,4 +85,5 @@ export class FirmasTableComponent {
   readonly descargar = output<SolicitudDeUsuario>();
 
   protected readonly rowsPerPageOptions = ROWS_PER_PAGE_OPTIONS;
+  protected readonly filasPorPagina = DEFAULT_PAGE_SIZE;
 }

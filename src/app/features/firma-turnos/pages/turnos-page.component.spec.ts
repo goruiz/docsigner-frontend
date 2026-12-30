@@ -1,45 +1,32 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
-import { provideTestingBase, TEST_NATIVA_API_URL } from '../../../../testing/test-providers';
-import { EnvioTurnos } from '../models/firma-turnos.models';
+import { Router, provideRouter } from '@angular/router';
+import {
+  envelope,
+  provideTestingBase,
+  TEST_API_URL,
+  TEST_NATIVA_API_URL,
+} from '../../../../testing/test-providers';
 import { TurnosPageComponent } from './turnos-page.component';
 
-const URL_LISTA = `${TEST_NATIVA_API_URL}/firma-turnos?pagina=1&tamanoPagina=10`;
-
-const envio = (cambios: Partial<EnvioTurnos> = {}): EnvioTurnos => ({
-  id: 'e1',
-  entidad: 'Contrato',
-  codigo: 'CTR-1',
-  estado: 'EnCurso',
-  conSello: true,
-  fechaIngreso: '2026-12-29T10:00:00',
-  fechaVigencia: '2027-01-29T10:00:00',
-  firmantes: [
-    { orden: 1, nombre: 'Ana Pérez', email: 'ana@ejemplo.test', estado: 'Firmado' },
-    {
-      orden: 2,
-      nombre: 'Luis Mora',
-      email: 'luis@ejemplo.test',
-      estado: 'EnTurno',
-      urlFirma: 'http://x/firmar/2',
-    },
-  ],
-  ...cambios,
-});
+const PERMISOS = `${TEST_API_URL}/UsuarioEntidad/ObtenerPermisosByEmail`;
+const URL_USUARIOS = `${TEST_NATIVA_API_URL}/firma-turnos/usuarios?pagina=1&tamanoPagina=10`;
+const URL_ENVIOS = `${TEST_NATIVA_API_URL}/firma-turnos?pagina=1&tamanoPagina=10`;
 
 describe('TurnosPageComponent', () => {
   let fixture: ComponentFixture<TurnosPageComponent>;
   let http: HttpTestingController;
 
-  const texto = () =>
-    (fixture.nativeElement as HTMLElement).textContent?.replace(/\s+/g, ' ') ?? '';
-  const boton = (etiqueta: string) =>
-    [...(fixture.nativeElement as HTMLElement).querySelectorAll('button')].find((b) =>
-      b.textContent?.includes(etiqueta),
-    );
+  const el = () => fixture.nativeElement as HTMLElement;
+  const texto = () => el().textContent?.replace(/\s+/g, ' ') ?? '';
 
-  async function abrir(elementos: EnvioTurnos[]) {
+  async function refrescar() {
+    await fixture.whenStable();
+    fixture.detectChanges();
+    await fixture.whenStable();
+  }
+
+  async function abrir(perfil: 'Administrador' | 'Usuario') {
     TestBed.configureTestingModule({
       imports: [TurnosPageComponent],
       providers: [...provideTestingBase(), provideRouter([])],
@@ -48,54 +35,68 @@ describe('TurnosPageComponent', () => {
     fixture = TestBed.createComponent(TurnosPageComponent);
     fixture.detectChanges();
     http
-      .expectOne(URL_LISTA)
-      .flush({ total: elementos.length, pagina: 1, tamanoPagina: 10, elementos });
-    await fixture.whenStable();
-    fixture.detectChanges();
+      .expectOne((r) => r.url === PERMISOS)
+      .flush(
+        envelope({ usuarioId: 1, email: 'admin@test.example', permiso: { descripcion: perfil } }),
+      );
+    await refrescar();
   }
 
   afterEach(() => http.verify());
 
-  it('muestra quién firmó, a quién le toca y permite reenviarle el correo', async () => {
-    await abrir([envio()]);
+  it('al administrador le lista los usuarios, paginados, y abre el elegido', async () => {
+    await abrir('Administrador');
+    http.expectOne(URL_USUARIOS).flush({
+      total: 1,
+      pagina: 1,
+      tamanoPagina: 10,
+      elementos: [
+        {
+          usuarioId: 7,
+          nombre: 'Vera Visor',
+          email: 'vera@ejemplo.test',
+          total: 3,
+          pendientes: 2,
+          completados: 1,
+          noCompletados: 0,
+        },
+      ],
+    });
+    await refrescar();
+    const navegar = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
 
+    expect(texto()).toContain('Vera Visor');
+    expect(texto()).toContain('Mostrando 1 a 1 de 1 registros');
+    el().querySelector<HTMLElement>('tbody tr')!.click();
+    expect(navegar).toHaveBeenCalledWith(['/solicitudes-turnos-docsigner/usuarios', 7]);
+  });
+
+  it('a un usuario le lista solo sus envíos y abre el detalle', async () => {
+    await abrir('Usuario');
+    http.expectOne(URL_ENVIOS).flush({
+      total: 1,
+      pagina: 1,
+      tamanoPagina: 10,
+      usuarioId: 1,
+      elementos: [
+        {
+          id: 'e1',
+          entidad: 'Contrato',
+          codigo: 'CTR-1',
+          estado: 'EnCurso',
+          fechaIngreso: '2026-12-29T10:00:00',
+          fechaVigencia: '2027-01-29T10:00:00',
+          firmados: 1,
+          totalFirmantes: 2,
+        },
+      ],
+    });
+    await refrescar();
+    const navegar = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+
+    expect(texto()).toContain('1 de 2');
     expect(texto()).toContain('En curso');
-    expect(texto()).toContain('Ana Pérez');
-    expect(texto()).toContain('Le toca firmar');
-    expect(boton('Descargar documento final')).toBeUndefined();
-
-    boton('Reenviar correo')!.click();
-    http.expectOne(`${TEST_NATIVA_API_URL}/firma-turnos/e1/reenviar`).flush(null);
-    http
-      .expectOne(URL_LISTA)
-      .flush({ total: 1, pagina: 1, tamanoPagina: 10, elementos: [envio()] });
-  });
-
-  it('completado ofrece descargar; rechazado muestra el motivo', async () => {
-    await abrir([
-      envio({ estado: 'Completada', documentoFinalId: 'f1' }),
-      envio({
-        id: 'e2',
-        estado: 'Rechazada',
-        firmantes: [
-          {
-            orden: 1,
-            nombre: 'Ana',
-            email: 'a@x.test',
-            estado: 'Rechazado',
-            motivoRechazo: 'Monto errado',
-          },
-        ],
-      }),
-    ]);
-
-    expect(boton('Descargar documento final')).toBeDefined();
-    expect(boton('Reenviar correo')).toBeUndefined();
-    expect(texto()).toContain('Motivo: Monto errado');
-  });
-
-  it('sin envíos lo explica', async () => {
-    await abrir([]);
-    expect(texto()).toContain('Todavía no ha enviado documentos por turnos');
+    el().querySelector<HTMLElement>('tbody tr')!.click();
+    expect(navegar).toHaveBeenCalledWith(['/solicitudes-turnos-docsigner/envios', 'e1']);
   });
 });

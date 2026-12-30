@@ -61,6 +61,15 @@ describe('TurnosNuevoPageComponent', () => {
     http
       .expectOne(`${TEST_API_URL}/Entidad/Buscar`)
       .flush(envelope([{ id: 'ent1', descripcion: 'Contrato' }]));
+    http
+      .expectOne((r) => r.url === `${TEST_API_URL}/UsuarioEntidad/ObtenerPermisosByEmail`)
+      .flush(
+        envelope({
+          usuarioId: 1,
+          email: 'admin@test.example',
+          permiso: { descripcion: 'Administrador' },
+        }),
+      );
     http.expectOne(`${TEST_NATIVA_API_URL}/certificado`).flush([]);
     await refrescar();
   });
